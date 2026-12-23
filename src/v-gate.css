@@ -1,0 +1,9 @@
+#gate{position:fixed;inset:0;z-index:70;overflow:auto;background:#fff;display:none}
+body.gated{overflow:hidden}body.gated #gate{display:block}
+#gate .hello{margin:0 0 6px;padding:96px 24px 56px;border-radius:0}
+#gate .hello img{position:relative;width:64px;display:block;margin-bottom:8px;animation:fl 2.4s ease-in-out infinite}
+#gate form{max-width:380px;margin:auto;padding:12px 22px 30px;display:flex;flex-direction:column;gap:12px}
+#gate input{padding:12px}#gate .btn{padding:13px}
+#gate .link{background:none;border:0;color:var(--g);font-weight:700;cursor:pointer;padding:6px}
+#gLang{position:absolute;right:14px;top:14px;z-index:2}
+@media print{#gate{display:none!important}}
