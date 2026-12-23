@@ -859,8 +859,16 @@ function setDoc(d){d=clone(d);restoring=true;const keep={};LOCALK.forEach(k=>kee
 const typing=()=>{const a=document.activeElement;return a&&/^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName)&&!a.closest('#dlg,#lock')&&a.closest('#app')};
 const hasLocalData=()=>state.books.some(b=>b.rows.length)||state.resellers.length||state.moves.length||state.pays.length;
 function scheduleSync(ms){if(!sb||!CL.shop||!cloudUser)return;clearTimeout(syncT);syncT=setTimeout(sync,ms||0)}
+/* Vendeur : envoie seulement ses nouveautés, puis recharge la copie sans prix d'achat */
+const readShop=async(id,role)=>{if(role!=='seller')return sb.from('shops').select('data,rev').eq('id',id).single();const r=await sb.rpc('seller_get',{s:id});return{data:r.data,error:r.error}};
+async function sellerSync(){const id=CL.shop,loc=pack(),base=CL.base||{},p={};
+ ['clients','moves','cbl','closures'].forEach(k=>{const old=new Set((base[k]||[]).map(x=>x.id));p[k]=(loc[k]||[]).filter(x=>!old.has(x.id)&&(k!=='moves'||x.rid==='shop'))});
+ let refused=0;if(Object.values(p).some(a=>a.length)){const u=await sb.rpc('seller_push',{s:id,p});if(u.error)throw u.error;refused=u.data.refused}
+ const r=await readShop(id,'seller');if(r.error)throw r.error;if(id!==CL.shop)return;
+ if(typing()||!sameFlat(flat(pack()),flat(loc))){syncAgain=true;return}
+ setDoc(r.data.data);CL.base=clone(r.data.data);CL.rev=r.data.rev;saveCL();renderAll();if(refused)toast(t('cErr',{e:refused+' ✗'}))}
 async function sync(){if(!sb||!CL.shop||!cloudUser)return;if(syncing){syncAgain=true;return}syncing=true;cstat='sync';updCloudUI();
- try{for(let n=0;n<3;n++){const r0=await sb.from('shops').select('data,rev').eq('id',CL.shop).single();if(r0.error)throw r0.error;const rem=r0.data.data&&r0.data.data.books?r0.data.data:null,loc=pack();
+ try{if(isSeller()){await sellerSync();cstat='ok'}else for(let n=0;n<3;n++){const r0=await sb.from('shops').select('data,rev').eq('id',CL.shop).single();if(r0.error)throw r0.error;const rem=r0.data.data&&r0.data.data.books?r0.data.data:null,loc=pack();
    const merged=rem?mergeDocs(CL.base||rem,loc,rem):loc;
    if(!rem||!sameFlat(flat(merged),flat(rem))){const u=await sb.from('shops').update({data:merged,rev:r0.data.rev+1,updated_at:new Date().toISOString()}).eq('id',CL.shop).eq('rev',r0.data.rev).select('rev');if(u.error)throw u.error;if(!u.data||!u.data.length)continue;CL.rev=r0.data.rev+1}else CL.rev=r0.data.rev;
    if(!sameFlat(flat(pack()),flat(merged))){if(typing()){syncAgain=true;break}if(!sameFlat(flat(pack()),flat(loc))){syncAgain=true;break}setDoc(merged);CL.base=clone(merged);saveCL();renderAll()}else{CL.base=clone(merged);saveCL()}
@@ -883,9 +891,9 @@ function subscribe(){try{chatSub()}catch(e){}try{if(chan)sb.removeChannel(chan);
 function applyRole(){document.body.classList.toggle('role-manager',isMgr());document.body.classList.toggle('role-seller',isSeller());if(isSeller()&&!SELL_OK.includes(state.view))showView('pos')}
 async function attach(){const r=await sb.from('members').select('shop_id,role,email').eq('user_id',cloudUser.id);if(r.error){cstat='err';return}
  const m=r.data&&(r.data.find(x=>x.shop_id===CL.shop)||r.data.find(x=>x.role==='owner')||r.data[0]);if(!m){CL.shop='';CL.role='';CL.email=cloudUser.email;saveCL();applyRole();cstat='noshop';return}
- if(CL.shop!==m.shop_id){const sh=await sb.from('shops').select('data,rev').eq('id',m.shop_id).single();if(sh.error){cstat='err';return}
+ if(CL.shop!==m.shop_id){const sh=await readShop(m.shop_id,m.role);if(sh.error){cstat='err';return}
   const has=sh.data.data&&sh.data.data.books;if(has&&hasLocalData()&&!await ask(t('cfJoin'),{danger:1})){await ACT.cOut();return}
-  CL={shop:m.shop_id,rev:sh.data.rev,base:has?clone(sh.data.data):null,role:m.role,email:cloudUser.email};if(has){setDoc(sh.data.data)}saveCL();renderAll()}
+  CL={shop:m.shop_id,rev:sh.data.rev,base:has?clone(sh.data.data):null,role:m.role,email:cloudUser.email};if(has){setDoc(sh.data.data)}else if(m.role==='seller'){cstat='err';return}saveCL();renderAll()}
  CL.role=m.role;CL.email=cloudUser.email;saveCL();applyRole();subscribe();log('login',CL.email);await sync();loadPlan();loadShops()}
 async function loadTeam(){const e=$('#team');if(!CL.shop||!sb){e.textContent='';return}const r=await sb.from('members').select('email,role').eq('shop_id',CL.shop);e.textContent=(r.data||[]).map(x=>x.email+' ('+roleLbl(x.role)+')').join('  ·  ')}
 function updCloudUI(){if(!$('#accSt'))return;const on=!!(sb&&cloudUser),sh=!!CL.shop;const st=cstat==='sync'?t('cSyncing'):cstat==='ok'?t('cSyncOk'):cstat==='err'?t('cSyncErr'):'';
@@ -1027,7 +1035,7 @@ let SHOPS=[];
 const shopName=id=>{const s=SHOPS.find(x=>x.id===id);return s?s.name:'?'};
 const trName=rid=>shopName(String(rid).slice(3));
 async function loadShops(){if(!sb||!cloudUser)return;try{const r=await sb.from('members').select('shop_id,role,email').eq('user_id',cloudUser.id);if(r.error||!r.data)return;
- const out=[];for(const m of r.data){let nm='?';try{const g=await sb.from('shops').select('id,name').eq('id',m.shop_id).single();if(g.data&&g.data.name)nm=g.data.name}catch(e){}out.push({id:m.shop_id,role:m.role,name:nm})}
+ const out=[];const nn=await sb.rpc('my_shop_names');const names={};(nn.data||[]).forEach(x=>names[x.id]=x.name);for(const m of r.data){let nm=names[m.shop_id]||'?';try{const g=await sb.from('shops').select('id,name').eq('id',m.shop_id).single();if(g.data&&g.data.name)nm=g.data.name}catch(e){}out.push({id:m.shop_id,role:m.role,name:nm})}
  SHOPS=out}catch(e){}renderShopBar()}
 async function delShop(){if(!sb||!CL.shop||CL.role!=='owner')return;if(SHOPS.length<2){toast(t('shopLast'));return}
  const id=CL.shop,nm=shopName(id);const v=await ask(t('shopDelAsk',{n:nm}),{input:1});if(v===null||v===undefined||v===false)return;if(String(v).trim().toLowerCase()!==String(nm).trim().toLowerCase()){toast(t('shopDelNo'));return}
@@ -1039,7 +1047,7 @@ function renderShopBar(){const bar=$('#shopBar');if(!bar)return;const on=!!(sb&&
  $('#bMulti').style.display=SHOPS.length>1&&CL.role==='owner'?'':'none';$('#bNewShop').style.display=CL.role==='owner'?'':'none';$('#bDelShop').style.display=CL.role==='owner'&&SHOPS.length>1?'':'none';const hb=$('#homeMulti');if(hb)hb.style.display=SHOPS.length>1&&CL.role==='owner'?'':'none'}
 async function switchShop(id){if(!id||id===CL.shop||!sb||!cloudUser)return;const m=SHOPS.find(x=>x.id===id);if(!m)return;
  clearTimeout(syncT);for(let i=0;i<30&&syncing;i++)await new Promise(r=>setTimeout(r,100));await sync();await flushJ();
- const sh=await sb.from('shops').select('data,rev').eq('id',id).single();if(sh.error||!sh.data){toast(t('cErr',{e:sh.error?sh.error.message:'?'}));renderShopBar();return}
+ const sh=await readShop(id,m.role);if(sh.error||!sh.data){toast(t('cErr',{e:sh.error?sh.error.message:'?'}));renderShopBar();return}
  const has=sh.data.data&&sh.data.data.books;CL={shop:id,rev:sh.data.rev,base:has?clone(sh.data.data):null,role:m.role,email:cloudUser.email};jq=[];
  if(has)setDoc(sh.data.data);saveCL();applyRole();subscribe();await sync();loadPlan();updCloudUI();renderAll();renderShopBar();toast(t('shopSwitched',{n:m.name}))}
 async function newShop(){if(!await needSB())return;if(!CL.shop||CL.role!=='owner')return;if(gated()){toast(t('shopNeedPrem'));showView('premium');return}
