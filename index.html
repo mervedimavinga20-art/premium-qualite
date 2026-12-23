@@ -136,6 +136,7 @@ body.role-seller #planLine,body.role-seller #team,body.role-seller #accIn [data-
 <link rel="stylesheet" href="src/r-design.css">
 <link rel="stylesheet" href="src/t-anim.css">
 <link rel="stylesheet" href="src/v-gate.css">
+<link rel="stylesheet" href="src/w-settings.css">
 </head>
 <body>
 <div class="tape"></div>
@@ -1350,4 +1351,4 @@ $('#posCode').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefaul
 $('#posClient').addEventListener('change',renderPos);document.addEventListener('change',e=>{const i=e.target.closest&&e.target.closest('input[data-catimg]');if(i&&i.files&&i.files[0]){catPhotoSet(i.dataset.catimg,i.files[0]);i.value=''}});$('#chatIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();chatSend()}});$('#shopSel').addEventListener('change',e=>switchShop(e.target.value));$('#zDate').addEventListener('change',renderZ);
 document.addEventListener('click',e=>{if(e.target.closest('.btn,#tabs button,.seg button'))buzz(8)});
 })();
-</script><script src="src/s-motion.js"></script><script src="src/u-anim.js"></script><script src="src/v-gate.js"></script></body></html>
+</script><script src="src/s-motion.js"></script><script src="src/u-anim.js"></script><script src="src/v-gate.js"></script><script src="src/w-settings.js"></script></body></html>

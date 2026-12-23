@@ -1,0 +1,19 @@
+/* Réglages en menu : rien n'est déplacé ni supprimé, on affiche une section à la fois */
+#sMenu .prof{position:relative;overflow:hidden;display:flex;gap:14px;align-items:center;padding:22px 18px 40px;border-radius:20px;color:#fff;background:linear-gradient(135deg,#140f63,#4a3fe0 60%,#9a55e8);margin-bottom:14px}
+#sMenu .prof img{width:56px;height:56px;border-radius:16px;background:#fff;object-fit:contain;position:relative;z-index:1}
+#sMenu .prof div{position:relative;z-index:1;min-width:0;overflow-wrap:anywhere}
+#sMenu .prof b{display:block;font-size:1.25rem}#sMenu .prof small{color:#e4e1ff}
+#sMenu .row{display:flex;align-items:center;gap:14px;width:100%;padding:13px 16px;margin-bottom:10px;border:0;border-radius:16px;background:var(--p);color:var(--tx);font:700 1rem var(--f);text-align:left;box-shadow:0 6px 18px rgba(40,30,120,.07);cursor:pointer;animation:in .45s cubic-bezier(.2,.9,.2,1) both;transition:transform .12s}
+#sMenu .row:active{transform:scale(.97)}#sMenu .row img{width:34px;height:34px}#sMenu .row span{flex:1}#sMenu .row i{font-style:normal;color:var(--mu);font-size:1.3rem}
+#sMenu [hidden],#sBack[hidden]{display:none!important}
+#sBack{display:flex;align-items:center;gap:6px;border:0;background:var(--p2);color:var(--g);font:700 .95rem var(--f);border-radius:12px;padding:10px 14px;margin-bottom:12px;cursor:pointer}
+#v-settings:not([data-sec])>.card,#v-settings[data-sec]>#sMenu,#v-settings[data-sec]>h1{display:none!important}
+#v-settings[data-sec]>.card:not(.s-on){display:none!important}
+#v-settings[data-sec]>.card.s-on{animation:slide .35s cubic-bezier(.2,.9,.2,1) both}
+@keyframes slide{from{opacity:0;transform:translateX(60px)}}
+#v-settings[data-sec=acc] #catCard,#v-settings[data-sec=acc] #ownTeam,#v-settings[data-sec=acc] #team{display:none!important}
+#v-settings[data-sec=team] #accCard>*:not(#accIn),#v-settings[data-sec=team] #accIn>*:not(#ownTeam):not(#team){display:none!important}
+#v-settings[data-sec=cat] #accCard>*:not(#accIn),#v-settings[data-sec=cat] #accIn>*:not(#catCard){display:none!important}
+#v-settings[data-sec=cat] #accCard,#v-settings[data-sec=cat] #catCard{padding:0;border:0;box-shadow:none;background:none}
+#v-settings[data-sec=cat] #catCard{padding:16px;background:var(--p);box-shadow:0 6px 22px rgba(40,30,120,.07);border-radius:16px}
+#v-settings[data-sec]~#backBar,body.set-sub #backBar{display:none!important}
