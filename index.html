@@ -133,6 +133,7 @@ body.print-doc #docWrap{display:block}
 @media(min-width:900px){body{padding-bottom:0}.tabs{position:sticky;top:57px;bottom:auto;border:0;border-bottom:1px solid var(--ln);max-width:1180px;margin:auto;background:transparent}.tabs button{flex-direction:row;justify-content:center;font-size:.72rem;padding:12px}#toast{bottom:24px}}
 </style>
 <link rel="stylesheet" href="src/r-design.css">
+<link rel="stylesheet" href="src/t-anim.css">
 </head>
 <body>
 <div class="tape"></div>
@@ -1339,4 +1340,4 @@ $('#posCode').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefaul
 $('#posClient').addEventListener('change',renderPos);document.addEventListener('change',e=>{const i=e.target.closest&&e.target.closest('input[data-catimg]');if(i&&i.files&&i.files[0]){catPhotoSet(i.dataset.catimg,i.files[0]);i.value=''}});$('#chatIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();chatSend()}});$('#shopSel').addEventListener('change',e=>switchShop(e.target.value));$('#zDate').addEventListener('change',renderZ);
 document.addEventListener('click',e=>{if(e.target.closest('.btn,#tabs button,.seg button'))buzz(8)});
 })();
-</script><script src="src/s-motion.js"></script></body></html>
+</script><script src="src/s-motion.js"></script><script src="src/u-anim.js"></script></body></html>

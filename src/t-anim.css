@@ -1,0 +1,34 @@
+.hero>:not(.wv):not(.fx){position:relative;z-index:1}
+.fx{position:absolute;pointer-events:none}
+/* orbe flottante */
+.orb{right:-30px;top:-20px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d9b8ff,#7a4bf0 55%,transparent 72%);opacity:.75;animation:orb 6s ease-in-out infinite}
+.orb.s{right:auto;left:62%;top:105px;width:44px;height:44px;background:radial-gradient(circle at 35% 30%,#ffe0a8,#ff8a3d 65%,transparent 75%);animation-duration:4s;animation-delay:-2s}
+@keyframes orb{50%{transform:translate(-18px,16px) scale(1.08)}}
+/* étoiles filantes */
+.star{width:80px;height:2px;background:linear-gradient(90deg,#fff,transparent);opacity:0;animation:star 4.5s linear infinite}
+@keyframes star{0%{transform:translate(0,0) rotate(-30deg);opacity:0}5%{opacity:1}22%,100%{transform:translate(-170px,98px) rotate(-30deg);opacity:0}}
+/* cartes qui se construisent + graphique qui pousse */
+[data-go] .kpi{animation:bento .6s cubic-bezier(.3,1.6,.5,1) both}
+[data-go] .kpi:nth-child(2){animation-delay:.08s}[data-go] .kpi:nth-child(3){animation-delay:.16s}[data-go] .kpi:nth-child(4){animation-delay:.24s}[data-go] .kpi:nth-child(5){animation-delay:.32s}[data-go] .kpi:nth-child(6){animation-delay:.4s}
+@keyframes bento{from{opacity:0;transform:scale(.6) translateY(24px)}}
+[data-go] .mk svg{animation:grow 1.3s .25s ease-out both}
+@keyframes grow{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+/* pile de notifications */
+[data-go] .al{animation:notif .55s cubic-bezier(.3,1.4,.5,1) both}
+[data-go] .al:nth-child(2){animation-delay:.15s}[data-go] .al:nth-child(3){animation-delay:.3s}
+@keyframes notif{from{opacity:0;transform:translateX(70px)}}
+/* volet diagonal au démarrage */
+#wipe{position:fixed;inset:0;z-index:119;background:#140f63;pointer-events:none;clip-path:polygon(0 0,100% 0,100% 100%,0 100%);animation:wipe .8s 1.5s cubic-bezier(.7,0,.3,1) forwards}
+@keyframes wipe{to{clip-path:polygon(0 0,0 0,0 0,0 100%)}}
+/* en-tête à vagues de la connexion */
+.hello{position:relative;overflow:hidden;margin:0 -14px 12px;padding:64px 18px 40px;background:#140f63;color:#fff;font-size:1.6rem;font-weight:800}
+.hello svg{position:absolute;left:0;width:200%;height:46px;animation:wv 7s linear infinite}
+.hello svg:nth-of-type(1){top:0;fill:#5ab8ff;height:64px;transform-origin:top;animation-duration:10s}
+.hello svg:nth-of-type(2){top:0;fill:#b86cf0;height:44px}
+.hello svg:nth-of-type(3){bottom:-1px;fill:#fff;height:26px;animation-duration:9s}
+/* icônes en orbite (Premium) */
+.orbit{position:relative;height:190px;margin-bottom:10px}
+.orbit img{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px;animation:orbit 12s linear infinite}
+.orbit img.c{width:72px;height:72px;margin:-36px;animation:none}
+@keyframes orbit{from{transform:rotate(var(--a)) translateX(80px) rotate(calc(-1*var(--a)))}to{transform:rotate(calc(var(--a) + 360deg)) translateX(80px) rotate(calc(-1*var(--a) - 360deg))}}
+@media print{#wipe,.fx{display:none!important}}
