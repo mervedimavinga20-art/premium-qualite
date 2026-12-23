@@ -97,4 +97,7 @@ begin
 end$$;
 revoke all on function seller_get(uuid),seller_push(uuid,jsonb),my_shop_names() from public,anon;
 grant execute on function seller_get(uuid),seller_push(uuid,jsonb),my_shop_names() to authenticated;
+-- un vendeur ne voit que sa propre fiche, pas les emails de l'équipe
+drop policy if exists mem_sel on members;
+create policy mem_sel on members for select using (user_id = auth.uid() or can_manage(shop_id));
 commit;
