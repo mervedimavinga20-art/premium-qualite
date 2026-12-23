@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>KINSHASA BRUTE — Gestion</title>
-<meta name="theme-color" content="#090a09">
+<meta name="theme-color" content="#ffffff">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Kinshasa Brute">
@@ -132,6 +132,7 @@ body.print-doc #docWrap{display:block}
 @media print{#toast,.dbar{display:none!important}body{background:#fff;padding:0}#docWrap{padding:0}table.dt{min-width:0}@page{margin:12mm}}
 @media(min-width:900px){body{padding-bottom:0}.tabs{position:sticky;top:57px;bottom:auto;border:0;border-bottom:1px solid var(--ln);max-width:1180px;margin:auto;background:transparent}.tabs button{flex-direction:row;justify-content:center;font-size:.72rem;padding:12px}#toast{bottom:24px}}
 </style>
+<link rel="stylesheet" href="src/r-design.css">
 </head>
 <body>
 <div class="tape"></div>
@@ -1338,4 +1339,4 @@ $('#posCode').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefaul
 $('#posClient').addEventListener('change',renderPos);document.addEventListener('change',e=>{const i=e.target.closest&&e.target.closest('input[data-catimg]');if(i&&i.files&&i.files[0]){catPhotoSet(i.dataset.catimg,i.files[0]);i.value=''}});$('#chatIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();chatSend()}});$('#shopSel').addEventListener('change',e=>switchShop(e.target.value));$('#zDate').addEventListener('change',renderZ);
 document.addEventListener('click',e=>{if(e.target.closest('.btn,#tabs button,.seg button'))buzz(8)});
 })();
-</script></body></html>
+</script><script src="src/s-motion.js"></script></body></html>
