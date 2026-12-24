@@ -1,7 +1,7 @@
 /* Couche visuelle uniquement : ne lit ni ne modifie aucune donnée. */
 (()=>{const q=s=>document.querySelector(s),el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h)e.innerHTML=h;return e};
-const sp=el('div','full','<img src="icons/home.png" alt=""><span>Kin Brute</span>');sp.id='splash';document.body.append(sp);
-setTimeout(()=>{sp.classList.add('out');setTimeout(()=>sp.remove(),500)},1500);
+const sp=el('div','full','<svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice"><path d="M-40-40H90C150 200 330 300 440 520V640C290 420 70 330-40 150Z"/><path d="M-40 420C90 520 200 700 250 840H60C40 720 0 640-40 600Z"/></svg><div><img src="icon-192.png" alt=""><span>Kin Brute</span></div>');sp.id='splash';document.body.append(sp);
+setTimeout(()=>{sp.classList.add('out');setTimeout(()=>sp.remove(),500)},2300);
 document.querySelectorAll('#tabs button').forEach(b=>{const s=b.querySelector('svg');if(!s)return;const i=el('img');i.src='icons/'+b.dataset.arg+'.png';i.alt='';s.replaceWith(i)});
 const w=(c,f)=>'<svg class="wv '+c+'" viewBox="0 0 800 60" preserveAspectRatio="none"><path fill="'+f+'" d="M0 30Q100 0 200 30T400 30T600 30T800 30V60H0Z"/></svg>';
 q('.card.hero').insertAdjacentHTML('beforeend',w('b','#c77bf0')+w('','#f5f5fc'));
