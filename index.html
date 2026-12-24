@@ -838,7 +838,10 @@ function marketChart(box,d){const W=360,H=190,pl=8,pr=56,pt=14,pb=22;const vs=d.
 function lab(k){if(k.length===7)return new Date(k+'-01T00:00:00').toLocaleDateString(LOC(),{month:'short',year:'2-digit'});return new Date(k+'T00:00:00').toLocaleDateString(LOC(),{day:'2-digit',month:'short'})}
 /* ---- cloud (Supabase) : comptes, synchro, rôles, journal ---- */
 const SB_URL='https://cjrgqnbqeslrcdluasll.supabase.co',SB_KEY='sb_publishable_yGbdvEskKhhbaqr2Iz1nKA_VgIZcGMz';
-const wipeDevice=()=>{noFlush=true;['pq-cloud','pq-jq','pq-gate-skip','pq-owner',KEY].forEach(k=>localStorage.removeItem(k));location.reload()};
+const wipeDevice=()=>{noFlush=true;['pq-cloud','pq-jq','pq-gate-skip','pq-owner',KEY].forEach(k=>localStorage.removeItem(k));
+ /* ce téléphone ne doit plus recevoir les ventes du compte quitté */
+ const stop=navigator.serviceWorker?navigator.serviceWorker.getRegistration().then(r=>r&&r.pushManager&&r.pushManager.getSubscription()).then(s=>s&&s.unsubscribe()).catch(()=>{}):Promise.resolve();
+ Promise.race([stop,new Promise(r=>setTimeout(r,1500))]).then(()=>location.reload())};
 const LOCALK=['pin','pinLen','lang','langDone','lastExport'];
 const isMgr=()=>!!CL.shop&&(CL.role==='manager'||CL.role==='seller');
 const isSeller=()=>!!CL.shop&&CL.role==='seller';
@@ -1360,4 +1363,5 @@ $('#posCode').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefaul
 $('#posClient').addEventListener('change',renderPos);document.addEventListener('change',e=>{const i=e.target.closest&&e.target.closest('input[data-catimg]');if(i&&i.files&&i.files[0]){catPhotoSet(i.dataset.catimg,i.files[0]);i.value=''}});$('#chatIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();chatSend()}});$('#shopSel').addEventListener('change',e=>switchShop(e.target.value));$('#zDate').addEventListener('change',renderZ);
 document.addEventListener('click',e=>{if(e.target.closest('.btn,#tabs button,.seg button'))buzz(8)});
 })();
-</script><script src="src/s-motion.js"></script><script src="src/u-anim.js"></script><script src="src/v-gate.js"></script><script src="src/w-settings.js"></script><script src="src/x-pro.js"></script></body></html>
+</script><script src="src/s-motion.js"></script><script src="src/u-anim.js"></script><script src="src/v-gate.js"></script><script src="src/w-settings.js"></script><script src="src/x-pro.js"></script>
+<script src="src/y-notif.js"></script></body></html>

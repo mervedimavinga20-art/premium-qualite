@@ -17,3 +17,4 @@
 #v-settings[data-sec=cat] #accCard,#v-settings[data-sec=cat] #catCard{padding:0;border:0;box-shadow:none;background:none}
 #v-settings[data-sec=cat] #catCard{padding:16px;background:var(--p);box-shadow:0 6px 22px rgba(40,30,120,.07);border-radius:16px}
 #v-settings[data-sec]~#backBar,body.set-sub #backBar{display:none!important}
+#sMenu .row em{font-style:normal;font-size:1.6rem;width:34px;text-align:center}
