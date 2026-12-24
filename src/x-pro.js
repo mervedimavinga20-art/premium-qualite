@@ -15,7 +15,7 @@ const seller=()=>document.body.classList.contains('role-seller');
 /* barre du bas : 5 entrées */
 const tabs=q('#tabs');const tab=(id,icon)=>{const b=mk('button',id,svg(icon)+'<span></span>');b.type='button';return b};
 /* icônes au trait pour les trois premiers onglets */
-[['home','<path d="M3 11 12 3l9 8v10H3z"/>'],['pos',IC.sell],['sheet',IC.stock]].forEach(([v,p])=>{const b=q('#tabs [data-arg='+v+']');if(!b)return;IC[v]=p;b.querySelectorAll('img,svg').forEach(e=>e.remove());b.insertAdjacentHTML('afterbegin',svg(v))});
+[['home','<path d="M3 11 12 3l9 8v10H3z"/>'],['pos',IC.sell],['sheet',IC.stock],['settings',IC.settings]].forEach(([v,p])=>{const b=q('#tabs [data-arg='+v+']');if(!b)return;IC[v]=p;b.querySelectorAll('img,svg').forEach(e=>e.remove());b.insertAdjacentHTML('afterbegin',svg(v))});
 const bc=tab('tCl','debt'),bm=tab('tMore','plus');bc.dataset.act='go';bc.dataset.arg='clients';tabs.append(bc,bm);
 const more=mk('div','more','<div></div>');document.body.append(more);
 bm.addEventListener('click',()=>{const items=(seller()?[['settings','settings']]:[['resellers','debt'],['suivi','suivi'],['stats','stats'],['settings','settings']]);
