@@ -1,0 +1,16 @@
+/* Mode sombre : suit le réglage du téléphone. Le mode clair reste inchangé. */
+@media screen and (prefers-color-scheme:dark){
+:root{color-scheme:dark;--bg:#0e0d1f;--p:#181633;--p2:#232147;--ln:#322f5e;--g:#8d84ff;--gd:#3b358f;--up:#35d38a;--dn:#ff6b76;--tx:#efeefd;--mu:#a3a0c6}
+input,select,textarea,td input:focus,.tabs,#lock,#okScr,#more div,#dash .box,#dash .quick button,.cb,.cday span,#quickMsg button,#cSum div{background:var(--p);color:var(--tx)}
+.tabs{box-shadow:0 -6px 20px rgba(0,0,0,.35)}
+.tabs button.on svg{background:var(--p2)}
+#dash .bars i{background:var(--gd)}#dash .bars span:last-child i{background:var(--grad)}
+#dash .av i{border-color:var(--bg)}
+#chatList{background:#131129}
+#cClip{background:var(--p2)}
+.sk{background:linear-gradient(90deg,var(--p2) 25%,var(--ln) 50%,var(--p2) 75%);background-size:200% 100%}
+.btn:not(.g2):not(.r),#dash .main{color:#fff}
+#gate input{background:none;border-bottom-color:var(--ln)}
+#gate input:focus{border-bottom-color:var(--g)}
+input:-webkit-autofill{-webkit-text-fill-color:var(--tx);box-shadow:0 0 0 40px var(--p) inset}
+}
