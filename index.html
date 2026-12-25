@@ -2,11 +2,9 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://cjrgqnbqeslrcdluasll.supabase.co; media-src 'self' blob:; connect-src 'self' https://cjrgqnbqeslrcdluasll.supabase.co wss://cjrgqnbqeslrcdluasll.supabase.co https://cdn.jsdelivr.net; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>KINSHASA BRUTE — Gestion</title>
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0e0d1f" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Kinshasa Brute">
@@ -133,14 +131,8 @@ body.print-doc #app,body.print-doc header,body.print-doc .tabs{display:none!impo
 body.print-doc #docWrap{display:block}
 @media print{#toast,.dbar{display:none!important}body{background:#fff;padding:0}#docWrap{padding:0}table.dt{min-width:0}@page{margin:12mm}}
 @media(min-width:900px){body{padding-bottom:0}.tabs{position:sticky;top:57px;bottom:auto;border:0;border-bottom:1px solid var(--ln);max-width:1180px;margin:auto;background:transparent}.tabs button{flex-direction:row;justify-content:center;font-size:.72rem;padding:12px}#toast{bottom:24px}}
-body.role-seller #planLine,body.role-seller #team,body.role-seller #accIn [data-arg=premium],body.role-seller #accIn [data-arg=journal],body.role-seller #shopBar:has(select[style*="display: none"]){display:none!important}
 </style>
 <link rel="stylesheet" href="src/r-design.css">
-<link rel="stylesheet" href="src/t-anim.css">
-<link rel="stylesheet" href="src/v-gate.css">
-<link rel="stylesheet" href="src/w-settings.css">
-<link rel="stylesheet" href="src/x-pro.css">
-<link rel="stylesheet" href="src/z-dark.css">
 </head>
 <body>
 <div class="tape"></div>
@@ -268,10 +260,10 @@ body.role-seller #planLine,body.role-seller #team,body.role-seller #accIn [data-
  <div class="card"><div class="big" id="plStat" style="font-size:1.4rem"></div><p class="mu" style="font-size:.82rem;margin-top:6px" data-i="limitsFree"></p><p class="mu" style="font-size:.82rem" data-i="premList"></p></div>
  <div class="card" id="planCmp"></div>
  <div class="card" id="payCard"><h2 data-i="goPremium"></h2><p id="payHow" style="margin-bottom:10px;line-height:1.5"></p>
-  <div class="fg"><div><label data-i="mpNum"></label><input id="pqNum" readonly></div><div><label data-i="plName"></label><select id="pqPlan"><option value="basic" data-i="plBasic"></option><option value="premium" data-i="plPro" selected></option></select></div><div><label data-i="months"></label><select id="pqMonths"><option value="1">1</option><option value="3">3</option><option value="12">12</option></select></div><div><label data-i="txCode"></label><input id="pqTx" autocomplete="off"></div><div><label data-i="payPhone"></label><input id="pqPhone" inputmode="tel"></div></div>
+  <div class="fg"><div><label data-i="mpNum"></label><input id="pqNum" readonly></div><div><label data-i="months"></label><select id="pqMonths"><option value="1">1</option><option value="3">3</option><option value="6">6</option><option value="12">12</option></select></div><div><label data-i="txCode"></label><input id="pqTx" autocomplete="off"></div><div><label data-i="payPhone"></label><input id="pqPhone" inputmode="tel"></div></div>
   <button class="btn" data-act="payRequest" data-i="iPaid"></button></div>
  <div class="card"><h2 data-i="myReq"></h2><div id="myReqs"></div></div>
- <div class="card" id="adminCard" style="display:none"><h2 data-i="adminTitle"></h2><a class="btn sm" href="admin.html" data-i="adminOpen" style="display:inline-block;text-decoration:none;margin-bottom:10px"></a><div id="adminReqs"></div></div>
+ <div class="card" id="adminCard" style="display:none"><h2 data-i="adminTitle"></h2><div id="adminReqs"></div></div>
 </section>
 <section class="view" id="v-calc">
  <h1 data-i="calc"></h1>
@@ -512,19 +504,19 @@ units|Unités de stock (séparées par des virgules)|Stock units (comma separate
 cats|Catégories d’activité (séparées par des virgules)|Business categories (comma separated)|Categorías de actividad (separadas por comas)|Categorias de atividade (separadas por vírgulas)
 cCat|Catégorie|Category|Categoría|Categoria
 premium|Premium|Premium|Premium|Premium
-goPremium|S’abonner|Subscribe|Suscribirse|Subscrever
+goPremium|Passer à Premium|Go Premium|Pasar a Premium|Passar a Premium
 planFree|Plan Gratuit|Free plan|Plan Gratis|Plano Grátis
-planPrem|Plan Pro jusqu’au {d}|Pro plan until {d}|Plan Pro hasta el {d}|Plano Pro até {d}
-planExp|Abonnement expiré|Subscription expired|Suscripción vencida|Subscrição expirada
+planPrem|Premium jusqu’au {d}|Premium until {d}|Premium hasta el {d}|Premium até {d}
+planExp|Premium expiré|Premium expired|Premium vencido|Premium expirado
 pfTitle|Ce que contient chaque abonnement|What each plan includes|Qué incluye cada plan|O que cada plano inclui
-pfIntro|Choisissez selon votre commerce. Un abonnement couvre toutes vos boutiques.|Pick what fits your business. One subscription covers all your shops.|Elige según tu negocio. Una suscripción cubre todas tus tiendas.|Escolha conforme o seu negócio. Uma subscrição cobre todas as lojas.
-pfFreeH|GRATUIT — 0 FC|FREE — 0 FC|GRATIS — 0 FC|GRÁTIS — 0 FC
+pfIntro|Comparez Gratuit et Premium. Premium couvre toutes vos boutiques avec un seul abonnement.|Compare Free and Premium. One Premium subscription covers all your shops.|Compara Gratis y Premium. Una suscripción Premium cubre todas tus tiendas.|Compare Grátis e Premium. Uma subscrição Premium cobre todas as suas lojas.
+pfFreeH|GRATUIT — 0 $|FREE — $0|GRATIS — 0 $|GRÁTIS — 0 $
 pfFreeS|Pour démarrer et tester, sans limite de temps.|To start and test, no time limit.|Para empezar y probar, sin límite de tiempo.|Para começar e testar, sem limite de tempo.
-pfPremH|PRO|PRO|PRO|PRO
-pfPremS|Tout le Basique, pour une équipe et plusieurs boutiques.|Everything in Basic, for a team and several shops.|Todo lo Básico, para un equipo y varias tiendas.|Tudo do Básico, para uma equipa e várias lojas.
-pfNote|L’application fonctionne aussi hors ligne après la première connexion. Paiement par M-Pesa, activé après vérification. Si l’abonnement expire, vos données restent : seules les fonctions payantes se bloquent.|The app also works offline after the first login. Payment by M-Pesa, activated after checking. If the subscription expires your data stays: only paid features lock.|La app también funciona sin conexión tras el primer inicio. Pago por M-Pesa, activado tras verificar. Si vence, tus datos se conservan: solo se bloquean las funciones de pago.|A app também funciona offline após o primeiro início. Pagamento por M-Pesa, ativado após verificação. Se expirar, os dados ficam: só as funções pagas bloqueiam.
+pfPremH|PREMIUM — 10 $ / mois|PREMIUM — $10 / month|PREMIUM — 10 $ / mes|PREMIUM — 10 $ / mês
+pfPremS|Pour faire grandir votre commerce : équipe, crédits, catalogue, plusieurs boutiques.|To grow your business: team, credit, catalogue, several shops.|Para crecer: equipo, créditos, catálogo, varias tiendas.|Para crescer: equipa, créditos, catálogo, várias lojas.
+pfNote|Sans compte, l’application fonctionne aussi hors ligne sur votre téléphone. Le paiement se fait par M-Pesa et l’accès est activé après vérification. Si Premium expire, vos données restent : seules les fonctions Premium se bloquent.|Without an account the app also works offline on your phone. Payment is by M-Pesa and access is activated after verification. If Premium expires your data stays: only Premium features lock.|Sin cuenta, la app también funciona sin conexión en tu teléfono. El pago es por M-Pesa y el acceso se activa tras verificar. Si Premium vence, tus datos se conservan: solo se bloquean las funciones Premium.|Sem conta, a aplicação também funciona offline no telemóvel. O pagamento é por M-Pesa e o acesso é ativado após verificação. Se o Premium expirar, os seus dados ficam: só as funções Premium bloqueiam.
 pf1|Caisse (point de vente)::Vendez en espèces ou en Mobile Money, scannez les codes-barres, imprimez ou partagez le reçu.|Till (point of sale)::Sell in cash or Mobile Money, scan barcodes, print or share the receipt.|Caja (punto de venta)::Vende en efectivo o Mobile Money, escanea códigos de barras, imprime o comparte el recibo.|Caixa (ponto de venda)::Venda em dinheiro ou Mobile Money, leia códigos de barras, imprima ou partilhe o recibo.
-pf2|Stock jusqu’à 50 articles::Fiche article avec quantité, prix, dépenses, date et alerte de rupture. Au-delà de 50, il faut un abonnement.|Stock up to 50 items::Item sheet with quantity, price, expenses, date and out-of-stock alert. Beyond 50 you need a subscription.|Stock hasta 50 artículos::Ficha con cantidad, precio, gastos, fecha y alerta de agotado. Más de 50 requiere suscripción.|Stock até 50 artigos::Ficha com quantidade, preço, despesas, data e alerta de rutura. Acima de 50 é preciso subscrição.
+pf2|Stock jusqu’à 50 articles::Fiche article avec quantité, prix, dépenses, date et alerte de rupture. Au-delà de 50, il faut Premium.|Stock up to 50 items::Item sheet with quantity, price, expenses, date and out-of-stock alert. Beyond 50 you need Premium.|Stock hasta 50 artículos::Ficha con cantidad, precio, gastos, fecha y alerta de agotado. Más de 50 requiere Premium.|Stock até 50 artigos::Ficha com quantidade, preço, despesas, data e alerta de rutura. Acima de 50 é preciso Premium.
 pf3|Revendeurs et suivi::Donnez de la marchandise à vos revendeurs, notez ce qu’ils ont vendu et ce qu’ils vous doivent.|Resellers and tracking::Hand goods to resellers, record what they sold and what they owe you.|Revendedores y seguimiento::Entrega mercancía a tus revendedores y anota lo que vendieron y lo que te deben.|Revendedores e acompanhamento::Entregue mercadoria aos revendedores e registe o que venderam e o que lhe devem.
 pf4|Rapport Z et comptabilité::Clôture de la journée : espèces, Mobile Money, écart de caisse. Total, dépenses et bénéfice en un coup d’œil.|Z report and accounting::Close the day: cash, Mobile Money, till gap. Total, expenses and profit at a glance.|Informe Z y contabilidad::Cierre del día: efectivo, Mobile Money, diferencia de caja. Total, gastos y beneficio de un vistazo.|Relatório Z e contabilidade::Fecho do dia: dinheiro, Mobile Money, diferença de caixa. Total, despesas e lucro num relance.
 pf5|1 utilisateur + sauvegarde::Le propriétaire seul utilise la boutique. Données sauvegardées sur votre compte, 4 langues, mode hors ligne.|1 user + backup::Only the owner uses the shop. Data saved to your account, 4 languages, offline mode.|1 usuario + copia::Solo el propietario usa la tienda. Datos guardados en tu cuenta, 4 idiomas, modo sin conexión.|1 utilizador + cópia::Só o proprietário usa a loja. Dados guardados na conta, 4 idiomas, modo offline.
@@ -536,8 +528,8 @@ pf10|Chat d’équipe::Messages en direct entre propriétaire, gérants et vende
 pf11|Prévision de stock::L’application calcule quand chaque article sera épuisé selon vos ventes et propose une liste de commande à envoyer au fournisseur.|Stock forecast::The app estimates when each item runs out from your sales and builds an order list for your supplier.|Previsión de stock::La app calcula cuándo se agota cada artículo según tus ventas y crea una lista de pedido para el proveedor.|Previsão de stock::A aplicação calcula quando cada artigo acaba, segundo as vendas, e cria uma lista de encomenda.
 pf12|Catalogue en ligne avec photos::Un lien à partager : vos clients voient articles, prix, photos et disponibilité, et commandent par WhatsApp. Les prix d’achat ne sont jamais publiés.|Online catalogue with photos::One link to share: customers see items, prices, photos and availability and order on WhatsApp. Buying prices are never published.|Catálogo en línea con fotos::Un enlace para compartir: tus clientes ven artículos, precios, fotos y disponibilidad y piden por WhatsApp. Los precios de compra nunca se publican.|Catálogo online com fotos::Um link para partilhar: os clientes veem artigos, preços, fotos e disponibilidade e encomendam por WhatsApp. Os preços de compra nunca são publicados.
 pf13|Plusieurs boutiques::Créez d’autres boutiques sous le même compte, passez de l’une à l’autre, comparez-les et transférez du stock entre elles. Un seul abonnement pour toutes.|Several shops::Create more shops under one account, switch between them, compare them and transfer stock. One subscription for all.|Varias tiendas::Crea más tiendas en la misma cuenta, cambia entre ellas, compáralas y transfiere stock. Una suscripción para todas.|Várias lojas::Crie mais lojas na mesma conta, alterne entre elas, compare-as e transfira stock. Uma subscrição para todas.
-limitsFree|Gratuit : 50 articles, 1 utilisateur.|Free: 50 items, 1 user.|Gratis: 50 artículos, 1 usuario.|Grátis: 50 artigos, 1 utilizador.
-premList|Basique : articles illimités, clients et crédits. Pro : équipe, chat, journal, plusieurs boutiques, catalogue.|Basic: unlimited items, customers and credit. Pro: team, chat, log, several shops, catalogue.|Básico: artículos ilimitados, clientes y créditos. Pro: equipo, chat, registro, varias tiendas, catálogo.|Básico: artigos ilimitados, clientes e créditos. Pro: equipa, chat, registo, várias lojas, catálogo.
+limitsFree|Gratuit : 50 articles, 1 utilisateur, sans journal.|Free: 50 items, 1 user, no log.|Gratis: 50 artículos, 1 usuario, sin registro.|Grátis: 50 artigos, 1 utilizador, sem registo.
+premList|Premium : articles illimités, gérant et équipe, journal des actions.|Premium: unlimited items, manager and team, action log.|Premium: artículos ilimitados, gerente y equipo, registro de acciones.|Premium: artigos ilimitados, gerente e equipa, registo de ações.
 payHow|1. Envoyez {a} par M-Pesa au numéro ci-dessous. 2. Saisissez le code de la transaction reçu par SMS. 3. Votre accès est activé après vérification, en général dans la journée.|1. Send {a} by M-Pesa to the number below. 2. Enter the transaction code from the SMS. 3. Your access is activated after checking, usually within the day.|1. Envía {a} por M-Pesa al número de abajo. 2. Introduce el código de transacción del SMS. 3. Tu acceso se activa tras verificar, normalmente en el día.|1. Envie {a} por M-Pesa para o número abaixo. 2. Introduza o código da transação recebido por SMS. 3. O acesso é ativado após verificação, normalmente no próprio dia.
 mpNum|Numéro M-Pesa|M-Pesa number|Número M-Pesa|Número M-Pesa
 months|Durée (mois)|Duration (months)|Duración (meses)|Duração (meses)
@@ -567,20 +559,8 @@ bkDone|{n} boutique(s) sauvegardée(s) dans vos téléchargements|{n} shop(s) sa
 back|Retour|Back|Atrás|Voltar
 payMany|Vous avez déjà 3 demandes en attente. Patientez la validation.|You already have 3 pending requests. Please wait for validation.|Ya tienes 3 solicitudes pendientes. Espera la validación.|Já tem 3 pedidos pendentes. Aguarde a validação.
 txUsed|Ce code a déjà été utilisé|This code was already used|Este código ya se usó|Este código já foi usado
-limitMsg|Limite du plan Gratuit atteinte : passez à Basique ou Pro|Free plan limit reached: upgrade to Basic or Pro|Límite del plan Gratis alcanzado: pasa a Básico o Pro|Limite do plano Grátis atingido: passe a Básico ou Pro
-premOnly|Réservé aux abonnés|Subscribers only|Solo suscriptores|Só subscritores
-pfBasicS|Tout le Gratuit, pour un commerçant seul.|Everything in Free, for a solo trader.|Todo lo Gratis, para un comerciante solo.|Tudo do Grátis, para um comerciante sozinho.
-pfBasicH|BASIQUE|BASIC|BÁSICO|BÁSICO
-adminOpen|Ouvrir l’espace admin|Open admin area|Abrir panel admin|Abrir área admin
-proActive|Ton plan Pro est encore actif|Your Pro plan is still active|Tu plan Pro sigue activo|O seu plano Pro ainda está ativo
-per12|1 an|1 year|1 año|1 ano
-per3|3 mois|3 months|3 meses|3 meses
-per1|1 mois|1 month|1 mes|1 mês
-plName|Formule|Plan|Plan|Plano
-plPro|Pro|Pro|Pro|Pro
-plBasic|Basique|Basic|Básico|Básico
-plFree|Gratuit|Free|Gratis|Grátis
-planBasic|Plan Basique jusqu’au {d}|Basic plan until {d}|Plan Básico hasta el {d}|Plano Básico até {d}
+limitMsg|Limite du plan Gratuit atteinte : passez à Premium|Free plan limit reached: go Premium|Límite del plan Gratis alcanzado: pasa a Premium|Limite do plano Grátis atingido: passe a Premium
+premOnly|Réservé à Premium|Premium only|Solo Premium|Só Premium
 reqSent|Demande envoyée, en attente de validation|Request sent, awaiting approval|Solicitud enviada, pendiente de validación|Pedido enviado, a aguardar validação
 payDone|Décision enregistrée|Decision saved|Decisión guardada|Decisão guardada
 tPos|Caisse|Checkout|Caja|Caixa
@@ -667,7 +647,7 @@ zAll|Toute la boutique|Whole shop|Toda la tienda|Toda a loja
 ja_zClose|Caisse clôturée|Cash-up closed|Caja cerrada|Caixa fechada
 ja_zReopen|Clôture rouverte|Cash-up reopened|Cierre reabierto|Fecho reaberto
 fcTitle|Prévision de stock|Stock forecast|Previsión de stock|Previsão de stock
-fcLock|Prévision des ruptures et liste de réapprovisionnement : formule Pro.|Stock-out forecast and reorder list: Pro plan.|Previsión de agotados y lista de reposición: plan Pro.|Previsão de ruturas e lista de reposição: plano Pro.
+fcLock|Prévision des ruptures et liste de réapprovisionnement : fonction Premium.|Stock-out forecast and reorder list: Premium feature.|Previsión de roturas y lista de reposición: función Premium.|Previsão de rupturas e lista de reposição: função Premium.
 fcNone|Pas encore assez de ventes pour prévoir.|Not enough sales yet to forecast.|Aún no hay suficientes ventas para prever.|Ainda não há vendas suficientes para prever.
 fcOk|Aucune rupture prévue dans les {n} prochains jours.|No stock-out expected in the next {n} days.|Sin roturas previstas en los próximos {n} días.|Sem rupturas previstas nos próximos {n} dias.
 fcOut|En rupture|Out of stock|Agotado|Esgotado
@@ -705,7 +685,7 @@ ja_remind|Rappel envoyé|Reminder sent|Recordatorio enviado|Lembrete enviado
 ja_clientLimit|Plafond modifié|Limit changed|Límite modificado|Limite alterado
 catTitle|Catalogue en ligne|Online catalogue|Catálogo en línea|Catálogo online
 catHint|Un lien à partager : vos clients voient vos articles, prix et disponibilité, et commandent par WhatsApp. Les prix d’achat ne sont jamais publiés.|A shareable link: customers see your items, prices and availability and order via WhatsApp. Purchase prices are never published.|Un enlace para compartir: tus clientes ven artículos, precios y disponibilidad y piden por WhatsApp. Los precios de compra nunca se publican.|Um link para partilhar: os clientes veem artigos, preços e disponibilidade e encomendam por WhatsApp. Os preços de compra nunca são publicados.
-catLock|Le catalogue en ligne est inclus dans la formule Pro.|The online catalogue is included in the Pro plan.|El catálogo en línea está incluido en el plan Pro.|O catálogo online está incluído no plano Pro.
+catLock|Le catalogue en ligne est une fonction Premium.|The online catalogue is a Premium feature.|El catálogo en línea es una función Premium.|O catálogo online é uma função Premium.
 catNeedCloud|Connectez d’abord la boutique au cloud (Paramètres, compte).|Connect the shop to the cloud first (Settings, account).|Conecta primero la tienda a la nube (Ajustes, cuenta).|Ligue primeiro a loja à nuvem (Definições, conta).
 catEnable|Créer mon catalogue|Create my catalogue|Crear mi catálogo|Criar o meu catálogo
 catUpdate|Mettre à jour|Update|Actualizar|Atualizar
@@ -725,11 +705,11 @@ shopDel|Supprimer cette boutique|Delete this shop|Eliminar esta tienda|Apagar es
 shopDelAsk|Supprimer définitivement « {n} » avec ses articles, ventes, clients, équipe, journal, chat et catalogue ? Impossible à annuler. Tapez le nom exact de la boutique pour confirmer.|Permanently delete “{n}” with its items, sales, clients, team, log, chat and catalogue? This cannot be undone. Type the exact shop name to confirm.|¿Eliminar definitivamente «{n}» con sus artículos, ventas, clientes, equipo, registro, chat y catálogo? No se puede deshacer. Escribe el nombre exacto de la tienda para confirmar.|Apagar definitivamente «{n}» com artigos, vendas, clientes, equipa, registo, chat e catálogo? Não pode ser desfeito. Escreva o nome exato da loja para confirmar.
 shopDelNo|Nom incorrect, suppression annulée|Wrong name, deletion cancelled|Nombre incorrecto, eliminación cancelada|Nome incorreto, eliminação cancelada
 shopLast|Impossible : c’est votre seule boutique|Not possible: this is your only shop|Imposible: es tu única tienda|Impossível: é a sua única loja
-shopDelPrem|Cette boutique porte votre abonnement actif. Supprimez plutôt une autre boutique, ou attendez la fin de l’abonnement.|This shop carries your active subscription. Delete another shop instead, or wait until it ends.|Esta tienda tiene tu suscripción activa. Elimina otra tienda o espera a que termine.|Esta loja tem a sua subscrição ativa. Elimine outra loja ou aguarde o fim.
+shopDelPrem|Cette boutique porte votre abonnement Premium actif. Supprimez plutôt une autre boutique, ou attendez la fin du Premium.|This shop holds your active Premium plan. Delete another shop instead, or wait until Premium ends.|Esta tienda tiene tu plan Premium activo. Elimina otra tienda o espera a que termine el Premium.|Esta loja tem o seu Premium ativo. Apague outra loja ou aguarde o fim do Premium.
 shopDeleted|Boutique supprimée|Shop deleted|Tienda eliminada|Loja apagada
 shopMade|Boutique créée|Shop created|Tienda creada|Loja criada
 shopSwitched|Boutique : {n}|Shop: {n}|Tienda: {n}|Loja: {n}
-shopNeedPrem|Plusieurs boutiques : formule Pro|Several shops: Pro plan|Varias tiendas: plan Pro|Várias lojas: plano Pro
+shopNeedPrem|Plusieurs boutiques : fonction Premium|Several shops: Premium feature|Varias tiendas: función Premium|Várias lojas: função Premium
 mTitle|Toutes mes boutiques|All my shops|Todas mis tiendas|Todas as minhas lojas
 mSales|Ventes du jour|Today’s sales|Ventas de hoy|Vendas de hoje
 mDebt|Créances|Receivables|Por cobrar|A receber
@@ -762,7 +742,7 @@ chatSendB|Envoyer|Send|Enviar|Enviar
 chatPh|Écrire un message…|Write a message…|Escribe un mensaje…|Escreva uma mensagem…
 chatEmpty|Aucun message. Écrivez le premier.|No messages yet. Write the first one.|Aún no hay mensajes. Escribe el primero.|Ainda sem mensagens. Escreva a primeira.
 chatErr|Message non envoyé (SQL du chat lancé ? Premium actif ?)|Message not sent (chat SQL run? Premium active?)|Mensaje no enviado (¿SQL del chat ejecutado? ¿Premium activo?)|Mensagem não enviada (SQL do chat executado? Premium ativo?)
-chatLock|Le chat d’équipe est inclus dans la formule Pro|Team chat is included in the Pro plan|El chat del equipo está incluido en el plan Pro|O chat da equipa está incluído no plano Pro
+chatLock|Le chat d’équipe est une fonction Premium|Team chat is a Premium feature|El chat del equipo es una función Premium|O chat da equipa é uma função Premium
 chatNew|{n} : {m}|{n}: {m}|{n}: {m}|{n}: {m}
 waHi|Bonjour {n}, voici votre point chez {b} : remis {g}, vendu {s}, versé {p}, reste à payer {r}. Merci !|Hello {n}, your balance at {b}: given {g}, sold {s}, paid {p}, balance due {r}. Thanks!|Hola {n}, tu situación en {b}: entregado {g}, vendido {s}, pagado {p}, pendiente {r}. ¡Gracias!|Olá {n}, o seu ponto na {b}: entregue {g}, vendido {s}, pago {p}, em falta {r}. Obrigado!
 `.trim().split('\n').forEach(l=>{const a=l.split('|');D[a[0]]=a.slice(1)});
@@ -783,9 +763,9 @@ const LOC=()=>LANGS[LI()][2];
 function t(k,p){const a=D[k];let s=a?(a[LI()]||a[0]):k;if(p)for(const x in p)s=s.split('{'+x+'}').join(p[x]);return s}
 function applyI18n(){document.documentElement.lang=LANG;$$('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));$$('[data-ph]').forEach(e=>e.placeholder=t(e.dataset.ph));$$('[data-ti]').forEach(e=>{e.title=t(e.dataset.ti);e.setAttribute('aria-label',t(e.dataset.ti))});$('#bLang').textContent=LANG.toUpperCase()}
 /* ---- state ---- */
-const DEF=()=>({v:3,brand:{name:'KINSHASA BRUTE',slogan:'Gérez. Vendez. Encaissez.',signature:'',logo:'',city:'',email:'',phone:'',addr:''},set:{owner:'',units:['Pc','kg','L','Carton'],cats:['Mode','Alimentation','Cosmétiques','Quincaillerie'],manager:'',monnaie:'$',taux:2800,lowStock:5,lateDays:14,salaryPct:20,loyaltyPct:2,basis:'prevu',pin:'',lang:'fr',langDone:false,pinLen:4},books:[{id:'b1',label:'Fiche 1',rows:[]}],cur:'b1',resellers:[],moves:[],pays:[],clients:[],cbl:[],closures:[],view:'home'});
+const DEF=()=>({v:3,brand:{name:'KINSHASA BRUTE',slogan:'Gérez. Vendez. Encaissez.',signature:'Propulsé par KINSHASA BRUTE',logo:'',city:'',email:'',phone:'',addr:''},set:{owner:'',units:['Pc','kg','L','Carton'],cats:['Mode','Alimentation','Cosmétiques','Quincaillerie'],manager:'',monnaie:'$',taux:2800,lowStock:5,lateDays:14,salaryPct:20,loyaltyPct:2,basis:'prevu',pin:'',lang:'fr',langDone:false,pinLen:4},books:[{id:'b1',label:'Fiche 1',rows:[]}],cur:'b1',resellers:[],moves:[],pays:[],clients:[],cbl:[],closures:[],view:'home'});
 let state=DEF(),noFlush=false;
-function fixup(s){if(s.brand){if(s.brand.name==='PREMIUM QUALITÉ')s.brand.name='KINSHASA BRUTE';if(s.brand.signature==='Propulsé par PREMIUM QUALITÉ')s.brand.signature='Propulsé par KINSHASA BRUTE'}if(/^Propulsé par/.test(s.brand.signature||''))s.brand.signature='';const d=DEF();s.brand=Object.assign(d.brand,s.brand||{});s.set=Object.assign(d.set,s.set||{});s.v=3;
+function fixup(s){if(s.brand){if(s.brand.name==='PREMIUM QUALITÉ')s.brand.name='KINSHASA BRUTE';if(s.brand.signature==='Propulsé par PREMIUM QUALITÉ')s.brand.signature='Propulsé par KINSHASA BRUTE'}const d=DEF();s.brand=Object.assign(d.brand,s.brand||{});s.set=Object.assign(d.set,s.set||{});s.v=3;
  if(!Array.isArray(s.books)||!s.books.length)s.books=d.books;
  s.books.forEach(b=>{b.id=b.id||uid();b.label=b.label||'Fiche';b.rows=(b.rows||[]).map(r=>{r.id=r.id||uid();if(r.cost==null){r.cost=Math.max(0,num(r.price)-num(r.gain||0));delete r.gain}r.exp=num(r.exp);r.cost=num(r.cost);r.qty=num(r.qty);if(r.cost>0){r.exp=Math.round((r.exp+r.qty*r.cost)*100)/100;r.cost=0}r.price=num(r.price);r.desc=r.desc||'';r.uom=r.uom||'Pc';r.cat=r.cat||'';r.code=r.code||'';r.date=r.date||'';r.rem=r.rem||'';return r})});
  if(!s.books.some(b=>b.id===s.cur))s.cur=s.books[0].id;
@@ -853,10 +833,6 @@ function marketChart(box,d){const W=360,H=190,pl=8,pr=56,pt=14,pb=22;const vs=d.
 function lab(k){if(k.length===7)return new Date(k+'-01T00:00:00').toLocaleDateString(LOC(),{month:'short',year:'2-digit'});return new Date(k+'T00:00:00').toLocaleDateString(LOC(),{day:'2-digit',month:'short'})}
 /* ---- cloud (Supabase) : comptes, synchro, rôles, journal ---- */
 const SB_URL='https://cjrgqnbqeslrcdluasll.supabase.co',SB_KEY='sb_publishable_yGbdvEskKhhbaqr2Iz1nKA_VgIZcGMz';
-const wipeDevice=()=>{noFlush=true;['pq-cloud','pq-jq','pq-gate-skip','pq-owner',KEY].forEach(k=>localStorage.removeItem(k));
- /* ce téléphone ne doit plus recevoir les ventes du compte quitté */
- const stop=navigator.serviceWorker?navigator.serviceWorker.getRegistration().then(r=>r&&r.pushManager&&r.pushManager.getSubscription()).then(s=>s&&s.unsubscribe()).catch(()=>{}):Promise.resolve();
- Promise.race([stop,new Promise(r=>setTimeout(r,1500))]).then(()=>location.reload())};
 const LOCALK=['pin','pinLen','lang','langDone','lastExport'];
 const isMgr=()=>!!CL.shop&&(CL.role==='manager'||CL.role==='seller');
 const isSeller=()=>!!CL.shop&&CL.role==='seller';
@@ -878,20 +854,12 @@ function mergeDocs(base,loc,rem){const B=flat(base),L=flat(loc),R=flat(rem),M={}
  rowIds.forEach(id=>{if(!M.rows[id])return;const r=JSON.parse(M.rows[id]),b=doc.books.find(x=>x.id===r.bid);if(b){delete r.bid;b.rows.push(r)}});
  ['resellers','moves','pays','clients','cbl','closures'].forEach(k=>ord(k).forEach(id=>{if(M[k][id])doc[k].push(JSON.parse(M[k][id]))}));return doc}
 const clone=o=>JSON.parse(JSON.stringify(o));
-function setDoc(d){d=clone(d);restoring=true;const keep={};LOCALK.forEach(k=>keep[k]=state.set[k]);const cur0=state.cur;state.brand=Object.assign({},d.brand);if(/^Propulsé par/.test(state.brand.signature||''))state.brand.signature='';state.set=Object.assign({},d.set,keep);state.books=d.books;state.resellers=d.resellers;state.moves=d.moves;state.pays=d.pays;state.clients=d.clients||[];state.cbl=d.cbl||[];state.closures=d.closures||[];state.cur=cur0;fixup(state);last=snap();flush();restoring=false}
+function setDoc(d){d=clone(d);restoring=true;const keep={};LOCALK.forEach(k=>keep[k]=state.set[k]);const cur0=state.cur;state.brand=Object.assign({},d.brand);state.set=Object.assign({},d.set,keep);state.books=d.books;state.resellers=d.resellers;state.moves=d.moves;state.pays=d.pays;state.clients=d.clients||[];state.cbl=d.cbl||[];state.closures=d.closures||[];state.cur=cur0;fixup(state);last=snap();flush();restoring=false}
 const typing=()=>{const a=document.activeElement;return a&&/^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName)&&!a.closest('#dlg,#lock')&&a.closest('#app')};
 const hasLocalData=()=>state.books.some(b=>b.rows.length)||state.resellers.length||state.moves.length||state.pays.length;
 function scheduleSync(ms){if(!sb||!CL.shop||!cloudUser)return;clearTimeout(syncT);syncT=setTimeout(sync,ms||0)}
-/* Vendeur : envoie seulement ses nouveautés, puis recharge la copie sans prix d'achat */
-const readShop=async(id,role)=>{if(role!=='seller')return sb.from('shops').select('data,rev').eq('id',id).single();const r=await sb.rpc('seller_get',{s:id});return{data:r.data,error:r.error}};
-async function sellerSync(){const id=CL.shop,loc=pack(),base=CL.base||{},p={};
- ['clients','moves','cbl','closures'].forEach(k=>{const old=new Set((base[k]||[]).map(x=>x.id));p[k]=(loc[k]||[]).filter(x=>!old.has(x.id)&&(k!=='moves'||x.rid==='shop'))});
- let refused=0;if(Object.values(p).some(a=>a.length)){const u=await sb.rpc('seller_push',{s:id,p});if(u.error)throw u.error;refused=u.data.refused}
- const r=await readShop(id,'seller');if(r.error)throw r.error;if(id!==CL.shop)return;
- if(typing()||!sameFlat(flat(pack()),flat(loc))){syncAgain=true;return}
- setDoc(r.data.data);CL.base=clone(r.data.data);CL.rev=r.data.rev;saveCL();renderAll();if(refused)toast(t('cErr',{e:refused+' ✗'}))}
 async function sync(){if(!sb||!CL.shop||!cloudUser)return;if(syncing){syncAgain=true;return}syncing=true;cstat='sync';updCloudUI();
- try{if(isSeller()){await sellerSync();cstat='ok'}else for(let n=0;n<3;n++){const r0=await sb.from('shops').select('data,rev').eq('id',CL.shop).single();if(r0.error)throw r0.error;const rem=r0.data.data&&r0.data.data.books?r0.data.data:null,loc=pack();
+ try{for(let n=0;n<3;n++){const r0=await sb.from('shops').select('data,rev').eq('id',CL.shop).single();if(r0.error)throw r0.error;const rem=r0.data.data&&r0.data.data.books?r0.data.data:null,loc=pack();
    const merged=rem?mergeDocs(CL.base||rem,loc,rem):loc;
    if(!rem||!sameFlat(flat(merged),flat(rem))){const u=await sb.from('shops').update({data:merged,rev:r0.data.rev+1,updated_at:new Date().toISOString()}).eq('id',CL.shop).eq('rev',r0.data.rev).select('rev');if(u.error)throw u.error;if(!u.data||!u.data.length)continue;CL.rev=r0.data.rev+1}else CL.rev=r0.data.rev;
    if(!sameFlat(flat(pack()),flat(merged))){if(typing()){syncAgain=true;break}if(!sameFlat(flat(pack()),flat(loc))){syncAgain=true;break}setDoc(merged);CL.base=clone(merged);saveCL();renderAll()}else{CL.base=clone(merged);saveCL()}
@@ -912,15 +880,13 @@ async function cloudInit(){try{try{await loadSB()}catch(e){cstat='err';updCloudU
 async function recoverPw(){const p=await ask(t('rstNew'),{input:1,type:'password'});if(!p)return;if(p.length<6){toast(t('tAuthNeed'));return recoverPw()}try{const r=await sb.auth.updateUser({password:p});if(r.error)throw r.error;toast(t('rstOk'));try{history.replaceState(null,'',location.pathname)}catch(e){}if(cloudUser&&!CL.shop)await attach();updCloudUI()}catch(e){authErr(e)}}
 function subscribe(){try{chatSub()}catch(e){}try{if(chan)sb.removeChannel(chan);chan=sb.channel('shop-'+CL.shop).on('postgres_changes',{event:'UPDATE',schema:'public',table:'shops',filter:'id=eq.'+CL.shop},()=>scheduleSync(300)).subscribe()}catch(e){}}
 function applyRole(){document.body.classList.toggle('role-manager',isMgr());document.body.classList.toggle('role-seller',isSeller());if(isSeller()&&!SELL_OK.includes(state.view))showView('pos')}
-async function attach(){const prev=CL.email||localStorage.getItem('pq-owner');if(prev&&prev.toLowerCase()!==String(cloudUser.email).toLowerCase())return wipeDevice();localStorage.setItem('pq-owner',cloudUser.email);const r=await sb.from('members').select('shop_id,role,email').eq('user_id',cloudUser.id);if(r.error){cstat='err';return}
- const m=r.data&&(r.data.find(x=>x.shop_id===CL.shop)||r.data.find(x=>x.role==='owner')||r.data[0]);if(!m){if(CL.shop)return wipeDevice();CL.shop='';CL.role='';CL.email=cloudUser.email;saveCL();applyRole();cstat='noshop';return}
- if(CL.shop!==m.shop_id){const sh=await readShop(m.shop_id,m.role);if(sh.error){cstat='err';return}
+async function attach(){const r=await sb.from('members').select('shop_id,role,email').eq('user_id',cloudUser.id);if(r.error){cstat='err';return}
+ const m=r.data&&(r.data.find(x=>x.shop_id===CL.shop)||r.data.find(x=>x.role==='owner')||r.data[0]);if(!m){CL.shop='';CL.role='';CL.email=cloudUser.email;saveCL();applyRole();cstat='noshop';return}
+ if(CL.shop!==m.shop_id){const sh=await sb.from('shops').select('data,rev').eq('id',m.shop_id).single();if(sh.error){cstat='err';return}
   const has=sh.data.data&&sh.data.data.books;if(has&&hasLocalData()&&!await ask(t('cfJoin'),{danger:1})){await ACT.cOut();return}
-  CL={shop:m.shop_id,rev:sh.data.rev,base:has?clone(sh.data.data):null,role:m.role,email:cloudUser.email};if(has){setDoc(sh.data.data)}else if(m.role==='seller'){cstat='err';return}saveCL();renderAll()}
+  CL={shop:m.shop_id,rev:sh.data.rev,base:has?clone(sh.data.data):null,role:m.role,email:cloudUser.email};if(has){setDoc(sh.data.data)}saveCL();renderAll()}
  CL.role=m.role;CL.email=cloudUser.email;saveCL();applyRole();subscribe();log('login',CL.email);await sync();loadPlan();loadShops()}
-async function loadTeam(){const e=$('#team');if(!CL.shop||!sb){e.textContent='';return}const id=CL.shop,r=await sb.from('members').select('email,role').eq('shop_id',id);if(id!==CL.shop)return;e.textContent='';
- const L={fr:['Retirer','Retirer {e} de l’équipe ?'],en:['Remove','Remove {e} from the team?'],es:['Quitar','¿Quitar a {e} del equipo?'],pt:['Remover','Remover {e} da equipa?']}[state.set.lang]||['Retirer','{e} ?'];
- (r.data||[]).forEach(x=>{const row=h('div',{class:'mbr'});row.append(h('span',{text:x.email+' ('+roleLbl(x.role)+')'}));if(CL.role==='owner'&&x.role!=='owner'){const bt=h('button',{class:'btn sm r',text:L[0]});bt.type='button';bt.onclick=async()=>{if(!await ask(L[1].replace('{e}',x.email),{danger:1}))return;const d=await sb.rpc('remove_member',{s:id,mail:x.email});if(d.error||d.data!=='ok')toast(t('cErr',{e:d.error?d.error.message:d.data}));loadTeam()};row.append(bt)}e.append(row)})}
+async function loadTeam(){const e=$('#team');if(!CL.shop||!sb){e.textContent='';return}const r=await sb.from('members').select('email,role').eq('shop_id',CL.shop);e.textContent=(r.data||[]).map(x=>x.email+' ('+roleLbl(x.role)+')').join('  ·  ')}
 function updCloudUI(){if(!$('#accSt'))return;const on=!!(sb&&cloudUser),sh=!!CL.shop;const st=cstat==='sync'?t('cSyncing'):cstat==='ok'?t('cSyncOk'):cstat==='err'?t('cSyncErr'):'';
  $('#accOut').style.display=on?'none':'';$('#accIn').style.display=on?'':'none';$('#bCreate').style.display=on&&!sh&&cstat!=='err'?'':'none';$('#ownTeam').style.display=on&&sh&&CL.role==='owner'?'':'none';
  $('#planLine').textContent=sh?planText():'';$('#accSt').textContent=!on?(CL.email&&CL.shop?t('cOn',{e:CL.email,r:roleLbl(CL.role),s:t('cSyncErr')}):t('cOff')):sh?t('cOn',{e:CL.email,r:roleLbl(CL.role),s:st}):t('cNoShop');
@@ -933,23 +899,18 @@ async function cAuth(kind){const em=$('#aMail').value.trim(),pw=$('#aPass').valu
 let PLN={plan:'free',until:null,cfg:{},admin:false,reqs:[]};
 const isPrem=()=>PLN.plan==='premium'&&PLN.until&&new Date(PLN.until)>new Date();
 const gated=()=>!!CL.shop&&!isPrem();
-const isPaid=()=>(PLN.plan==='premium'||PLN.plan==='basic')&&PLN.until&&new Date(PLN.until)>new Date();
-const PRICES={basic:{1:10000,3:27000,12:100000},premium:{1:20000,3:54000,12:200000}};
-const price=(pl,m)=>num(PLN.cfg['price_'+(pl==='basic'?'basic':'pro')+'_'+m])||PRICES[pl][m];
-const fc=n=>Math.round(num(n)).toLocaleString(LOC())+' FC';
-async function loadPlan(){if(!sb||!cloudUser||!CL.shop)return;try{const pi=await sb.rpc('plan_info',{s:CL.shop});if(pi.data&&pi.data.plan){PLN.plan=pi.data.plan;PLN.until=pi.data.until}else{const r=await sb.from('shops').select('plan,plan_until').eq('id',CL.shop).single();if(r.data){PLN.plan=r.data.plan;PLN.until=r.data.plan_until}}const c=await sb.from('app_config').select('key,value');(c.data||[]).forEach(x=>PLN.cfg[x.key]=x.value);const a=await sb.rpc('is_admin');PLN.admin=a.data===true;const q=await sb.from('payment_requests').select('*').order('created_at',{ascending:false}).limit(60);PLN.reqs=q.data||[]}catch(e){}updCloudUI();renderCatalog();renderForecast(); chatFab();if(!CH.chan||!CH.msgs.length)chatLoad();if(state.view==='premium')renderPremium()}
-function planText(){if(!CL.shop)return t('planFree');if(isPaid())return t(isPrem()?'planPrem':'planBasic',{d:new Date(PLN.until).toLocaleDateString(LOC())});return PLN.plan!=='free'?t('planExp'):t('planFree')}
+const price=()=>num(PLN.cfg.price_month)||10;
+async function loadPlan(){if(!sb||!cloudUser||!CL.shop)return;try{const pi=await sb.rpc('plan_info',{s:CL.shop});if(pi.data&&pi.data.plan){PLN.plan=pi.data.plan;PLN.until=pi.data.until}else{const r=await sb.from('shops').select('plan,plan_until').eq('id',CL.shop).single();if(r.data){PLN.plan=r.data.plan;PLN.until=r.data.plan_until}}const c=await sb.from('app_config').select('key,value');(c.data||[]).forEach(x=>PLN.cfg[x.key]=x.value);const a=await sb.rpc('is_admin');PLN.admin=a.data===true;const q=await sb.from('payment_requests').select('id,email,months,amount,tx,phone,status,created_at').order('created_at',{ascending:false}).limit(60);PLN.reqs=q.data||[]}catch(e){}updCloudUI();renderCatalog();renderForecast(); chatFab();if(!CH.chan||!CH.msgs.length)chatLoad();if(state.view==='premium')renderPremium()}
+function planText(){if(!CL.shop)return t('planFree');if(isPrem())return t('planPrem',{d:new Date(PLN.until).toLocaleDateString(LOC())});return PLN.plan==='premium'?t('planExp'):t('planFree')}
 const usd=n=>'$'+(Math.round(n*100)/100).toLocaleString(LOC(),{maximumFractionDigits:2});
-const PF=[['pf1',0],['pf2',0],['pf3',0],['pf4',0],['pf5',0],['pf6',1],['pf7',1],['pf8',2],['pf9',2],['pf10',2],['pf11',2],['pf12',2],['pf13',2]];
-function renderPlanCmp(){const B=$('#planCmp');if(!B)return;const row=(k,p)=>{const [n,d]=t(k).split('::');return'<div style="padding:9px 0;border-top:1px solid var(--ln)"><div style="font-weight:700"><span style="color:var(--g)">'+(p?'★':'✓')+'</span> '+esc(n)+'</div><div class="mu" style="font-size:.84rem;line-height:1.45">'+esc(d||'')+'</div></div>'};
- const prices=pl=>'<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0">'+[1,3,12].map(m=>'<div style="border:1px solid var(--ln);border-radius:10px;padding:7px 4px;text-align:center"><div class="mu" style="font-size:.72rem">'+esc(t('per'+m))+'</div><b style="font-size:.84rem">'+esc(fc(price(pl,m)))+'</b></div>').join('')+'</div>';
- const sec=(h,s,n,pl)=>'<div style="font-family:var(--fd);font-size:1.1rem;margin-top:16px;color:var(--g)">'+esc(t(h))+'</div><div class="mu" style="font-size:.8rem">'+esc(t(s))+'</div>'+(pl?prices(pl):'')+PF.filter(x=>x[1]===n).map(x=>row(x[0],n)).join('');
- B.innerHTML='<h2>'+esc(t('pfTitle'))+'</h2><p class="mu" style="font-size:.84rem;margin:4px 0 0;line-height:1.45">'+esc(t('pfIntro'))+'</p>'+sec('pfFreeH','pfFreeS',0)+sec('pfBasicH','pfBasicS',1,'basic')+sec('pfPremH','pfPremS',2,'premium')+'<p class="mu" style="font-size:.78rem;margin-top:12px;line-height:1.45">'+esc(t('pfNote'))+'</p>'}
-function renderPremium(){renderPlanCmp();$('#plStat').textContent=planText();$('#pqNum').value=PLN.cfg.mpesa_number||'';const m=num($('#pqMonths').value)||1,pl=$('#pqPlan').value;$('#payHow').textContent=t('payHow',{a:fc(price(pl,m))});
- const st={pending:'reqPending',approved:'reqOk',rejected:'reqNo'};const row=(x,adm)=>'<div class="wl" style="cursor:default;flex-wrap:wrap"><div class="nm" style="min-width:60%">'+esc(x.email||'')+' · '+esc(t(x.plan==='basic'?'plBasic':'plPro'))+' · '+x.months+' · '+esc(x.cur==='FC'?fc(x.amount):usd(num(x.amount)))+'<br><span class="mu" style="font-weight:400">'+esc(x.tx)+(x.phone?' · '+esc(x.phone):'')+' · '+esc(new Date(x.created_at).toLocaleDateString(LOC()))+'</span></div><span class="bd '+(x.status==='approved'?'ok':x.status==='rejected'?'retard':'cours')+'">'+esc(t(st[x.status]||'reqPending'))+'</span>'+(adm&&x.status==='pending'?'<button class="btn sm" data-act="payApprove" data-id="'+x.id+'">'+esc(t('approve'))+'</button><button class="btn sm g2" data-act="payReject" data-id="'+x.id+'">'+esc(t('reject'))+'</button>':'')+'</div>';
+const PF=[['pf1',0],['pf2',0],['pf3',0],['pf4',0],['pf5',0],['pf6',1],['pf7',1],['pf8',1],['pf9',1],['pf10',1],['pf11',1],['pf12',1],['pf13',1]];
+function renderPlanCmp(){const B=$('#planCmp');if(!B)return;const row=(k,p)=>{const [n,d]=t(k).split('::');return'<div style="padding:9px 0;border-top:1px solid var(--ln)"><div style="font-weight:700">'+(p?'<span style="color:var(--g)">★</span> ':'<span style="color:var(--g)">✓</span> ')+esc(n)+'</div><div class="mu" style="font-size:.84rem;line-height:1.45">'+esc(d||'')+'</div></div>'};
+ B.innerHTML='<h2>'+esc(t('pfTitle'))+'</h2><p class="mu" style="font-size:.84rem;margin:4px 0 10px;line-height:1.45">'+esc(t('pfIntro'))+'</p><div style="font-family:var(--fd);font-size:1.1rem;margin-top:8px">'+esc(t('pfFreeH'))+'</div><div class="mu" style="font-size:.8rem">'+esc(t('pfFreeS'))+'</div>'+PF.filter(x=>!x[1]).map(x=>row(x[0],0)).join('')+'<div style="font-family:var(--fd);font-size:1.1rem;margin-top:16px;color:var(--g)">'+esc(t('pfPremH'))+'</div><div class="mu" style="font-size:.8rem">'+esc(t('pfPremS'))+'</div>'+PF.filter(x=>x[1]).map(x=>row(x[0],1)).join('')+'<p class="mu" style="font-size:.78rem;margin-top:12px;line-height:1.45">'+esc(t('pfNote'))+'</p>'}
+function renderPremium(){renderPlanCmp();$('#plStat').textContent=planText();$('#pqNum').value=PLN.cfg.mpesa_number||'';const m=num($('#pqMonths').value)||1;$('#payHow').textContent=t('payHow',{a:usd(price()*m)});
+ const st={pending:'reqPending',approved:'reqOk',rejected:'reqNo'};const row=(x,adm)=>'<div class="wl" style="cursor:default;flex-wrap:wrap"><div class="nm" style="min-width:60%">'+esc(x.email||'')+' · '+x.months+' · '+esc(usd(num(x.amount)))+'<br><span class="mu" style="font-weight:400">'+esc(x.tx)+(x.phone?' · '+esc(x.phone):'')+' · '+esc(new Date(x.created_at).toLocaleDateString(LOC()))+'</span></div><span class="bd '+(x.status==='approved'?'ok':x.status==='rejected'?'retard':'cours')+'">'+esc(t(st[x.status]||'reqPending'))+'</span>'+(adm&&x.status==='pending'?'<button class="btn sm" data-act="payApprove" data-id="'+x.id+'">'+esc(t('approve'))+'</button><button class="btn sm g2" data-act="payReject" data-id="'+x.id+'">'+esc(t('reject'))+'</button>':'')+'</div>';
  const mine=PLN.reqs.filter(x=>PLN.admin?x.email===CL.email:true);$('#myReqs').innerHTML=mine.length?mine.map(x=>row(x,false)).join(''):'<div class="empty">'+esc(t('noReq'))+'</div>';
  $('#adminCard').style.display=PLN.admin?'':'none';if(PLN.admin){const all=PLN.reqs.filter(x=>x.status==='pending');$('#adminReqs').innerHTML=all.length?all.map(x=>row(x,true)).join(''):'<div class="empty">'+esc(t('noReq'))+'</div>'}}
-const prRes=r=>r==='ok'?'tOk':r==='tx_utilise'?'txUsed':r==='trop_de_demandes'?'payMany':r==='premium'?'premOnly':r==='pro_actif'?'proActive':'cErr';
+const prRes=r=>r==='ok'?'tOk':r==='tx_utilise'?'txUsed':r==='trop_de_demandes'?'payMany':r==='premium'?'premOnly':'cErr';
 /* ---- Caisse : scan, panier, encaissement, entrée en stock ---- */
 let POS={mode:'sale',pay:'cash',cart:[],stream:null,det:null,raf:0,zx:null,lastCode:'',lastT:0,busy:false};
 const allRows=()=>state.books.flatMap(b=>b.rows);
@@ -975,11 +936,11 @@ async function scanStart(){if(POS.stream||POS.zx)return;const v=$('#scanVid');if
 function scanStop(){cancelAnimationFrame(POS.raf);if(POS.stream){POS.stream.getTracks().forEach(x=>x.stop());POS.stream=null}if(POS.zx){try{POS.zx.reset()}catch(e){}POS.zx=null}POS.det=null;const v=$('#scanVid');if(v){v.srcObject=null;v.style.display='none'}const a=$('#scanB'),b=$('#scanStopB');if(a)a.style.display='';if(b)b.style.display='none'}
 function loadZX(){return new Promise((res,rej)=>{if(window.ZXing)return res();const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js';s.onload=res;s.onerror=()=>rej({name:'net'});document.head.append(s)})}
 /* ---- Clients : crédits nominatifs, cashback, reçus ---- */
-const lockedPrem=()=>!!CL.shop&&!isPaid();
+const lockedPrem=()=>gated();
 const cDue=id=>state.moves.reduce((s,m)=>m.cid===id&&m.credit?s+m.sold*m.price:s,0)-state.pays.reduce((s,p)=>p.rid==='c:'+id?s+num(p.amount):s,0);
-window.pqLang=()=>state.set.lang;const cCb=id=>Math.round(state.cbl.reduce((s,x)=>x.cid===id?s+num(x.amount):s,0)*100)/100;
+const cCb=id=>Math.round(state.cbl.reduce((s,x)=>x.cid===id?s+num(x.amount):s,0)*100)/100;
 function renderClients(){renderDebts();const L=$('#clientList');L.innerHTML='';if(!state.clients.length){L.innerHTML='<div class="empty">'+esc(t('noClients'))+'</div>';return}
- state.clients.slice().sort((a,b)=>cDue(b.id)-cDue(a.id)).forEach(c=>{const d=cDue(c.id),cb=cCb(c.id),ag=cAge(c.id),el=h('div',{class:'rc'});el.dataset.cid=c.id;el.innerHTML='<div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><div class="rn">'+esc(c.name)+'</div><span class="bd '+(d>0?'retard':'ok')+'">'+esc(d>0?t('owes')+' '+money(d):t('stOk'))+'</span></div><div class="mu" style="font-size:.8rem">'+esc(c.phone||'')+(d>0&&ag>=0?' · '+esc(t('debtAge',{n:ag})):'')+'</div><div class="rg" style="grid-template-columns:repeat(2,1fr)"><div class="mu">'+esc(t('cashback'))+'<b class="up">'+esc(money(cb))+'</b></div><div class="mu">'+esc(t('limitL'))+'<b>'+esc(num(c.limit)>0?money(num(c.limit)):'—')+'</b></div></div>'+(c.rem?'<div class="mu" style="font-size:.75rem">'+esc(t('lastRem',{d:fdate(c.rem)}))+'</div>':'');
+ state.clients.slice().sort((a,b)=>cDue(b.id)-cDue(a.id)).forEach(c=>{const d=cDue(c.id),cb=cCb(c.id),ag=cAge(c.id),el=h('div',{class:'rc'});el.innerHTML='<div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><div class="rn">'+esc(c.name)+'</div><span class="bd '+(d>0?'retard':'ok')+'">'+esc(d>0?t('owes')+' '+money(d):t('stOk'))+'</span></div><div class="mu" style="font-size:.8rem">'+esc(c.phone||'')+(d>0&&ag>=0?' · '+esc(t('debtAge',{n:ag})):'')+'</div><div class="rg" style="grid-template-columns:repeat(2,1fr)"><div class="mu">'+esc(t('cashback'))+'<b class="up">'+esc(money(cb))+'</b></div><div class="mu">'+esc(t('limitL'))+'<b>'+esc(num(c.limit)>0?money(num(c.limit)):'—')+'</b></div></div>'+(c.rem?'<div class="mu" style="font-size:.75rem">'+esc(t('lastRem',{d:fdate(c.rem)}))+'</div>':'');
   const bt=(k,l,cls)=>h('button',{class:'btn sm '+(cls||'g2'),text:l,data:{act:k,id:c.id}});const lb=bt('clientLimit',t('limitL'));lb.setAttribute('data-own','');el.append(h('div',{class:'btns',style:'margin:0'},[bt('clientPay',t('encash'),d>0?'':'g2'),bt('clientWA',t('remind')),lb,bt('delClient','×','r')]));L.append(el)})}
 function receiptText(o){const b=state.brand,L=[b.name+(b.phone?' · '+b.phone:''),fdate(todayS()),''];o.lines.forEach(l=>L.push(l.d+' x'+nf(l.q)+' = '+money(l.q*l.p)));if(o.disc>0)L.push(t('rcCb')+' : -'+money(o.disc));L.push('',t('dTotal')+' : '+money(o.net),o.credit?t('rcCredit')+' : '+money(o.due):t(o.pm==='momo'?'rcMomo':'rcPaid'));if(o.cl)L.push(t('rcCbBal')+' : '+money(cCb(o.cl.id)));L.push('',t('rcThanks'));if(b.signature)L.push(b.signature);return L.join('\n')}
 
@@ -1065,7 +1026,7 @@ let SHOPS=[];
 const shopName=id=>{const s=SHOPS.find(x=>x.id===id);return s?s.name:'?'};
 const trName=rid=>shopName(String(rid).slice(3));
 async function loadShops(){if(!sb||!cloudUser)return;try{const r=await sb.from('members').select('shop_id,role,email').eq('user_id',cloudUser.id);if(r.error||!r.data)return;
- const out=[];const nn=await sb.rpc('my_shop_names');const names={};(nn.data||[]).forEach(x=>names[x.id]=x.name);for(const m of r.data){let nm=names[m.shop_id]||'?';try{const g=await sb.from('shops').select('id,name').eq('id',m.shop_id).single();if(g.data&&g.data.name)nm=g.data.name}catch(e){}out.push({id:m.shop_id,role:m.role,name:nm})}
+ const out=[];for(const m of r.data){let nm='?';try{const g=await sb.from('shops').select('id,name').eq('id',m.shop_id).single();if(g.data&&g.data.name)nm=g.data.name}catch(e){}out.push({id:m.shop_id,role:m.role,name:nm})}
  SHOPS=out}catch(e){}renderShopBar()}
 async function delShop(){if(!sb||!CL.shop||CL.role!=='owner')return;if(SHOPS.length<2){toast(t('shopLast'));return}
  const id=CL.shop,nm=shopName(id);const v=await ask(t('shopDelAsk',{n:nm}),{input:1});if(v===null||v===undefined||v===false)return;if(String(v).trim().toLowerCase()!==String(nm).trim().toLowerCase()){toast(t('shopDelNo'));return}
@@ -1077,7 +1038,7 @@ function renderShopBar(){const bar=$('#shopBar');if(!bar)return;const on=!!(sb&&
  $('#bMulti').style.display=SHOPS.length>1&&CL.role==='owner'?'':'none';$('#bNewShop').style.display=CL.role==='owner'?'':'none';$('#bDelShop').style.display=CL.role==='owner'&&SHOPS.length>1?'':'none';const hb=$('#homeMulti');if(hb)hb.style.display=SHOPS.length>1&&CL.role==='owner'?'':'none'}
 async function switchShop(id){if(!id||id===CL.shop||!sb||!cloudUser)return;const m=SHOPS.find(x=>x.id===id);if(!m)return;
  clearTimeout(syncT);for(let i=0;i<30&&syncing;i++)await new Promise(r=>setTimeout(r,100));await sync();await flushJ();
- const sh=await readShop(id,m.role);if(sh.error||!sh.data){toast(t('cErr',{e:sh.error?sh.error.message:'?'}));renderShopBar();return}
+ const sh=await sb.from('shops').select('data,rev').eq('id',id).single();if(sh.error||!sh.data){toast(t('cErr',{e:sh.error?sh.error.message:'?'}));renderShopBar();return}
  const has=sh.data.data&&sh.data.data.books;CL={shop:id,rev:sh.data.rev,base:has?clone(sh.data.data):null,role:m.role,email:cloudUser.email};jq=[];
  if(has)setDoc(sh.data.data);saveCL();applyRole();subscribe();await sync();loadPlan();updCloudUI();renderAll();renderShopBar();toast(t('shopSwitched',{n:m.name}))}
 async function newShop(){if(!await needSB())return;if(!CL.shop||CL.role!=='owner')return;if(gated()){toast(t('shopNeedPrem'));showView('premium');return}
@@ -1118,16 +1079,14 @@ const chatSeenKey=()=>'pq-chat-seen-'+CL.shop;
 const chatSeen=()=>{try{localStorage.setItem(chatSeenKey(),String(Date.now()))}catch(e){}CH.unread=0;chatBadge()};
 function chatBadge(){const d=$('#chatDot');if(d)d.style.display=CH.unread>0?'block':'none'}
 function chatFab(){const f=$('#chatFab');if(!f)return;f.style.display=(sb&&cloudUser&&CL.shop&&!gated()&&state.view!=='chat')?'flex':'none'}
-async function chatLoad(){if(!sb||!CL.shop||gated())return;try{const r=await sb.from('messages').select('*').eq('shop_id',CL.shop).order('at',{ascending:false}).limit(150);if(r.data){CH.msgs=r.data.slice().reverse();let seen=0;try{seen=num(localStorage.getItem(chatSeenKey()))}catch(e){}CH.unread=state.view==='chat'?0:CH.msgs.filter(m=>m.email!==CL.email&&new Date(m.at).getTime()>seen).length}}catch(e){}renderChat();chatBadge()}
+async function chatLoad(){if(!sb||!CL.shop||gated())return;try{const r=await sb.from('messages').select('id,email,role,body,at').eq('shop_id',CL.shop).order('at',{ascending:false}).limit(150);if(r.data){CH.msgs=r.data.slice().reverse();let seen=0;try{seen=num(localStorage.getItem(chatSeenKey()))}catch(e){}CH.unread=state.view==='chat'?0:CH.msgs.filter(m=>m.email!==CL.email&&new Date(m.at).getTime()>seen).length}}catch(e){}renderChat();chatBadge()}
 function chatSub(){try{if(CH.chan)sb.removeChannel(CH.chan)}catch(e){}CH.chan=null;if(!sb||!CL.shop)return;try{CH.chan=sb.channel('chat-'+CL.shop).on('postgres_changes',{event:'INSERT',schema:'public',table:'messages',filter:'shop_id=eq.'+CL.shop},p=>chatIn(p.new)).subscribe()}catch(e){}chatLoad()}
 function chatIn(m){if(!m||CH.msgs.some(x=>x.id===m.id))return;CH.msgs.push(m);if(state.view==='chat'){renderChat();chatSeen()}else if(m.email!==CL.email){CH.unread++;chatBadge();toast(t('chatNew',{n:String(m.email||'').split('@')[0],m:String(m.body).slice(0,40)}));buzz([20,40,20])}}
 async function chatSend(){const i=$('#chatIn'),b=i.value.trim();if(!b||!sb||!CL.shop)return;if(gated()){toast(t('chatLock'));return}i.value='';
- try{const r=await sb.from('messages').insert([{shop_id:CL.shop,email:CL.email,role:CL.role,body:b.slice(0,1000)}]).select('*');if(r.error)throw r.error;if(r.data&&r.data[0])chatIn(r.data[0])}catch(e){toast(t('chatErr'));i.value=b}}
-window.pqChat={ctx:()=>({sb,shop:CL.shop,email:CL.email,uid:cloudUser&&cloudUser.id,locked:gated(),msgs:CH.msgs}),toast,
- photo:async(path,caption)=>{const r=await sb.from('messages').insert([{shop_id:CL.shop,email:CL.email,role:CL.role,body:(caption||'📷 Photo').slice(0,1000),image:path}]).select('*');if(r.error)throw r.error;if(r.data&&r.data[0])chatIn(r.data[0])}};
+ try{const r=await sb.from('messages').insert([{shop_id:CL.shop,email:CL.email,role:CL.role,body:b.slice(0,1000)}]).select('id,email,role,body,at');if(r.error)throw r.error;if(r.data&&r.data[0])chatIn(r.data[0])}catch(e){toast(t('chatErr'));i.value=b}}
 function renderChat(){const L=$('#chatList');if(!L)return;if(!CH.msgs.length){L.innerHTML='<div class="empty">'+esc(t('chatEmpty'))+'</div>';return}
- let day='',who='';L.innerHTML=CH.msgs.map(m=>{const me=m.email===CL.email,x=new Date(m.at),d=x.toLocaleDateString(LOC(),{weekday:'long',day:'numeric',month:'long'}),first=d!==day||who!==m.email,sep=d!==day?'<div class="cday"><span>'+esc(d)+'</span></div>':'';day=d;who=m.email;const n=String(m.email||'').split('@')[0];
- return sep+'<div class="cmsg'+(me?' me':'')+(first?' first':'')+'" data-mid="'+esc(m.id)+'">'+(!me?'<i class="cav">'+(first?esc(n.slice(0,1).toUpperCase()):'')+'</i>':'')+'<div class="cb">'+(!me&&first?'<b>'+esc(n)+' · '+esc(roleLbl(m.role))+'</b>':'')+(m.image?'<img class="cimg" data-path="'+esc(m.image)+'" alt="Photo">':'')+(m.image&&m.body==='📷 Photo'?'':'<p>'+esc(m.body)+'</p>')+'<time>'+esc(x.toLocaleTimeString(LOC(),{hour:'2-digit',minute:'2-digit'}))+'</time></div></div>'}).join('');L.scrollTop=L.scrollHeight}
+ const tm=d=>{const x=new Date(d);return x.toLocaleDateString(LOC(),{day:'2-digit',month:'2-digit'})+' '+x.toLocaleTimeString(LOC(),{hour:'2-digit',minute:'2-digit'})};
+ L.innerHTML=CH.msgs.map(m=>{const me=m.email===CL.email;return'<div style="display:flex;justify-content:'+(me?'flex-end':'flex-start')+';margin:6px 0"><div style="max-width:82%;padding:8px 12px;border-radius:14px;background:'+(me?'var(--gd)':'var(--p2)')+';border:1px solid var(--ln)"><div class="mu" style="font-size:.7rem">'+esc(String(m.email||'').split('@')[0])+' · '+esc(roleLbl(m.role))+' · '+esc(tm(m.at))+'</div><div style="white-space:pre-wrap;word-break:break-word;font-size:.92rem">'+esc(m.body)+'</div></div></div>'}).join('');L.scrollTop=L.scrollHeight}
 /* ---- renderers ---- */
 const ICON={home:'<path d="M3 11 12 3l9 8v10H3z"/>',pos:'<path d="M3 4h2l2.5 11h10L20 7H6"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/>',sheet:'<path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/>',resellers:'<circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-4 3-6 7-6s7 2 7 6"/><path d="M17 5a3 3 0 0 1 0 6M19 14c2 1 3 3 3 6"/>',suivi:'<path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/>',stats:'<path d="M3 17l5-6 4 3 8-9"/><path d="M15 5h5v5"/>',settings:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>'};
 const NAV=[];
@@ -1250,7 +1209,7 @@ const ACT={
  async newBook(){const n=await ask(t('pNewBook'),{input:1,def:'Fiche '+(state.books.length+1)});if(!n)return;const b={id:uid(),label:n,rows:cur().rows.map(r=>({id:uid(),desc:r.desc,cat:r.cat,uom:r.uom,qty:0,date:'',price:r.price,cost:r.cost,exp:0,rem:''}))};state.books.push(b);state.cur=b.id;save();renderSheet();renderHome()},
  async renBook(){const n=await ask(t('pRename'),{input:1,def:cur().label});if(!n)return;cur().label=n;save();renderSheet()},
  async delBook(){if(state.books.length<2)return;if(!await ask(t('cfDelBook'),{danger:1}))return;state.books=state.books.filter(b=>b.id!==state.cur);state.cur=state.books[0].id;save();renderSheet();renderHome()},
- addRow(){if(!!CL.shop&&!isPaid()&&state.books.reduce((n,b)=>n+b.rows.length,0)>=50){toast(t('limitMsg'));showView('premium');return}cur().rows.push({id:uid(),desc:'',cat:'',uom:state.set.units[0]||'Pc',qty:0,date:todayS(),price:0,cost:0,exp:0,rem:''});save();renderSheet()},
+ addRow(){if(gated()&&state.books.reduce((n,b)=>n+b.rows.length,0)>=50){toast(t('limitMsg'));showView('premium');return}cur().rows.push({id:uid(),desc:'',cat:'',uom:state.set.units[0]||'Pc',qty:0,date:todayS(),price:0,cost:0,exp:0,rem:''});save();renderSheet()},
  async delRow(a,el){const id=el.dataset.id,linked=state.moves.some(m=>m.aid===id);if(!await ask(t(linked?'cfDelRowM':'cfDelRow'),{danger:1}))return;cur().rows=cur().rows.filter(r=>r.id!==id);state.moves.forEach(m=>{if(m.aid===id)m.aid=''});save();renderSheet()},
  addReseller(){const n=$('#rName').value.trim();if(!n){toast(t('tNeed'));return}state.resellers.push({id:uid(),name:n,phone:$('#rPhone').value.trim(),zone:$('#rZone').value.trim(),blocked:false});['#rName','#rPhone','#rZone'].forEach(s=>$(s).value='');save();renderResellers()},
  resEdit(a,el){editRid=el.dataset.id;renderResellers()},resDone(){editRid='';renderResellers()},
@@ -1278,11 +1237,8 @@ const ACT={
   try{const v=await sb.auth.signInWithPassword({email:em,password:pw});if(v.error){toast(t('delAccBad'));return}}catch(e){toast(t('delAccBad'));return}
   const ph=await ask(t('delAccAsk',{e:em}),{input:1});if(ph===null||String(ph).trim().toUpperCase()!==t('delAccWord'))return;
   try{const r=await sb.rpc('delete_account');if(r.error)throw r.error;if(r.data==='admin'){toast(t('delAccAdm'));return}if(r.data!=='ok'){toast(t('cErr',{e:String(r.data)}));return}}catch(e){authErr(e);return}
-  try{await sb.auth.signOut()}catch(e){}cloudUser=null;CL={shop:'',rev:0,base:null,role:'',email:''};jq=[];SHOPS=[];saveCL();cstat='off';toast(t('delAccOk'));setTimeout(wipeDevice,1200)},
- async cOut(){flush();if(CL.shop&&cloudUser){try{await sync()}catch(e){}}
- const pending=CL.shop?!CL.base||!sameFlat(flat(pack()),flat(CL.base)):hasLocalData();
- if(pending&&!await ask(({fr:'Des données ne sont pas enregistrées en ligne. Se déconnecter les effacera de ce téléphone. Continuer ?',en:'Some data is not saved online. Logging out erases it from this phone. Continue?',es:'Hay datos sin guardar en línea. Al cerrar sesión se borrarán de este teléfono. ¿Continuar?',pt:'Há dados não guardados online. Ao sair serão apagados deste telefone. Continuar?'})[state.set.lang]||'Continue?',{danger:1}))return;
- try{if(sb)await sb.auth.signOut()}catch(e){}wipeDevice()},
+  try{await sb.auth.signOut()}catch(e){}cloudUser=null;CL={shop:'',rev:0,base:null,role:'',email:''};jq=[];SHOPS=[];saveCL();cstat='off';applyRole();updCloudUI();toast(t('delAccOk'))},
+ async cOut(){try{if(sb)await sb.auth.signOut()}catch(e){}cloudUser=null;CL={shop:'',rev:0,base:null,role:'',email:''};jq=[];SHOPS=[];saveCL();cstat='off';applyRole();updCloudUI()},
  async cCreate(){if(!await needSB())return;try{const r=await sb.rpc('create_shop',{n:state.brand.name,d:pack()});if(r.error)throw r.error;CL={shop:r.data,rev:0,base:clone(pack()),role:'owner',email:cloudUser.email};saveCL();subscribe();cstat='ok';log('login',CL.email);toast(t('cMade'));PLN.plan='free';PLN.until=null;updCloudUI();loadPlan();loadShops()}catch(e){authErr(e)}},
  async cAddMgr(){const m=$('#aMgr').value.trim();if(!m)return;if(gated()){toast(t('premOnly'));showView('premium');return}try{const r=await sb.rpc('add_manager',{s:CL.shop,mail:m,r:$('#aRole').value});if(r.error)throw r.error;toast(t(r.data==='ok'?'mgrOk':r.data==='inconnu'?'mgrUnknown':r.data==='premium'?'premOnly':'mgrDenied'));if(r.data==='ok'){$('#aMgr').value='';log('addMgr',m);loadTeam()}}catch(e){authErr(e)}},
  jReload(){loadJournal()},
@@ -1325,11 +1281,11 @@ try{sessionStorage.removeItem('pq-upd')}catch(e){}
 cloudInit();addEventListener('online',()=>{sb?scheduleSync(500):cloudInit()});document.addEventListener('visibilitychange',()=>{if(!document.hidden)scheduleSync(300)});setInterval(()=>scheduleSync(0),60000);
 Object.assign(ACT,{
  async payRequest(){if(!sb||!cloudUser||!CL.shop||CL.role!=='owner'){toast(t('needShop'));return}const tx=$('#pqTx').value.trim();if(tx.length<4){toast(t('tNeedTx'));return}
-  const r=await sb.rpc('request_payment',{s:CL.shop,m:num($('#pqMonths').value)||1,t:tx,p:$('#pqPhone').value.trim(),pl:$('#pqPlan').value});if(r.error){authErr(r.error);return}
+  const r=await sb.rpc('request_payment',{s:CL.shop,m:num($('#pqMonths').value)||1,t:tx,p:$('#pqPhone').value.trim()});if(r.error){authErr(r.error);return}
   if(r.data==='ok'){$('#pqTx').value='';toast(t('reqSent'));await loadPlan()}else toast(t(prRes(r.data),{e:r.data}))},
  async payApprove(a,el){const r=await sb.rpc('approve_payment',{rid:num(el.dataset.id)});if(r.error){authErr(r.error);return}toast(t('payDone'));await loadPlan()},
  async payReject(a,el){const r=await sb.rpc('reject_payment',{rid:num(el.dataset.id)});if(r.error){authErr(r.error);return}toast(t('payDone'));await loadPlan()}});
-$('#pqMonths').addEventListener('change',renderPremium);$('#pqPlan').addEventListener('change',renderPremium);
+$('#pqMonths').addEventListener('change',renderPremium);
 Object.assign(ACT,{
  posMode(a){POS.mode=a;renderPos()},
  scanStart(){scanStart()},scanStop(){scanStop()},
@@ -1383,5 +1339,4 @@ $('#posCode').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefaul
 $('#posClient').addEventListener('change',renderPos);document.addEventListener('change',e=>{const i=e.target.closest&&e.target.closest('input[data-catimg]');if(i&&i.files&&i.files[0]){catPhotoSet(i.dataset.catimg,i.files[0]);i.value=''}});$('#chatIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();chatSend()}});$('#shopSel').addEventListener('change',e=>switchShop(e.target.value));$('#zDate').addEventListener('change',renderZ);
 document.addEventListener('click',e=>{if(e.target.closest('.btn,#tabs button,.seg button'))buzz(8)});
 })();
-</script><script src="src/s-motion.js"></script><script src="src/u-anim.js"></script><script src="src/v-gate.js"></script><script src="src/w-settings.js"></script><script src="src/x-pro.js"></script>
-<script src="src/y-notif.js"></script></body></html>
+</script><script src="src/s-motion.js"></script></body></html>
