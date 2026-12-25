@@ -23,7 +23,7 @@ button.s{background:transparent;color:var(--tx);border:1px solid var(--ln)}
  <div class="g" id="kpi"></div>
  <div class="c"><h2>Paiements</h2><div id="req"></div></div>
  <div class="c"><h2>Prix des abonnements (FC)</h2><div class="p" id="prices"></div><label class="mu" for="mpesa">Numéro M-Pesa</label><input id="mpesa" inputmode="tel"><button id="save">Enregistrer</button></div>
- <div class="c"><h2>Boutiques</h2><input id="q" type="search" placeholder="Chercher un nom ou un e-mail"><div id="shops"></div></div>
+ <div class="c"><h2>Boutiques</h2><div id="gifts" class="mu"></div><input id="q" type="search" placeholder="Chercher un nom ou un e-mail"><div id="shops"></div></div>
  <button class="s" id="reload">Actualiser</button><button class="s" id="out">Se déconnecter</button>
 </div></main>
 <script src="supabase.min.js" onerror="var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js';s.onload=start;document.head.append(s)"></script>
@@ -62,11 +62,20 @@ function render(){
  shops()}
 function shops(){
  const box=$('#shops'),f=$('#q').value.trim().toLowerCase();box.textContent='';
+ const used=D.gifts;$('#gifts').textContent=used==null?'Offre de lancement : lance offre.sql pour l’activer.':'Offres de lancement : '+used+' / 10';
  const list=D.list.filter(s=>(s.name+' '+(s.email||'')).toLowerCase().includes(f));
  if(!list.length)box.append(el('div','mu','Aucune boutique.'));
  list.forEach(s=>{const on=s.plan!=='free'&&s.plan_until&&new Date(s.plan_until)>new Date();const r=el('div','r');
   r.append(el('div',null,s.name+' — '+(s.email||'?')),el('div','mu',(on?PLAN[s.plan]+' jusqu’au '+day(s.plan_until):s.plan==='free'?'Gratuit':PLAN[s.plan]+' expiré')+' · '+s.articles+' articles · '+s.members+' membre(s) · créée le '+day(s.created_at)+' · modifiée le '+day(s.updated_at)));
+  if(used!=null&&s.gifted)r.append(el('div','ok','1 mois Pro offert'));
+  else if(used!=null&&used<10){const b=el('button','s','Offrir 1 mois Pro');b.onclick=()=>gift(b,s);r.append(b)}
   box.append(r)})}
+async function gift(btn,s){
+ if(!confirm('Offrir 1 mois Pro à « '+s.name+' » ('+(s.email||'?')+') ?'))return;
+ btn.disabled=true;const r=await sb.rpc('admin_gift',{s:s.id});
+ const why={deja_offert:'déjà offert à ce commerçant',complet:'les 10 offres sont distribuées'};
+ if(r.error||r.data!=='ok')alert('Échec : '+(r.error?r.error.message:why[r.data]||r.data));
+ load()}
 async function decide(btn,fn,x){
  if(!confirm((fn==='approve_payment'?'Approuver':'Refuser')+' '+money(x.amount,x.cur)+' (code '+x.tx+') ?'+(fn==='approve_payment'?'\nAs-tu vérifié la transaction M-Pesa ?':'')))return;
  btn.disabled=true;const r=await sb.rpc(fn,{rid:x.id});
