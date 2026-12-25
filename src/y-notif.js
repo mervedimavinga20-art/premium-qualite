@@ -29,4 +29,19 @@ if(supported&&!busy&&q('#v-settings.on,#v-home.on'))try{const s=await sub();on=!
  /* garde l'abonnement à jour pour la boutique ouverte */if(on&&synced!==c.shop){synced=c.shop;await save(c,s)}}catch(e){}
 const t=on?T().on:T().off,sp=row.querySelector('span');if(sp.textContent!==t)sp.textContent=t}
 setInterval(draw,1500);
+/* son de caisse quand l'appli est ouverte (appli fermée : c'est Android qui choisit le son) */
+const SL={fr:['Son de caisse : activé','Son de caisse : coupé'],en:['Cash sound: on','Cash sound: off'],es:['Sonido de caja: activado','Sonido de caja: apagado'],pt:['Som de caixa: ligado','Som de caixa: desligado']};
+const muted=()=>{try{return localStorage.getItem('pq-son')==='0'}catch(e){return false}};
+let ac=null;
+// le navigateur n'autorise le son qu'après un premier toucher
+const unlock=()=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){}};
+document.addEventListener('pointerdown',unlock,{passive:true});
+function chaching(){if(muted()||!ac)return;const go=()=>{const t0=ac.currentTime+.02;
+ [[1318.5,0,.12],[1760,.09,.6],[2637,.09,.45]].forEach(([f,d,len])=>{const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(0,t0+d);g.gain.linearRampToValueAtTime(.28,t0+d+.008);g.gain.exponentialRampToValueAtTime(.001,t0+d+len);o.connect(g).connect(ac.destination);o.start(t0+d);o.stop(t0+d+len)})};
+ ac.state==='running'?go():ac.resume().then(go,()=>{})}
+const snd=document.createElement('button');snd.type='button';snd.className='row';snd.id='sSound';snd.hidden=true;snd.innerHTML='<em>🔊</em><span></span><i>›</i>';menu.append(snd);
+function drawSound(){snd.hidden=row.hidden;const l=SL[(window.pqLang&&window.pqLang())||'fr']||SL.fr,m=muted(),t=l[m?1:0],sp=snd.querySelector('span');if(sp.textContent!==t)sp.textContent=t;snd.querySelector('em').textContent=m?'🔇':'🔊'}
+snd.addEventListener('click',()=>{try{localStorage.setItem('pq-son',muted()?'1':'0')}catch(e){}unlock();drawSound();chaching()});
+setInterval(drawSound,1500);
+if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.type==='pq-sale'&&document.visibilityState==='visible')chaching()});
 })();
