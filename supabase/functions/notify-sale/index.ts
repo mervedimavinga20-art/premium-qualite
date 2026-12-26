@@ -28,7 +28,7 @@ async function conf() {
   return c;
 }
 
-async function send(c: any, subs: any[], message: unknown) {
+async function send(c: any, subs: any[], message: unknown, table = "push_subs") {
   let sent = 0;
   for (const s of subs) {
     try {
@@ -39,7 +39,7 @@ async function send(c: any, subs: any[], message: unknown) {
       );
       sent++;
     } catch (e: any) {
-      if (e.statusCode === 404 || e.statusCode === 410) await db.from("push_subs").delete().eq("endpoint", s.endpoint);
+      if (e.statusCode === 404 || e.statusCode === 410) await db.from(table).delete().eq("endpoint", s.endpoint);
       else console.error("push", e.statusCode, e.body ?? e.message);
     }
   }
@@ -60,7 +60,19 @@ Deno.serve(async (req) => {
       return out({ sent: await send(c, subs ?? [], { title: "🔔 Kin Brute", body: "Les notifications de vente fonctionnent." }) });
     }
 
+    // alerte de test pour l'administrateur
+    if (b.action === "admintest") {
+      const { data } = await db.auth.getUser((req.headers.get("authorization") ?? "").replace("Bearer ", ""));
+      if (!data?.user) return out({ error: "interdit" }, 401);
+      const { data: subs } = await db.from("admin_subs").select("*").eq("user_id", data.user.id).eq("endpoint", String(b.endpoint));
+      return out({ sent: await send(c, subs ?? [], { title: "🔔 Kin Brute Admin", body: "Tu seras prévenu à chaque inscription." }, "admin_subs") });
+    }
+
     if (req.headers.get("x-hook-secret") !== c.hook_secret) return out({ error: "interdit" }, 401);
+    if (b.action === "signup") {
+      const { data: subs } = await db.from("admin_subs").select("*");
+      return out({ sent: await send(c, subs ?? [], { title: "🎉 Nouvel utilisateur", body: String(b.email ?? "").slice(0, 80) }, "admin_subs") });
+    }
     const { data: owners } = await db.from("members").select("user_id").eq("shop_id", b.shop).eq("role", "owner");
     const { data: subs } = await db.from("push_subs").select("*").eq("shop_id", b.shop)
       .in("user_id", (owners ?? []).map((o) => o.user_id));

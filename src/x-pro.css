@@ -76,3 +76,5 @@ main,body{padding-top:env(safe-area-inset-top)}
 #payCard{max-height:90vh;overflow:auto;border-radius:18px}
 .pw-code{display:flex;gap:8px;align-items:flex-end;margin-bottom:10px}.pw-code>div{flex:1}.pw-code .btn{margin:0 0 2px}
 #dlg{z-index:85}
+.ref-g{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.ref-g>div{border:1px solid var(--ln);border-radius:12px;padding:8px 10px}.ref-g small{display:block;color:var(--mu);font-size:.7rem}.ref-g b{font-size:1rem}
+#refOv .box{max-height:90vh;overflow:auto}#biSeg{display:flex;flex-wrap:wrap}

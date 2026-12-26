@@ -21,6 +21,8 @@ button.s{background:transparent;color:var(--tx);border:1px solid var(--ln)}
 <input id="mail" type="email" placeholder="E-mail" autocomplete="username" required><input id="pass" type="password" placeholder="Mot de passe" autocomplete="current-password" required><button>Se connecter</button></form>
 <div id="app" hidden>
  <div class="g" id="kpi"></div>
+ <div class="c"><h2>Alertes d’inscription</h2><div class="mu">Une notification sur ce téléphone à chaque nouvel utilisateur.</div><button id="alerts">Activer les alertes</button></div>
+ <div class="c"><h2>Parrainage à payer (15 %)</h2><div id="coms"></div></div>
  <div class="c"><h2>Paiements</h2><div id="req"></div></div>
  <div class="c"><h2>Prix des abonnements (FC)</h2><div class="p" id="prices"></div><label class="mu" for="mpesa">Numéro M-Pesa</label><input id="mpesa" inputmode="tel"><button id="save">Enregistrer</button></div>
  <div class="c"><h2>Codes promo</h2>
@@ -48,7 +50,7 @@ async function load(){
  const r=await sb.rpc('admin_stats');
  if(r.error){const no=/interdit|permission/.test(r.error.message);
   show('login',no?'Accès refusé : ce compte n’est pas administrateur.':'Erreur : '+r.error.message+' (le script abonnements.sql est-il lancé ?)');return}
- D=r.data;show('app');render();promos()}
+ D=r.data;show('app');render();promos();coms()}
 function render(){
  const k=$('#kpi');k.textContent='';
  const rev=Object.entries(D.rev||{}).map(([c,v])=>money(v,c)).join(' + ')||'0 FC';
@@ -107,6 +109,31 @@ $('#padd').onclick=async()=>{
  const r=await sb.rpc('admin_promo_add',{c,k,v,mx,ex});
  if(r.error||r.data!=='ok'){alert('Échec : '+(r.error?r.error.message:r.data==='existe'?'ce code existe déjà':r.data));return}
  $('#pc').value='';$('#pv').value='';$('#pm').value='';$('#pe').value='';promos()};
+async function coms(){
+ const box=$('#coms'),r=await sb.rpc('admin_commissions');box.textContent='';
+ if(r.error){box.append(el('div','mu','Lance parrainage.sql pour l’activer.'));return}
+ if(!r.data.length)box.append(el('div','mu','Aucune commission.'));
+ r.data.forEach(x=>{const d=el('div','r');
+  d.append(el('div',null,x.email+' · '+money(x.amount,x.cur)),el('div','mu','M-Pesa : '+(x.phone||'numéro non renseigné')+' · invité : '+x.filleul+' · '+day(x.created_at)));
+  if(x.status==='paid')d.append(el('div','ok','Payé'));
+  else{const b=el('button',null,'Marquer payé');b.onclick=async()=>{if(!confirm('As-tu bien envoyé '+money(x.amount,x.cur)+' à '+(x.phone||x.email)+' ?'))return;b.disabled=true;const y=await sb.rpc('admin_commission_paid',{cid:x.id});if(y.error||y.data!=='ok')alert('Échec');coms()};d.append(b)}
+  box.append(d)})}
+const bytes=s=>Uint8Array.from(atob((s+'='.repeat((4-s.length%4)%4)).replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+$('#alerts').onclick=async()=>{const btn=$('#alerts');btn.disabled=true;
+ try{
+  if(!('serviceWorker' in navigator)||!('PushManager' in window)){alert('Ce navigateur ne gère pas les notifications.');return}
+  if(await Notification.requestPermission()!=='granted'){alert('Autorise les notifications dans le navigateur.');return}
+  await navigator.serviceWorker.register('sw.js');const reg=await navigator.serviceWorker.ready;
+  // on réutilise l’abonnement de l’appli s’il existe déjà sur ce téléphone
+  let s=await reg.pushManager.getSubscription();
+  if(!s){const k=await sb.functions.invoke('notify-sale',{body:{action:'key'}});if(k.error||!k.data.key)throw new Error('clé introuvable');
+   s=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:bytes(k.data.key)})}
+  const j=s.toJSON(),r=await sb.rpc('admin_save_push',{e:j.endpoint,k:j.keys.p256dh,a:j.keys.auth});
+  if(r.error||r.data!=='ok')throw new Error('lance alertes-admin.sql');
+  const t=await sb.functions.invoke('notify-sale',{body:{action:'admintest',endpoint:j.endpoint}});
+  if(t.error||!t.data||!t.data.sent)throw new Error('mets à jour la fonction notify-sale');
+  alert('Alertes activées.')
+ }catch(e){alert('Échec : '+e.message)}finally{btn.disabled=false}};
 $('#q').oninput=shops;$('#reload').onclick=load;
 $('#out').onclick=async()=>{await sb.auth.signOut();show('login')};
 $('#login').onsubmit=async e=>{e.preventDefault();const r=await sb.auth.signInWithPassword({email:$('#mail').value.trim(),password:$('#pass').value});$('#pass').value='';if(r.error){show('login','E-mail ou mot de passe incorrect.');return}load()};
