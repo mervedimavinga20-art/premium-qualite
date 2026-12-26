@@ -36,6 +36,7 @@ nav button.on{color:var(--a);background:var(--soft)}nav i{position:absolute;top:
   <div class="c hero"><span>Revenus approuvés</span><b id="revT">0 FC</b><span id="rev30"></span></div>
   <div class="g" id="kpi"></div>
   <div class="c"><h2>À faire</h2><div id="todo"></div></div>
+  <div class="c"><h2>Derniers inscrits</h2><div id="users"></div></div>
   <div class="c"><h2>Inscriptions · 14 jours</h2><div id="chU"></div></div>
   <div class="c"><h2>Revenus (FC) · 14 jours</h2><div id="chR"></div></div>
  </section>
@@ -46,6 +47,7 @@ nav button.on{color:var(--a);background:var(--soft)}nav i{position:absolute;top:
   <div class="c"><div class="chips" id="fshop"></div><input id="q" type="search" placeholder="Chercher un nom ou un e-mail"><div id="shops"></div></div>
  </section>
  <section data-s="mkt" hidden>
+  <div class="c"><h2>Annonce aux commerçants</h2><div class="mu">Affichée dans leur appli jusqu’à ce qu’ils la ferment.</div><input id="ann" maxlength="280" placeholder="Votre message (280 caractères max)"><button id="annGo">Publier</button><button class="s" id="annOff">Retirer l’annonce</button><div class="mu" id="annSt"></div></div>
   <div class="c"><h2>Parrainage à payer (15 %)</h2><div id="coms"></div></div>
   <div class="c"><h2>Codes promo</h2>
    <input id="pc" placeholder="Code (ex. NOEL20)" maxlength="20" autocapitalize="characters">
@@ -78,8 +80,8 @@ async function load(){
  const r=await sb.rpc('admin_stats_v2');
  if(r.error){const no=/interdit|permission/.test(r.error.message);
   show('login',no?'Accès refusé : ce compte n’est pas administrateur.':'Erreur : '+r.error.message+' (le script compteurs.sql est-il lancé ?)');return}
- D=r.data;show('app');render();promos();coms();charts()}
-let FP='all',FS='all',DUE=0;
+ D=r.data;const sh=await sb.rpc('admin_shops');LOT2=!sh.error;if(LOT2)D.list=sh.data;show('app');render();promos();coms();charts();users();annonce()}
+let FP='all',FS='all',DUE=0,LOT2=false;
 function tab(name){
  document.querySelectorAll('[data-s]').forEach(s=>s.hidden=s.dataset.s!==name);
  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===name));
@@ -118,14 +120,34 @@ function pays(){
 function shops(){
  chips($('#fshop'),[['all','Toutes'],['free','Gratuit'],['paid','Payantes'],['late','Expirées']],FS,id=>{FS=id;shops()});
  const box=$('#shops'),f=$('#q').value.trim().toLowerCase();box.textContent='';
- const state=s=>s.plan==='free'?'free':s.plan_until&&new Date(s.plan_until)>new Date()?'paid':'late';
+ const life=s=>new Date(s.plan_until).getFullYear()>=2099,state=s=>s.plan==='free'?'free':s.plan_until&&new Date(s.plan_until)>new Date()?'paid':'late';
  const list=D.list.filter(s=>(FS==='all'||state(s)===FS)&&(s.name+' '+(s.email||'')).toLowerCase().includes(f));
  if(!list.length)box.append(el('div','mu','Aucune boutique.'));
  list.forEach(s=>{const st=state(s),d=el('details','r shop'),h=el('summary');
-  h.append(el('span','badge'+(st==='paid'?' on':st==='late'?' off':''),st==='free'?'Gratuit':PLAN[s.plan]+(st==='late'?' expiré':'')),el('b',null,s.name||'Sans nom'),el('span','mu',s.email||'?'));
-  d.append(h,el('div','mu',(st==='paid'?'Abonnement jusqu’au '+day(s.plan_until)+' · ':'')+s.articles+' articles · '+s.members+' membre(s)'),el('div','mu','Créée le '+day(s.created_at)+' · modifiée le '+day(s.updated_at)));
+  h.append(el('span','badge'+(st==='paid'?' on':st==='late'?' off':''),st==='free'?'Gratuit':st==='paid'&&life(s)?'Pro à vie':PLAN[s.plan]+(st==='late'?' expiré':'')),el('b',null,s.name||'Sans nom'),el('span','mu',s.email||'?'));
+  d.append(h,el('div','mu',(st==='paid'&&!life(s)?'Abonnement jusqu’au '+day(s.plan_until)+' · ':'')+s.articles+' articles · '+s.members+' membre(s)'),el('div','mu','Créée le '+day(s.created_at)+' · modifiée le '+day(s.updated_at)));
   if(s.email){const a=el('a','btn s','Écrire un e-mail');a.href='mailto:'+encodeURIComponent(s.email).replace('%40','@');d.append(a)}
+  if(LOT2){const acts=el('div');[['1m','+1 mois Pro'],['1y','+1 an Pro'],['vie','Pro à vie'],['retirer','Retirer']].forEach(([id,label])=>{const b=el('button',id==='retirer'?'s ko':'',label);b.type='button';b.onclick=()=>setSub(b,s,id,label);acts.append(b)});d.append(acts)}
+  else d.append(el('div','mu','Lance lot2.sql pour gérer l’abonnement.'));
   box.append(d)})}
+async function setSub(btn,s,a,label){
+ if(!confirm(label+' pour « '+(s.name||'Sans nom')+' » ('+(s.email||'?')+') ?'+(a==='retirer'?'\nToutes les boutiques de ce propriétaire repassent en Gratuit.':'')))return;
+ btn.disabled=true;const r=await sb.rpc('admin_set_sub',{s:s.id,a});
+ if(r.error||r.data!=='ok')alert('Échec : '+(r.error?r.error.message:r.data));
+ load()}
+async function users(){
+ const box=$('#users'),r=await sb.rpc('admin_users');box.textContent='';
+ if(r.error){box.append(el('div','mu','Lance lot2.sql pour voir la liste.'));return}
+ if(!r.data.length)box.append(el('div','mu','Aucun nouvel inscrit.'));
+ r.data.forEach(u=>{const d=el('div','r');d.append(el('div',null,u.email||'?'),el('div','mu',day(u.created_at)+' · '+(u.shop||'pas encore de boutique')));box.append(d)})}
+async function annonce(){
+ const r=await sb.from('announcements').select('body').eq('active',true).limit(1);
+ $('#annSt').textContent=r.error?'Lance lot2.sql pour activer les annonces.':r.data[0]?'En ligne : '+r.data[0].body:'Aucune annonce en ligne.'}
+async function publish(t){
+ if(!confirm(t?'Publier cette annonce à tous les commerçants ?\n\n'+t:'Retirer l’annonce ?'))return;
+ const r=await sb.rpc('admin_announce',{t});
+ if(r.error||r.data!=='ok'){alert('Échec : '+(r.error?r.error.message:r.data));return}
+ $('#ann').value='';annonce()}
 // graphique en barres dessiné en SVG (aucune bibliothèque)
 function chart(box,data,key){
  const NS='http://www.w3.org/2000/svg',svg=document.createElementNS(NS,'svg'),max=Math.max(1,...data.map(x=>Number(x[key])||0));
@@ -192,7 +214,7 @@ $('#alerts').onclick=async()=>{const btn=$('#alerts');btn.disabled=true;
   if(t.error||!t.data||!t.data.sent)throw new Error('mets à jour la fonction notify-sale');
   alert('Alertes activées.')
  }catch(e){alert('Échec : '+e.message)}finally{btn.disabled=false}};
-$('#q').oninput=shops;$('#reload').onclick=load;$('#qp').oninput=pays;
+$('#q').oninput=shops;$('#reload').onclick=load;$('#qp').oninput=pays;$('#annGo').onclick=()=>{const t=$('#ann').value.trim();if(t.length<3){alert('Écris ton message.');return}publish(t)};$('#annOff').onclick=()=>publish('');
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>tab(b.dataset.t));
 $('#out').onclick=async()=>{await sb.auth.signOut();show('login')};
 $('#login').onsubmit=async e=>{e.preventDefault();const r=await sb.auth.signInWithPassword({email:$('#mail').value.trim(),password:$('#pass').value});$('#pass').value='';if(r.error){show('login','E-mail ou mot de passe incorrect.');return}load()};
