@@ -48,6 +48,9 @@ nav button.on{color:var(--a);background:var(--soft)}nav i{position:absolute;top:
  </section>
  <section data-s="mkt" hidden>
   <div class="c"><h2>Annonce aux commerçants</h2><div class="mu">Affichée dans leur appli jusqu’à ce qu’ils la ferment.</div><input id="ann" maxlength="280" placeholder="Votre message (280 caractères max)"><button id="annGo">Publier</button><button class="s" id="annOff">Retirer l’annonce</button><div class="mu" id="annSt"></div></div>
+  <div class="c"><h2>Publicité</h2><div class="mu">Bannière sur l’accueil des comptes Gratuit.</div>
+   <input id="adT" maxlength="60" placeholder="Titre (ex. Chez Grace, parfums)"><input id="adB" maxlength="140" placeholder="Texte court"><input id="adL" type="url" maxlength="300" placeholder="Lien https:// (ex. https://wa.me/243…)">
+   <label class="mu" for="adU">Affichée jusqu’au</label><input id="adU" type="date"><button id="adGo">Publier la publicité</button><div id="adList"></div></div>
   <div class="c"><h2>Parrainage à payer (15 %)</h2><div id="coms"></div></div>
   <div class="c"><h2>Codes promo</h2>
    <input id="pc" placeholder="Code (ex. NOEL20)" maxlength="20" autocapitalize="characters">
@@ -80,7 +83,7 @@ async function load(){
  const r=await sb.rpc('admin_stats_v2');
  if(r.error){const no=/interdit|permission/.test(r.error.message);
   show('login',no?'Accès refusé : ce compte n’est pas administrateur.':'Erreur : '+r.error.message+' (le script compteurs.sql est-il lancé ?)');return}
- D=r.data;const sh=await sb.rpc('admin_shops');LOT2=!sh.error;if(LOT2)D.list=sh.data;show('app');render();promos();coms();charts();users();annonce()}
+ D=r.data;const sh=await sb.rpc('admin_shops');LOT2=!sh.error;if(LOT2)D.list=sh.data;show('app');render();promos();coms();charts();users();annonce();pubs()}
 let FP='all',FS='all',DUE=0,LOT2=false;
 function tab(name){
  document.querySelectorAll('[data-s]').forEach(s=>s.hidden=s.dataset.s!==name);
@@ -143,6 +146,16 @@ async function users(){
 async function annonce(){
  const r=await sb.from('announcements').select('body').eq('active',true).limit(1);
  $('#annSt').textContent=r.error?'Lance lot2.sql pour activer les annonces.':r.data[0]?'En ligne : '+r.data[0].body:'Aucune annonce en ligne.'}
+async function pubs(){
+ const box=$('#adList'),r=await sb.rpc('admin_ads');box.textContent='';
+ if(r.error){box.append(el('div','mu','Lance publicite.sql pour activer la publicité.'));return}
+ r.data.forEach(a=>{const d=el('div','r'),b=el('button','s',a.active?'Arrêter':'Relancer');b.type='button';b.onclick=async()=>{b.disabled=true;await sb.rpc('admin_ad_toggle',{a:a.id});pubs()};
+  d.append(el('div',null,a.title+(a.body?' · '+a.body:'')),el('div','mu','jusqu’au '+day(a.until)+' · '+a.clicks+' clic(s) · '+(a.active?'active':'arrêtée')),b);box.append(d)})}
+async function addAd(){
+ const args={t:$('#adT').value.trim(),b:$('#adB').value.trim(),l:$('#adL').value.trim(),u:$('#adU').value||null};
+ const r=await sb.rpc('admin_ad_add',args);
+ if(r.error||r.data!=='ok'){alert(r.data==='date'?'Choisis une date à venir.':r.data==='invalide'?'Vérifie le titre et le lien (il doit commencer par https://).':'Échec : '+(r.error?r.error.message:r.data));return}
+ ['#adT','#adB','#adL','#adU'].forEach(x=>$(x).value='');pubs()}
 async function publish(t){
  if(!confirm(t?'Publier cette annonce à tous les commerçants ?\n\n'+t:'Retirer l’annonce ?'))return;
  const r=await sb.rpc('admin_announce',{t});
@@ -214,7 +227,7 @@ $('#alerts').onclick=async()=>{const btn=$('#alerts');btn.disabled=true;
   if(t.error||!t.data||!t.data.sent)throw new Error('mets à jour la fonction notify-sale');
   alert('Alertes activées.')
  }catch(e){alert('Échec : '+e.message)}finally{btn.disabled=false}};
-$('#q').oninput=shops;$('#reload').onclick=load;$('#qp').oninput=pays;$('#annGo').onclick=()=>{const t=$('#ann').value.trim();if(t.length<3){alert('Écris ton message.');return}publish(t)};$('#annOff').onclick=()=>publish('');
+$('#q').oninput=shops;$('#reload').onclick=load;$('#qp').oninput=pays;$('#annGo').onclick=()=>{const t=$('#ann').value.trim();if(t.length<3){alert('Écris ton message.');return}publish(t)};$('#annOff').onclick=()=>publish('');$('#adGo').onclick=addAd;
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>tab(b.dataset.t));
 $('#out').onclick=async()=>{await sb.auth.signOut();show('login')};
 $('#login').onsubmit=async e=>{e.preventDefault();const r=await sb.auth.signInWithPassword({email:$('#mail').value.trim(),password:$('#pass').value});$('#pass').value='';if(r.error){show('login','E-mail ou mot de passe incorrect.');return}load()};

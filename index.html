@@ -252,9 +252,10 @@ body.role-seller #planLine,body.role-seller #team,body.role-seller #accIn [data-
  <div class="btns" style="margin-top:0"><div class="seg" id="posMode"><button data-act="posMode" data-arg="sale" class="on" data-i="posSale"></button><button data-act="posMode" data-arg="stockin" data-i="posStockIn"></button></div></div>
  <div class="card">
   <div class="btns" style="margin-top:0"><button class="btn" id="scanB" data-act="scanStart" data-i="scan"></button><button class="btn g2" id="scanStopB" data-act="scanStop" data-i="scanStop" style="display:none"></button></div>
-  <video id="scanVid" playsinline muted style="display:none;width:100%;max-height:260px;background:#000;margin-bottom:10px"></video>
+  <div id="scanBox"><video id="scanVid" playsinline muted style="display:none;width:100%;max-height:260px;background:#000;margin-bottom:10px"></video><i></i><i></i><i></i><i></i><u></u></div>
   <div class="fg"><div><label data-i="posCodeInput"></label><input id="posCode" list="dlItems" autocomplete="off"></div><div><label data-i="cQty"></label><input id="posQty" type="number" inputmode="decimal" min="0" value="1"></div></div>
   <button class="btn sm" data-act="posAdd" data-i="add"></button>
+  <div id="posGrid"></div>
  </div>
  <div class="card" id="cartCard"><h2 data-i="cart"></h2><div class="fg"><div><label data-i="client"></label><div style="display:flex;gap:6px"><select id="posClient"></select><button class="btn sm g2" data-act="posNewClient" style="flex:none">+</button></div></div><div><label data-i="payBy"></label><div class="seg" id="posPayMode"><button data-act="posPayMode" data-arg="cash" class="on" data-i="payCash"></button><button data-act="posPayMode" data-arg="momo" data-i="payMomo"></button><button data-act="posPayMode" data-arg="credit" data-i="payCredit"></button></div></div></div>
   <label id="cbRow" style="display:none;text-transform:none;letter-spacing:0;font-size:.85rem;color:var(--tx)"><input id="posCb" type="checkbox" style="width:auto;margin-right:8px"><span id="cbTxt"></span></label>
@@ -296,6 +297,7 @@ body.role-seller #planLine,body.role-seller #team,body.role-seller #accIn [data-
 (function(){'use strict';
 const D={};
 `undo|Annuler (Ctrl+Z)|Undo (Ctrl+Z)|Deshacer (Ctrl+Z)|Desfazer (Ctrl+Z)
+seeAll|Voir tout|See all|Ver todo|Ver tudo
 planLife|Pro à vie|Lifetime Pro|Pro de por vida|Pro vitalício
 redo|Rétablir (Ctrl+Y)|Redo (Ctrl+Y)|Rehacer (Ctrl+Y)|Refazer (Ctrl+Y)
 lang|Langue|Language|Idioma|Idioma
@@ -1006,7 +1008,8 @@ function renderPremium(){renderPlanCmp();$('#plStat').textContent=planText();$('
  $('#pwPlan').innerHTML=[['basic','plBasic'],['premium','plPro']].map(([v,k])=>'<button data-act="pwPlan" data-arg="'+v+'" class="'+(v===pl?'on':'')+'">'+esc(t(k))+'</button>').join('');
  $('#pwPrices').innerHTML=[1,3,12].map(n=>{const off=Math.round((1-price(pl,n)/(price(pl,1)*n))*100);return'<button data-act="pwMonths" data-arg="'+n+'" class="'+(n===m?'on':'')+'"><small>'+esc(t('per'+n))+(off>0?' · −'+off+' %':'')+'</small><b>'+esc(fc(price(pl,n)))+'</b></button>'}).join('');
  const st={pending:'reqPending',approved:'reqOk',rejected:'reqNo'};const row=(x,adm)=>'<div class="wl" style="cursor:default;flex-wrap:wrap"><div class="nm" style="min-width:60%">'+esc(x.email||'')+' · '+esc(t(x.plan==='basic'?'plBasic':'plPro'))+' · '+x.months+' · '+esc(x.cur==='FC'?fc(x.amount):usd(num(x.amount)))+'<br><span class="mu" style="font-weight:400">'+esc(x.tx)+(x.phone?' · '+esc(x.phone):'')+' · '+esc(new Date(x.created_at).toLocaleDateString(LOC()))+'</span></div><span class="bd '+(x.status==='approved'?'ok':x.status==='rejected'?'retard':'cours')+'">'+esc(t(st[x.status]||'reqPending'))+'</span>'+(adm&&x.status==='pending'?'<button class="btn sm" data-act="payApprove" data-id="'+x.id+'">'+esc(t('approve'))+'</button><button class="btn sm g2" data-act="payReject" data-id="'+x.id+'">'+esc(t('reject'))+'</button>':'')+'</div>';
- const mine=PLN.reqs.filter(x=>PLN.admin?x.email===CL.email:true);$('#myReqs').innerHTML=mine.length?mine.map(x=>row(x,false)).join(''):'<div class="empty">'+esc(t('noReq'))+'</div>';
+ const mine=PLN.reqs.filter(x=>PLN.admin?x.email===CL.email:true),card=x=>'<div class="rq '+st[x.status]+'"><div><b>'+esc(t(x.plan==='basic'?'plBasic':'plPro')+' · '+t('per'+x.months))+'</b><small>'+esc(new Date(x.created_at).toLocaleDateString(LOC())+' · '+x.tx)+'</small></div><div><b>'+esc(x.cur==='FC'?fc(x.amount):usd(num(x.amount)))+'</b><span class="bdg '+(x.status==='approved'?'ok':x.status==='rejected'?'no':'')+'">'+esc(t(st[x.status]))+'</span></div></div>';
+ $('#myReqs').innerHTML=mine.length?mine.slice(0,3).map(card).join('')+(mine.length>3?'<details><summary>'+esc(t('seeAll'))+' ('+mine.length+')</summary>'+mine.slice(3).map(card).join('')+'</details>':''):'<div class="empty">'+esc(t('noReq'))+'</div>';
  $('#adminCard').style.display=PLN.admin?'':'none';if(PLN.admin){const all=PLN.reqs.filter(x=>x.status==='pending');$('#adminReqs').innerHTML=all.length?all.map(x=>row(x,true)).join(''):'<div class="empty">'+esc(t('noReq'))+'</div>'}}
 const prRes=r=>r==='ok'?'tOk':r==='tx_utilise'?'txUsed':r==='trop_de_demandes'?'payMany':r==='premium'?'premOnly':r==='pro_actif'?'proActive':/^code_/.test(r)?r:'cErr';
 /* ---- Caisse : scan, panier, encaissement, entrée en stock ---- */
@@ -1014,7 +1017,12 @@ let POS={mode:'sale',pay:'cash',cart:[],stream:null,det:null,raf:0,zx:null,lastC
 const allRows=()=>state.books.flatMap(b=>b.rows);
 function findRow(q){q=String(q||'').trim().toLowerCase();if(!q)return null;const R=allRows();let r=R.find(x=>x.code&&x.code.toLowerCase()===q)||R.find(x=>x.desc&&x.desc.toLowerCase()===q);if(r)return r;const m=R.filter(x=>x.desc&&x.desc.toLowerCase().includes(q));return m.length===1?m[0]:null}
 function cartQty(r){const l=POS.cart.find(x=>x.id===r.id);return l?l.q:0}
-function renderPos(){renderDay();renderZ();const sc=$('#posClient'),sv=sc.value;sc.innerHTML='<option value="">'+esc(t('walkIn'))+'</option>';state.clients.forEach(c=>sc.append(h('option',{value:c.id,text:c.name})));sc.value=state.clients.some(c=>c.id===sv)?sv:'';$$('#posPayMode button').forEach(b=>b.classList.toggle('on',b.dataset.arg===POS.pay));const cl=state.clients.find(c=>c.id===sc.value),cb=cl?cCb(cl.id):0;$('#cbRow').style.display=cb>0?'':'none';$('#cbTxt').textContent=t('useCb',{m:money(cb)});if(cb<=0)$('#posCb').checked=false;$$('#posMode button').forEach(b=>b.classList.toggle('on',b.dataset.arg===POS.mode));$('#cartCard').style.display=POS.mode==='sale'?'':'none';updItems();
+// marchandises sous le scanner : un toucher ajoute l'article
+function renderPosGrid(){const box=$('#posGrid');if(!box)return;const f=$('#posCode').value.trim().toLowerCase();
+ const list=allRows().filter(r=>r.desc&&(!f||r.desc.toLowerCase().includes(f)||String(r.code||'').toLowerCase()===f));
+ box.innerHTML=list.slice(0,60).map(r=>{const n=rowStock(r),ok=POS.mode!=='sale'||n>0;return'<button type="button" class="pg'+(ok?'':' out')+'" data-act="posPick" data-id="'+esc(r.id)+'">'+(r.img?'<img alt="" loading="lazy" src="'+esc(r.img)+'">':'<em>'+esc(r.desc.charAt(0).toUpperCase())+'</em>')+'<span>'+esc(r.desc)+'</span><b>'+esc(money(r.price))+'</b><small>'+esc(nf(n)+' '+(r.uom||''))+'</small></button>'}).join('')}
+document.addEventListener('input',e=>{if(e.target.id==='posCode')renderPosGrid()});
+function renderPos(){renderPosGrid();renderDay();renderZ();const sc=$('#posClient'),sv=sc.value;sc.innerHTML='<option value="">'+esc(t('walkIn'))+'</option>';state.clients.forEach(c=>sc.append(h('option',{value:c.id,text:c.name})));sc.value=state.clients.some(c=>c.id===sv)?sv:'';$$('#posPayMode button').forEach(b=>b.classList.toggle('on',b.dataset.arg===POS.pay));const cl=state.clients.find(c=>c.id===sc.value),cb=cl?cCb(cl.id):0;$('#cbRow').style.display=cb>0?'':'none';$('#cbTxt').textContent=t('useCb',{m:money(cb)});if(cb<=0)$('#posCb').checked=false;$$('#posMode button').forEach(b=>b.classList.toggle('on',b.dataset.arg===POS.mode));$('#cartCard').style.display=POS.mode==='sale'?'':'none';updItems();
  const c=$('#cart');c.innerHTML='';let tot=0;if(!POS.cart.length)c.innerHTML='<div class="empty">'+esc(t('cartEmpty'))+'</div>';
  POS.cart.forEach(l=>{const r=allRows().find(x=>x.id===l.id);if(!r)return;const lt=l.q*l.p;tot+=lt;const pi=h('input',{type:'number',value:l.p,style:'width:80px;min-width:0'});pi.setAttribute('inputmode','decimal');if(isSeller())pi.disabled=true;pi.addEventListener('input',()=>{l.p=num(pi.value);renderTot()});
   c.append(h('div',{class:'wl',style:'cursor:default;flex-wrap:wrap'},[h('div',{class:'nm',text:r.desc+' · '+r.uom}),h('button',{class:'btn sm g2',text:'−',data:{act:'cartQ',id:l.id,arg:'-1'}}),h('b',{text:nf(l.q),style:'min-width:30px;text-align:center'}),h('button',{class:'btn sm g2',text:'+',data:{act:'cartQ',id:l.id,arg:'1'}}),pi,h('button',{class:'btn sm r',text:'×',data:{act:'cartQ',id:l.id,arg:'x'}})]))});
@@ -1033,7 +1041,7 @@ async function quickItem(code,fromScan,q){const isCode=fromScan||/^\d{4,}$/.test
  const price=num(await ask(t('qaPrice',{n:nm}),{input:1,type:'number'}));if(!(price>0))return null;
  const qty=num(await ask(t('qaQty',{n:nm}),{input:1,type:'number',def:String(q)}));if(!(qty>0))return null;
  const r={id:uid(),desc:nm,code:isCode?code:'',cat:'',uom:state.set.units[0]||'Pc',qty,date:todayS(),price,cost:0,exp:0,rem:''};cur().rows.push(r);save();log('stockin',r.desc+' +'+qty);toast(t('posNew',{n:r.desc}));return r}
-async function onCode(raw,fromScan){if(POS.busy)return;const code=String(raw||'').trim();if(!code)return;const now=Date.now();if(fromScan&&code===POS.lastCode&&now-POS.lastT<1800)return;POS.lastCode=code;POS.lastT=now;if(fromScan&&navigator.vibrate)try{navigator.vibrate(60)}catch(e){}
+async function onCode(raw,fromScan){if(POS.busy)return;const code=String(raw||'').trim();if(!code)return;const now=Date.now();if(fromScan&&code===POS.lastCode&&now-POS.lastT<1800)return;POS.lastCode=code;POS.lastT=now;if(fromScan){const bx=$('#scanBox');bx.classList.remove('hit');void bx.offsetWidth;bx.classList.add('hit');if(navigator.vibrate)try{navigator.vibrate(60)}catch(e){}}
  POS.busy=true;try{const q=Math.max(0.001,num($('#posQty').value)||1);let r=findRow(code);
   if(!r&&POS.mode==='sale'&&!isSeller()&&(fromScan||!allRows().some(x=>x.desc&&x.desc.toLowerCase().includes(code.toLowerCase())))){r=await quickItem(code,fromScan,q);if(!r)return}
   if(!r&&/^[\w-]{4,}$/.test(code)&&!allRows().some(x=>x.desc&&x.desc.toLowerCase()===code.toLowerCase())||!r&&fromScan){const nm=await ask(t('posUnknown',{c:code}),{input:1});if(!nm||!nm.trim()){return}const ex=allRows().find(x=>x.desc&&x.desc.toLowerCase()===nm.trim().toLowerCase());if(ex){ex.code=code;r=ex;save()}else if(POS.mode==='stockin'){r={id:uid(),desc:nm.trim(),code,cat:'',uom:state.set.units[0]||'Pc',qty:0,date:todayS(),price:0,cost:0,exp:0,rem:''};cur().rows.push(r);save();toast(t('posNew',{n:r.desc}))}else{toast(t('posNotFound'));return}}
@@ -1043,9 +1051,9 @@ async function onCode(raw,fromScan){if(POS.busy)return;const code=String(raw||''
 async function scanStart(){if(POS.stream||POS.zx)return;const v=$('#scanVid');if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){toast(t('noCamera'));return}
  try{if('BarcodeDetector' in window){POS.stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});v.srcObject=POS.stream;v.style.display='block';await v.play();POS.det=new BarcodeDetector({formats:['ean_13','ean_8','upc_a','upc_e','code_128','code_39','qr_code','itf']});let lt=0;const loop=async ts=>{if(!POS.stream)return;if(ts-lt>220&&v.readyState>=2){lt=ts;try{const r=await POS.det.detect(v);if(r&&r[0]&&!$('#dlg').classList.contains('on'))onCode(r[0].rawValue,true)}catch(e){}}POS.raf=requestAnimationFrame(loop)};POS.raf=requestAnimationFrame(loop)}
   else{toast(t('scanLoad'));await loadZX();v.style.display='block';POS.zx=new ZXing.BrowserMultiFormatReader();POS.zx.decodeFromVideoDevice(undefined,'scanVid',(res)=>{if(res&&!$('#dlg').classList.contains('on'))onCode(res.getText(),true)})}
-  $('#scanB').style.display='none';$('#scanStopB').style.display=''}
+  $('#scanB').style.display='none';$('#scanStopB').style.display='';$('#scanBox').classList.add('on')}
  catch(e){scanStop();toast(t(e&&e.name==='NotAllowedError'?'camDenied':'noCamera'))}}
-function scanStop(){cancelAnimationFrame(POS.raf);if(POS.stream){POS.stream.getTracks().forEach(x=>x.stop());POS.stream=null}if(POS.zx){try{POS.zx.reset()}catch(e){}POS.zx=null}POS.det=null;const v=$('#scanVid');if(v){v.srcObject=null;v.style.display='none'}const a=$('#scanB'),b=$('#scanStopB');if(a)a.style.display='';if(b)b.style.display='none'}
+function scanStop(){cancelAnimationFrame(POS.raf);if(POS.stream){POS.stream.getTracks().forEach(x=>x.stop());POS.stream=null}if(POS.zx){try{POS.zx.reset()}catch(e){}POS.zx=null}POS.det=null;const bx=$('#scanBox');if(bx)bx.classList.remove('on');const v=$('#scanVid');if(v){v.srcObject=null;v.style.display='none'}const a=$('#scanB'),b=$('#scanStopB');if(a)a.style.display='';if(b)b.style.display='none'}
 function loadZX(){return new Promise((res,rej)=>{if(window.ZXing)return res();const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js';s.onload=res;s.onerror=()=>rej({name:'net'});document.head.append(s)})}
 /* ---- Clients : crédits nominatifs, cashback, reçus ---- */
 const lockedPrem=()=>!!CL.shop&&!isPaid();
@@ -1205,7 +1213,7 @@ function chatSub(){try{if(CH.chan)sb.removeChannel(CH.chan)}catch(e){}CH.chan=nu
 function chatIn(m){if(!m||CH.msgs.some(x=>x.id===m.id))return;CH.msgs.push(m);if(state.view==='chat'){renderChat();chatSeen()}else if(m.email!==CL.email){CH.unread++;chatBadge();toast(t('chatNew',{n:String(m.email||'').split('@')[0],m:String(m.body).slice(0,40)}));buzz([20,40,20])}}
 async function chatSend(){const i=$('#chatIn'),b=i.value.trim();if(!b||!sb||!CL.shop)return;if(gated()){toast(t('chatLock'));return}i.value='';
  try{const r=await sb.from('messages').insert([{shop_id:CL.shop,email:CL.email,role:CL.role,body:b.slice(0,1000)}]).select('*');if(r.error)throw r.error;if(r.data&&r.data[0])chatIn(r.data[0])}catch(e){toast(t('chatErr'));i.value=b}}
-window.pqChat={ctx:()=>({sb,shop:CL.shop,email:CL.email,uid:cloudUser&&cloudUser.id,locked:gated(),msgs:CH.msgs}),toast,
+window.pqChat={ctx:()=>({sb,shop:CL.shop,email:CL.email,uid:cloudUser&&cloudUser.id,locked:gated(),free:lockedPrem(),msgs:CH.msgs}),toast,
  photo:async(path,caption)=>{const r=await sb.from('messages').insert([{shop_id:CL.shop,email:CL.email,role:CL.role,body:(caption||'📷 Photo').slice(0,1000),image:path}]).select('*');if(r.error)throw r.error;if(r.data&&r.data[0])chatIn(r.data[0])}};
 function renderChat(){const L=$('#chatList');if(!L)return;if(!CH.msgs.length){L.innerHTML='<div class="empty">'+esc(t('chatEmpty'))+'</div>';return}
  let day='',who='';L.innerHTML=CH.msgs.map(m=>{const me=m.email===CL.email,x=new Date(m.at),d=x.toLocaleDateString(LOC(),{weekday:'long',day:'numeric',month:'long'}),first=d!==day||who!==m.email,sep=d!==day?'<div class="cday"><span>'+esc(d)+'</span></div>':'';day=d;who=m.email;const n=String(m.email||'').split('@')[0];
@@ -1439,6 +1447,7 @@ Object.assign(ACT,{
 Object.assign(ACT,{
  posMode(a){POS.mode=a;renderPos()},
  scanStart(){scanStart()},scanStop(){scanStop()},
+ posPick(a,el){const r=allRows().find(x=>x.id===el.dataset.id);if(!r)return;const q=Math.max(0.001,num($('#posQty').value)||1);if(POS.mode==='sale'){cartAdd(r,q)}else{r.qty+=q;save();log('stockin',r.desc+' +'+q);toast(t('posAdded',{q:nf(q),n:r.desc}));renderPos()}},
  posAdd(){const v=$('#posCode').value;if(v.trim())onCode(v,false)},
  cartQ(a,el){const l=POS.cart.find(x=>x.id===el.dataset.id);if(!l)return;if(a==='x')POS.cart=POS.cart.filter(x=>x!==l);else{const r=allRows().find(x=>x.id===l.id);const nq=l.q+num(a);if(nq<=0)POS.cart=POS.cart.filter(x=>x!==l);else if(r&&nq>rowStock(r))toast(t('posStockLow',{n:r.desc,q:nf(rowStock(r))}));else l.q=nq}renderPos()},
  posClear(){POS.cart=[];renderPos()},
@@ -1490,4 +1499,4 @@ $('#posClient').addEventListener('change',renderPos);document.addEventListener('
 document.addEventListener('click',e=>{if(e.target.closest('.btn,#tabs button,.seg button'))buzz(8)});
 })();
 </script><script src="src/s-motion.js"></script><script src="src/u-anim.js"></script><script src="src/v-gate.js"></script><script src="src/w-settings.js"></script><script src="src/x-pro.js"></script>
-<script src="src/y-notif.js"></script><script src="src/p-parrain.js"></script><script src="src/p-annonce.js"></script></body></html>
+<script src="src/y-notif.js"></script><script src="src/p-parrain.js"></script><script src="src/p-annonce.js"></script><script src="src/p-pub.js"></script></body></html>

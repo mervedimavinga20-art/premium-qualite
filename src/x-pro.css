@@ -78,3 +78,26 @@ main,body{padding-top:env(safe-area-inset-top)}
 #dlg{z-index:85}
 .ref-g{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.ref-g>div{border:1px solid var(--ln);border-radius:12px;padding:8px 10px}.ref-g small{display:block;color:var(--mu);font-size:.7rem}.ref-g b{font-size:1rem}
 #refOv .box{max-height:90vh;overflow:auto}#biSeg{display:flex;flex-wrap:wrap}
+/* scanner : coins, ligne qui balaie, éclair à la lecture */
+#scanBox{position:relative;display:none;border-radius:18px;overflow:hidden;margin-bottom:10px}#scanBox.on{display:block}
+#scanBox video{margin:0!important;max-height:240px!important;object-fit:cover}
+#scanBox i{position:absolute;width:30px;height:30px;border:4px solid var(--g);filter:drop-shadow(0 0 6px var(--g))}
+#scanBox i:nth-of-type(1){top:14px;left:14px;border-width:4px 0 0 4px;border-radius:10px 0 0 0}#scanBox i:nth-of-type(2){top:14px;right:14px;border-width:4px 4px 0 0;border-radius:0 10px 0 0}
+#scanBox i:nth-of-type(3){bottom:14px;left:14px;border-width:0 0 4px 4px;border-radius:0 0 0 10px}#scanBox i:nth-of-type(4){bottom:14px;right:14px;border-width:0 4px 4px 0;border-radius:0 0 10px 0}
+#scanBox u{position:absolute;left:8%;right:8%;top:12%;height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,#b9b2ff,#fff,#b9b2ff,transparent);box-shadow:0 0 16px 5px rgba(120,100,255,.75);animation:scanline 1.8s ease-in-out infinite alternate}
+@keyframes scanline{to{top:86%}}
+#scanBox.hit::after{content:'';position:absolute;inset:0;background:rgba(46,220,130,.55);animation:scanhit .45s ease-out forwards}
+@keyframes scanhit{to{opacity:0}}
+/* marchandises sous le scanner */
+#posGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;max-height:340px;overflow-y:auto}
+.pg{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0;padding:7px;border:1px solid var(--ln);border-radius:14px;background:var(--p);color:var(--tx);font:inherit;text-align:left;text-transform:none;letter-spacing:0}
+.pg:active{transform:scale(.95)}.pg img,.pg em{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;background:var(--p2)}
+.pg em{display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:800;font-size:1.5rem;color:var(--g)}
+.pg span{width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:.78rem;font-weight:700}.pg b{color:var(--g);font-size:.85rem}.pg small{color:var(--mu);font-size:.7rem}.pg.out{opacity:.45}
+/* mes demandes */
+.rq{display:flex;justify-content:space-between;gap:10px;padding:12px;margin-top:8px;border:1px solid var(--ln);border-radius:14px}
+.rq div{display:flex;flex-direction:column;gap:3px;min-width:0}.rq div:last-child{align-items:flex-end;flex:none}.rq small{color:var(--mu);overflow-wrap:anywhere}
+.rq .bdg{font-size:.68rem;font-weight:800;text-transform:uppercase;border-radius:8px;padding:2px 8px;background:#fff1d6;color:#a86a00}.rq .bdg.ok{background:#dcf8e8;color:#08834b}.rq .bdg.no{background:#ffe1e5;color:#c02a40}
+#myReqs summary{margin-top:10px;color:var(--g);font-weight:700;cursor:pointer}
+/* publicité */
+#pubCard{display:flex;flex-direction:column;gap:3px;text-decoration:none;color:var(--tx);border:1px solid var(--g)}#pubCard[hidden]{display:none}#pubCard small{color:var(--mu);font-size:.66rem;text-transform:uppercase;letter-spacing:.1em}
