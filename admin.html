@@ -2,37 +2,65 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src 'self' https://cjrgqnbqeslrcdluasll.supabase.co; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Kin Brute Admin</title>
 <style>
-:root{--bg:#f4f5fb;--c:#fff;--tx:#161a33;--mu:#6b7091;--ln:#e3e5f0;--a:#4a3fe0;--ok:#0f9d63;--ko:#d0364b}
-@media(prefers-color-scheme:dark){:root{--bg:#0e1020;--c:#181b31;--tx:#eef0ff;--mu:#9a9fc4;--ln:#2a2e4a;--a:#7d72ff;--ok:#35d08f;--ko:#ff6b7d}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px system-ui,sans-serif}
-main{max-width:720px;margin:0 auto;padding:16px 16px 60px}h1{font-size:1.35rem;margin:6px 0 14px}h2{font-size:1rem;margin:0 0 10px}
-.c{background:var(--c);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:12px}
-.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin-bottom:12px}.g .c{margin:0}.g b{display:block;font-size:1.5rem}
-.mu{color:var(--mu);font-size:.82rem}.r{border-top:1px solid var(--ln);padding:10px 0;overflow-wrap:anywhere}
-input,select{width:100%;padding:11px;border-radius:10px;border:1px solid var(--ln);background:var(--bg);color:var(--tx);font:inherit;margin:4px 0 8px}
-button{border:0;border-radius:10px;padding:10px 14px;background:var(--a);color:#fff;font:600 .9rem system-ui;margin:6px 6px 0 0}
-button.s{background:transparent;color:var(--tx);border:1px solid var(--ln)}
-.ok{color:var(--ok)}.ko{color:var(--ko)}.p{display:grid;grid-template-columns:70px repeat(3,1fr);gap:6px;align-items:center}
+@font-face{font-family:'Jakarta';src:url(fonts/jakarta.woff2) format('woff2');font-weight:200 800;font-display:swap}
+:root{--bg:#f4f5fb;--c:#fff;--tx:#161a33;--mu:#6b7091;--ln:#e8e9f4;--a:#4a3fe0;--soft:#eeedfc;--ok:#0f9d63;--ko:#d0364b}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1020;--c:#181b31;--tx:#eef0ff;--mu:#9a9fc4;--ln:#2a2e4a;--a:#8d83ff;--soft:#242746;--ok:#35d08f;--ko:#ff6b7d}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px 'Jakarta',system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:16px 16px 110px}h1{font-size:1.45rem;margin:6px 0 2px}h2{font-size:1rem;margin:0 0 10px}
+.c{background:var(--c);border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:0 6px 20px rgba(40,30,120,.07)}
+.hero{color:#fff;background:linear-gradient(135deg,#140f63,#4a3fe0 60%,#9a55e8)}.hero b{display:block;font-size:2.1rem;letter-spacing:-.02em}.hero span{color:#dcd9ff;font-size:.85rem}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}.g .c{margin:0}.g b{display:block;font-size:1.6rem}
+.mu{color:var(--mu);font-size:.82rem}.r{border-top:1px solid var(--ln);padding:11px 0;overflow-wrap:anywhere}
+input,select{width:100%;padding:12px;border-radius:12px;border:1px solid var(--ln);background:var(--bg);color:var(--tx);font:inherit;margin:4px 0 8px}
+button,.btn{display:inline-block;border:0;border-radius:12px;padding:10px 15px;background:var(--a);color:#fff;font:700 .88rem 'Jakarta',system-ui,sans-serif;margin:6px 6px 0 0;text-decoration:none;cursor:pointer}
+button.s,.btn.s{background:var(--soft);color:var(--tx)}
+.ok{color:var(--ok)}.ko{color:var(--ko)}.wait{color:#c77700;font-weight:700}.p{display:grid;grid-template-columns:70px repeat(3,1fr);gap:6px;align-items:center}
+.chips{display:flex;gap:6px;overflow-x:auto;margin-bottom:8px}.chips button{margin:0;white-space:nowrap;background:var(--soft);color:var(--tx)}.chips button.on{background:var(--a);color:#fff}
+.todo{display:flex;width:100%;justify-content:space-between;align-items:center;background:var(--soft);color:var(--tx);text-align:left;margin:0 0 8px;padding:14px}.todo b{color:var(--a)}
+svg.ch{display:block;width:100%;height:auto}svg.ch rect{fill:var(--a)}svg.ch rect.z{fill:var(--ln)}svg.ch text{fill:var(--mu);font-size:10px}svg.ch text.v{fill:var(--tx);font-weight:700}
+.shop summary{list-style:none;cursor:pointer}.shop summary::-webkit-details-marker{display:none}.shop b{display:block}
+.badge{float:right;border-radius:20px;padding:2px 9px;font-size:.72rem;font-weight:700;background:var(--soft);color:var(--mu)}.badge.on{color:var(--ok)}.badge.off{color:var(--ko)}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;background:var(--c);border-top:1px solid var(--ln);padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:5}
+nav button{flex:1;max-width:120px;position:relative;margin:0;padding:6px 2px;background:none;color:var(--mu);font-size:.68rem}
+nav button svg{display:block;margin:0 auto 3px;width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+nav button.on{color:var(--a);background:var(--soft)}nav i{position:absolute;top:2px;right:18%;min-width:17px;border-radius:9px;background:var(--ko);color:#fff;font:700 .66rem/17px system-ui;font-style:normal}
 [hidden]{display:none!important}
 </style></head><body><main>
-<h1>Kin Brute · Administration</h1>
+<h1 id="title">Kin Brute · Administration</h1>
 <div id="msg" class="c">Chargement…</div>
 <form id="login" class="c" hidden><h2>Connexion administrateur</h2>
 <input id="mail" type="email" placeholder="E-mail" autocomplete="username" required><input id="pass" type="password" placeholder="Mot de passe" autocomplete="current-password" required><button>Se connecter</button></form>
 <div id="app" hidden>
- <div class="mu" id="since" style="margin-bottom:10px"></div><div class="g" id="kpi"></div>
- <div class="c"><h2>Alertes d’inscription</h2><div class="mu">Une notification sur ce téléphone à chaque nouvel utilisateur.</div><button id="alerts">Activer les alertes</button></div>
- <div class="c"><h2>Parrainage à payer (15 %)</h2><div id="coms"></div></div>
- <div class="c"><h2>Paiements</h2><div id="req"></div></div>
- <div class="c"><h2>Prix des abonnements (FC)</h2><div class="p" id="prices"></div><label class="mu" for="mpesa">Numéro M-Pesa</label><input id="mpesa" inputmode="tel"><button id="save">Enregistrer</button></div>
- <div class="c"><h2>Codes promo</h2>
-  <input id="pc" placeholder="Code (ex. NOEL20)" maxlength="20" autocapitalize="characters">
-  <select id="pk"><option value="percent">Réduction en %</option><option value="days">Jours Pro offerts</option></select>
-  <input id="pv" inputmode="numeric" placeholder="Valeur (1 à 90)"><input id="pm" inputmode="numeric" placeholder="Nombre maximum d’utilisations">
-  <label class="mu" for="pe">Dernier jour de validité (facultatif)</label><input id="pe" type="date">
-  <button id="padd">Créer le code</button><div id="promos"></div></div>
- <div class="c"><h2>Boutiques</h2><div id="gifts" class="mu"></div><input id="q" type="search" placeholder="Chercher un nom ou un e-mail"><div id="shops"></div></div>
- <button class="s" id="reload">Actualiser</button><button class="s" id="out">Se déconnecter</button>
+ <div class="mu" id="since" style="margin-bottom:10px"></div>
+ <section data-s="home">
+  <div class="c hero"><span>Revenus approuvés</span><b id="revT">0 FC</b><span id="rev30"></span></div>
+  <div class="g" id="kpi"></div>
+  <div class="c"><h2>À faire</h2><div id="todo"></div></div>
+  <div class="c"><h2>Inscriptions · 14 jours</h2><div id="chU"></div></div>
+  <div class="c"><h2>Revenus (FC) · 14 jours</h2><div id="chR"></div></div>
+ </section>
+ <section data-s="pay" hidden>
+  <div class="c"><div class="chips" id="fpay"></div><input id="qp" type="search" placeholder="Chercher un e-mail ou un code M-Pesa"><div id="req"></div></div>
+ </section>
+ <section data-s="shops" hidden>
+  <div class="c"><div class="chips" id="fshop"></div><input id="q" type="search" placeholder="Chercher un nom ou un e-mail"><div id="shops"></div></div>
+ </section>
+ <section data-s="mkt" hidden>
+  <div class="c"><h2>Parrainage à payer (15 %)</h2><div id="coms"></div></div>
+  <div class="c"><h2>Codes promo</h2>
+   <input id="pc" placeholder="Code (ex. NOEL20)" maxlength="20" autocapitalize="characters">
+   <select id="pk"><option value="percent">Réduction en %</option><option value="days">Jours Pro offerts</option></select>
+   <input id="pv" inputmode="numeric" placeholder="Valeur (1 à 90)"><input id="pm" inputmode="numeric" placeholder="Nombre maximum d’utilisations">
+   <label class="mu" for="pe">Dernier jour de validité (facultatif)</label><input id="pe" type="date">
+   <button id="padd">Créer le code</button><div id="promos"></div></div>
+ </section>
+ <section data-s="set" hidden>
+  <div class="c"><h2>Alertes d’inscription</h2><div class="mu">Une notification sur ce téléphone à chaque nouvel utilisateur.</div><button id="alerts">Activer les alertes</button></div>
+  <div class="c"><h2>Prix des abonnements (FC)</h2><div class="p" id="prices"></div><label class="mu" for="mpesa">Numéro M-Pesa</label><input id="mpesa" inputmode="tel"><button id="save">Enregistrer</button></div>
+  <div class="c"><h2>Session</h2><button class="s" id="out">Se déconnecter</button></div>
+ </section>
+ <button class="s" id="reload">Actualiser</button>
+ <nav><button type="button" data-t="home" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v11h14V10"/></svg>Accueil<i hidden></i></button><button type="button" data-t="pay"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="3"/><circle cx="12" cy="12" r="3"/></svg>Paiements<i hidden></i></button><button type="button" data-t="shops"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v10h16V10M3 10l2-6h14l2 6zM10 20v-5h4v5"/></svg>Boutiques<i hidden></i></button><button type="button" data-t="mkt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16v10H4zM3 7h18v4H3zM12 7v14M12 7C10 3 6 3 7 6c.5 1 2.5 1 5 1zm0 0c2-4 6-4 5-1-.5 1-2.5 1-5 1z"/></svg>Marketing<i hidden></i></button><button type="button" data-t="set"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>Réglages<i hidden></i></button></nav>
 </div></main>
 <script src="supabase.min.js" onerror="var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js';s.onload=start;document.head.append(s)"></script>
 <script>
@@ -45,48 +73,74 @@ const money=(n,c)=>c==='USD'?'$'+nf(n):nf(n)+' FC';
 const day=d=>d?new Date(d).toLocaleDateString('fr-FR'):'—';
 const PLAN={free:'Gratuit',basic:'Basique',premium:'Pro'};
 let sb,D;
-function show(view,text){$('#msg').hidden=!text;$('#msg').textContent=text||'';$('#login').hidden=view!=='login';$('#app').hidden=view!=='app'}
+function show(view,text){if(view!=='app')$('#title').textContent='Kin Brute · Administration';$('#msg').hidden=!text;$('#msg').textContent=text||'';$('#login').hidden=view!=='login';$('#app').hidden=view!=='app'}
 async function load(){
- let r=await sb.rpc('admin_stats_v2');
- // tant que compteurs.sql n’est pas lancé, on garde les anciens compteurs
- if(r.error&&!/interdit|permission/.test(r.error.message))r=await sb.rpc('admin_stats');
+ const r=await sb.rpc('admin_stats_v2');
  if(r.error){const no=/interdit|permission/.test(r.error.message);
-  show('login',no?'Accès refusé : ce compte n’est pas administrateur.':'Erreur : '+r.error.message+' (le script abonnements.sql est-il lancé ?)');return}
- D=r.data;show('app');render();promos();coms()}
+  show('login',no?'Accès refusé : ce compte n’est pas administrateur.':'Erreur : '+r.error.message+' (le script compteurs.sql est-il lancé ?)');return}
+ D=r.data;show('app');render();promos();coms();charts()}
+let FP='all',FS='all',DUE=0;
+function tab(name){
+ document.querySelectorAll('[data-s]').forEach(s=>s.hidden=s.dataset.s!==name);
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===name));
+ $('#title').textContent=name==='home'?'Kin Brute · Administration':{pay:'Paiements',shops:'Boutiques',mkt:'Marketing',set:'Réglages'}[name];
+ scrollTo(0,0)}
+function chips(box,items,cur,pick){box.textContent='';items.forEach(([id,label])=>{const b=el('button',id===cur?'on':'',label);b.type='button';b.onclick=()=>pick(id);box.append(b)})}
+function badge(t,n){const i=document.querySelector('nav [data-t='+t+'] i');i.hidden=!n;i.textContent=n}
+function todo(){
+ const box=$('#todo'),wait=D.requests.filter(x=>x.status==='pending').length;box.textContent='';
+ badge('pay',wait);badge('mkt',DUE);
+ const line=(label,n,go)=>{const b=el('button','todo');b.type='button';b.append(el('span',null,label),el('b',null,n+' ›'));b.onclick=go;box.append(b)};
+ if(wait)line('Paiements à valider',wait,()=>{FP='pending';pays();tab('pay')});
+ if(DUE)line('Commissions à payer',DUE,()=>tab('mkt'));
+ if(!wait&&!DUE)box.append(el('div','mu','Rien à faire pour le moment.'))}
 function render(){
- const k=$('#kpi');k.textContent='';
- const rev=money((D.rev||{}).FC,'FC');
+ $('#revT').textContent=money((D.rev||{}).FC,'FC');$('#rev30').textContent=money(D.rev30,'FC')+' sur les 30 derniers jours';
  $('#since').textContent=D.since&&D.since[0]!=='-'?'Compteurs depuis le '+new Date(D.since).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'}):'';
- [['Utilisateurs',nf(D.users),'+'+D.new7+' en 7 j · +'+D.new30+' en 30 j'],['Boutiques',nf(D.shops),D.active7+' actives en 7 j'],['Abonnés Basique',nf(D.basic),''],['Abonnés Pro',nf(D.pro),''],['Revenus approuvés',rev,money(D.rev30,'FC')+' en 30 j']]
+ const k=$('#kpi');k.textContent='';
+ [['Utilisateurs',nf(D.users),'+'+D.new7+' en 7 jours'],['Boutiques',nf(D.shops),D.active7+' actives en 7 jours'],['Abonnés Basique',nf(D.basic),''],['Abonnés Pro',nf(D.pro),'']]
   .forEach(([l,v,s])=>{const c=el('div','c');c.append(el('span','mu',l),el('b',null,v),el('span','mu',s));k.append(c)});
- const q=$('#req');q.textContent='';
- if(!D.requests.length)q.append(el('div','mu','Aucune demande.'));
- D.requests.forEach(x=>{const r=el('div','r');
-  r.append(el('div',null,x.email+' · '+(PLAN[x.plan]||x.plan)+' · '+x.months+' mois · '+money(x.amount,x.cur)),el('div','mu','Code M-Pesa : '+x.tx+(x.phone?' · '+x.phone:'')+' · '+day(x.created_at)));
-  if(x.status==='pending'){[['Approuver','approve_payment',''],['Refuser','reject_payment','s']].forEach(([label,fn,cls])=>{const b=el('button',cls,label);b.onclick=()=>decide(b,fn,x);r.append(b)})}
-  else r.append(el('div',x.status==='approved'?'ok':'ko',x.status==='approved'?'Approuvé':'Refusé'));
-  q.append(r)});
  const p=$('#prices');p.textContent='';
  ['','1 mois','3 mois','1 an'].forEach(t=>p.append(el('span','mu',t)));
  [['basic','Basique'],['pro','Pro']].forEach(([id,name])=>{p.append(el('b',null,name));[1,3,12].forEach(m=>{const i=el('input');i.inputMode='numeric';i.dataset.k='price_'+id+'_'+m;i.value=D.config[i.dataset.k]||'';i.setAttribute('aria-label',name+' '+m+' mois');p.append(i)})});
  $('#mpesa').value=D.config.mpesa_number||'';
- shops()}
+ pays();shops();todo()}
+function pays(){
+ chips($('#fpay'),[['all','Tous'],['pending','En attente'],['approved','Approuvés'],['rejected','Refusés']],FP,id=>{FP=id;pays()});
+ const q=$('#req'),f=$('#qp').value.trim().toLowerCase();q.textContent='';
+ const list=D.requests.filter(x=>(FP==='all'||x.status===FP)&&((x.email||'')+' '+(x.tx||'')).toLowerCase().includes(f));
+ if(!list.length)q.append(el('div','mu','Aucune demande.'));
+ list.forEach(x=>{const r=el('div','r');
+  r.append(el('div',null,x.email+' · '+(PLAN[x.plan]||x.plan)+' · '+x.months+' mois · '+money(x.amount,x.cur)),el('div','mu','Code M-Pesa : '+x.tx+(x.phone?' · '+x.phone:'')+' · '+day(x.created_at)));
+  if(x.status==='pending'){[['Approuver','approve_payment',''],['Refuser','reject_payment','s']].forEach(([label,fn,cls])=>{const b=el('button',cls,label);b.onclick=()=>decide(b,fn,x);r.append(b)})}
+  else r.append(el('div',x.status==='approved'?'ok':'ko',x.status==='approved'?'Approuvé':'Refusé'));
+  q.append(r)})}
 function shops(){
+ chips($('#fshop'),[['all','Toutes'],['free','Gratuit'],['paid','Payantes'],['late','Expirées']],FS,id=>{FS=id;shops()});
  const box=$('#shops'),f=$('#q').value.trim().toLowerCase();box.textContent='';
- const used=D.gifts;$('#gifts').textContent=used==null?'':'Offres de lancement : '+used+' / 10';
- const list=D.list.filter(s=>(s.name+' '+(s.email||'')).toLowerCase().includes(f));
+ const state=s=>s.plan==='free'?'free':s.plan_until&&new Date(s.plan_until)>new Date()?'paid':'late';
+ const list=D.list.filter(s=>(FS==='all'||state(s)===FS)&&(s.name+' '+(s.email||'')).toLowerCase().includes(f));
  if(!list.length)box.append(el('div','mu','Aucune boutique.'));
- list.forEach(s=>{const on=s.plan!=='free'&&s.plan_until&&new Date(s.plan_until)>new Date();const r=el('div','r');
-  r.append(el('div',null,s.name+' — '+(s.email||'?')),el('div','mu',(on?PLAN[s.plan]+' jusqu’au '+day(s.plan_until):s.plan==='free'?'Gratuit':PLAN[s.plan]+' expiré')+' · '+s.articles+' articles · '+s.members+' membre(s) · créée le '+day(s.created_at)+' · modifiée le '+day(s.updated_at)));
-  if(used!=null&&s.gifted)r.append(el('div','ok','1 mois Pro offert'));
-  else if(used!=null&&used<10){const b=el('button','s','Offrir 1 mois Pro');b.onclick=()=>gift(b,s);r.append(b)}
-  box.append(r)})}
-async function gift(btn,s){
- if(!confirm('Offrir 1 mois Pro à « '+s.name+' » ('+(s.email||'?')+') ?'))return;
- btn.disabled=true;const r=await sb.rpc('admin_gift',{s:s.id});
- const why={deja_offert:'déjà offert à ce commerçant',complet:'les 10 offres sont distribuées'};
- if(r.error||r.data!=='ok')alert('Échec : '+(r.error?r.error.message:why[r.data]||r.data));
- load()}
+ list.forEach(s=>{const st=state(s),d=el('details','r shop'),h=el('summary');
+  h.append(el('span','badge'+(st==='paid'?' on':st==='late'?' off':''),st==='free'?'Gratuit':PLAN[s.plan]+(st==='late'?' expiré':'')),el('b',null,s.name||'Sans nom'),el('span','mu',s.email||'?'));
+  d.append(h,el('div','mu',(st==='paid'?'Abonnement jusqu’au '+day(s.plan_until)+' · ':'')+s.articles+' articles · '+s.members+' membre(s)'),el('div','mu','Créée le '+day(s.created_at)+' · modifiée le '+day(s.updated_at)));
+  if(s.email){const a=el('a','btn s','Écrire un e-mail');a.href='mailto:'+encodeURIComponent(s.email).replace('%40','@');d.append(a)}
+  box.append(d)})}
+// graphique en barres dessiné en SVG (aucune bibliothèque)
+function chart(box,data,key){
+ const NS='http://www.w3.org/2000/svg',svg=document.createElementNS(NS,'svg'),max=Math.max(1,...data.map(x=>Number(x[key])||0));
+ svg.setAttribute('viewBox','0 0 336 130');svg.setAttribute('class','ch');svg.setAttribute('role','img');
+ const add=(tag,at,text)=>{const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);if(text!=null)e.textContent=text;svg.append(e)};
+ data.forEach((x,i)=>{const v=Number(x[key])||0,h=v?Math.max(4,v/max*90):2,X=i*24+4;
+  add('rect',{x:X,y:108-h,width:16,height:h,rx:v?4:1,class:v?'':'z'});
+  if(v)add('text',{x:X+8,y:103-h,'text-anchor':'middle',class:'v'},v>=1000?nf(v/1000)+'k':nf(v));
+  if(i%2===1)add('text',{x:X+8,y:124,'text-anchor':'middle'},x.d.slice(8)+'/'+x.d.slice(5,7))});
+ svg.setAttribute('aria-label',data.reduce((t,x)=>t+(Number(x[key])||0),0)+' au total sur 14 jours');
+ box.textContent='';box.append(svg)}
+async function charts(){
+ const r=await sb.rpc('admin_series');
+ if(r.error||!Array.isArray(r.data)){['#chU','#chR'].forEach(s=>{$(s).textContent='';$(s).append(el('div','mu','Lance tableau.sql pour voir ce graphique.'))});return}
+ chart($('#chU'),r.data,'users');chart($('#chR'),r.data,'rev')}
 async function decide(btn,fn,x){
  if(!confirm((fn==='approve_payment'?'Approuver':'Refuser')+' '+money(x.amount,x.cur)+' (code '+x.tx+') ?'+(fn==='approve_payment'?'\nAs-tu vérifié la transaction M-Pesa ?':'')))return;
  btn.disabled=true;const r=await sb.rpc(fn,{rid:x.id});
@@ -114,6 +168,7 @@ $('#padd').onclick=async()=>{
  $('#pc').value='';$('#pv').value='';$('#pm').value='';$('#pe').value='';promos()};
 async function coms(){
  const box=$('#coms'),r=await sb.rpc('admin_commissions');box.textContent='';
+ DUE=r.error?0:r.data.filter(x=>x.status!=='paid').length;todo();
  if(r.error){box.append(el('div','mu','Lance parrainage.sql pour l’activer.'));return}
  if(!r.data.length)box.append(el('div','mu','Aucune commission.'));
  r.data.forEach(x=>{const d=el('div','r');
@@ -137,7 +192,8 @@ $('#alerts').onclick=async()=>{const btn=$('#alerts');btn.disabled=true;
   if(t.error||!t.data||!t.data.sent)throw new Error('mets à jour la fonction notify-sale');
   alert('Alertes activées.')
  }catch(e){alert('Échec : '+e.message)}finally{btn.disabled=false}};
-$('#q').oninput=shops;$('#reload').onclick=load;
+$('#q').oninput=shops;$('#reload').onclick=load;$('#qp').oninput=pays;
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>tab(b.dataset.t));
 $('#out').onclick=async()=>{await sb.auth.signOut();show('login')};
 $('#login').onsubmit=async e=>{e.preventDefault();const r=await sb.auth.signInWithPassword({email:$('#mail').value.trim(),password:$('#pass').value});$('#pass').value='';if(r.error){show('login','E-mail ou mot de passe incorrect.');return}load()};
 let started=false;
