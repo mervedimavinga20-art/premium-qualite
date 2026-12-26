@@ -18,3 +18,4 @@
 #v-settings[data-sec=cat] #catCard{padding:16px;background:var(--p);box-shadow:0 6px 22px rgba(40,30,120,.07);border-radius:16px}
 #v-settings[data-sec]~#backBar,body.set-sub #backBar{display:none!important}
 #sMenu .row em{font-style:normal;font-size:1.6rem;width:34px;text-align:center}
+#sMenu .row .ic{flex:none;width:42px;height:42px;padding:9px;border-radius:13px;background:var(--p2);fill:none;stroke:var(--g);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}

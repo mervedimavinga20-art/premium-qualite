@@ -20,7 +20,7 @@ button.s{background:transparent;color:var(--tx);border:1px solid var(--ln)}
 <form id="login" class="c" hidden><h2>Connexion administrateur</h2>
 <input id="mail" type="email" placeholder="E-mail" autocomplete="username" required><input id="pass" type="password" placeholder="Mot de passe" autocomplete="current-password" required><button>Se connecter</button></form>
 <div id="app" hidden>
- <div class="g" id="kpi"></div>
+ <div class="mu" id="since" style="margin-bottom:10px"></div><div class="g" id="kpi"></div>
  <div class="c"><h2>Alertes d’inscription</h2><div class="mu">Une notification sur ce téléphone à chaque nouvel utilisateur.</div><button id="alerts">Activer les alertes</button></div>
  <div class="c"><h2>Parrainage à payer (15 %)</h2><div id="coms"></div></div>
  <div class="c"><h2>Paiements</h2><div id="req"></div></div>
@@ -47,13 +47,16 @@ const PLAN={free:'Gratuit',basic:'Basique',premium:'Pro'};
 let sb,D;
 function show(view,text){$('#msg').hidden=!text;$('#msg').textContent=text||'';$('#login').hidden=view!=='login';$('#app').hidden=view!=='app'}
 async function load(){
- const r=await sb.rpc('admin_stats');
+ let r=await sb.rpc('admin_stats_v2');
+ // tant que compteurs.sql n’est pas lancé, on garde les anciens compteurs
+ if(r.error&&!/interdit|permission/.test(r.error.message))r=await sb.rpc('admin_stats');
  if(r.error){const no=/interdit|permission/.test(r.error.message);
   show('login',no?'Accès refusé : ce compte n’est pas administrateur.':'Erreur : '+r.error.message+' (le script abonnements.sql est-il lancé ?)');return}
  D=r.data;show('app');render();promos();coms()}
 function render(){
  const k=$('#kpi');k.textContent='';
- const rev=Object.entries(D.rev||{}).map(([c,v])=>money(v,c)).join(' + ')||'0 FC';
+ const rev=money((D.rev||{}).FC,'FC');
+ $('#since').textContent=D.since&&D.since[0]!=='-'?'Compteurs depuis le '+new Date(D.since).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'}):'';
  [['Utilisateurs',nf(D.users),'+'+D.new7+' en 7 j · +'+D.new30+' en 30 j'],['Boutiques',nf(D.shops),D.active7+' actives en 7 j'],['Abonnés Basique',nf(D.basic),''],['Abonnés Pro',nf(D.pro),''],['Revenus approuvés',rev,money(D.rev30,'FC')+' en 30 j']]
   .forEach(([l,v,s])=>{const c=el('div','c');c.append(el('span','mu',l),el('b',null,v),el('span','mu',s));k.append(c)});
  const q=$('#req');q.textContent='';
@@ -70,7 +73,7 @@ function render(){
  shops()}
 function shops(){
  const box=$('#shops'),f=$('#q').value.trim().toLowerCase();box.textContent='';
- const used=D.gifts;$('#gifts').textContent=used==null?'Offre de lancement : lance offre.sql pour l’activer.':'Offres de lancement : '+used+' / 10';
+ const used=D.gifts;$('#gifts').textContent=used==null?'':'Offres de lancement : '+used+' / 10';
  const list=D.list.filter(s=>(s.name+' '+(s.email||'')).toLowerCase().includes(f));
  if(!list.length)box.append(el('div','mu','Aucune boutique.'));
  list.forEach(s=>{const on=s.plan!=='free'&&s.plan_until&&new Date(s.plan_until)>new Date();const r=el('div','r');

@@ -9,7 +9,7 @@ es:{row:'Recomienda y gana 15 %',h:'Invita y gana',i:'Invita a 5 comerciantes: s
 pt:{row:'Indica e ganha 15 %',h:'Convida e ganha',i:'Convida 5 comerciantes: se todos aderirem ao plano Pro (1 mês), ganhas 5 × {u} = {t}, por M-Pesa.',n:'15 % do primeiro pagamento de cada convidado.',inv:'Convidados',pay:'Subscritos',due:'A receber',paid:'Já pago',phone:'O teu número M-Pesa',save:'Guardar',copy:'Copiar ligação',share:'Partilhar no WhatsApp',close:'Fechar',ok:'Guardado',bad:'Número inválido',copied:'Ligação copiada',err:'Indisponível de momento',msg:'Giro a minha loja com o Kin Brute. Experimenta grátis: '}};
 const T=()=>L[(window.pqLang&&window.pqLang())||'fr']||L.fr,C=()=>window.pqChat&&window.pqChat.ctx(),say=m=>window.pqChat.toast(m);
 const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
-const row=el('button','row');row.type='button';row.id='sRef';row.hidden=true;row.innerHTML='<em>🎁</em><span></span><i>›</i>';menu.append(row);
+const row=el('button','row');row.type='button';row.id='sRef';row.hidden=true;row.innerHTML='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16v10H4zM3 7h18v4H3zM12 7v14M12 7C10 3 6 3 7 6c.5 1 2.5 1 5 1zm0 0c2-4 6-4 5-1-.5 1-2.5 1-5 1z"/></svg><span></span><i>›</i>';menu.append(row);
 const ov=el('div','ov');ov.id='refOv';const box=el('div','box');ov.append(box);document.body.append(ov);
 async function open(){const c=C();if(!c)return;const r=await c.sb.rpc('my_referral');if(r.error){say(T().err);return}
  const d=r.data,l=T(),link=location.origin+location.pathname.replace(/[^/]*$/,'')+'?ref='+d.code,fc=n=>Math.round(Number(n)||0).toLocaleString('fr-FR')+' FC';
