@@ -286,6 +286,7 @@ body.role-seller #planLine,body.role-seller #team,body.role-seller #accIn [data-
 <div class="ov" id="dlg"><div class="box"><p id="dlgMsg"></p><input id="dlgIn" style="display:none;margin-bottom:12px"><div class="btns"><button class="btn g2" id="dlgNo"></button><button class="btn" id="dlgYes"></button></div></div></div>
 <div class="ov" id="payOv"><div class="box" id="payCard"><h2 data-i="goPremium"></h2><p id="payHow"></p>
  <select id="pqPlan" hidden><option value="basic"></option><option value="premium" selected></option></select><select id="pqMonths" hidden><option value="1"></option><option value="3"></option><option value="12"></option></select>
+ <div class="pw-code"><div><label data-i="promoL"></label><input id="pqPromo" autocomplete="off" maxlength="20" style="text-transform:uppercase"></div><button class="btn sm g2" data-act="promoApply" data-i="promoB"></button></div>
  <div class="fg"><div><label data-i="mpNum"></label><input id="pqNum" readonly></div><div><label data-i="txCode"></label><input id="pqTx" autocomplete="off"></div><div><label data-i="payPhone"></label><input id="pqPhone" inputmode="tel"></div></div>
  <div class="btns"><button class="btn g2" data-act="payClose" data-i="close"></button><button class="btn" data-act="payRequest" data-i="iPaid"></button></div></div></div>
 <div class="ov" id="langOv"><div class="box"><h2 data-i="chooseLang"></h2><div class="lg" id="langBtns"></div></div></div>
@@ -574,6 +575,16 @@ payMany|Vous avez déjà 3 demandes en attente. Patientez la validation.|You alr
 txUsed|Ce code a déjà été utilisé|This code was already used|Este código ya se usó|Este código já foi usado
 limitMsg|Limite du plan Gratuit atteinte : passez à Basique ou Pro|Free plan limit reached: upgrade to Basic or Pro|Límite del plan Gratis alcanzado: pasa a Básico o Pro|Limite do plano Grátis atingido: passe a Básico ou Pro
 premOnly|Réservé aux abonnés|Subscribers only|Solo suscriptores|Só subscritores
+code_epuise|Ce code n’est plus disponible|This code is used up|Este código está agotado|Este código está esgotado
+code_deja|Tu as déjà utilisé ce code|You already used this code|Ya usaste este código|Já usou este código
+code_expire|Ce code a expiré|This code has expired|Este código ha caducado|Este código expirou
+code_invalide|Code promo invalide|Invalid promo code|Código no válido|Código inválido
+promoFirst|Appuie sur « Appliquer » avant de payer|Tap “Apply” before paying|Pulsa «Aplicar» antes de pagar|Toque em «Aplicar» antes de pagar
+promoDone|Jours offerts activés|Free days activated|Días gratis activados|Dias grátis ativados
+promoQ|Activer {d} jours Pro offerts ?|Activate {d} free Pro days?|¿Activar {d} días Pro gratis?|Ativar {d} dias Pro grátis?
+promoOk|Code appliqué : −{p} %|Code applied: −{p}%|Código aplicado: −{p} %|Código aplicado: −{p} %
+promoB|Appliquer|Apply|Aplicar|Aplicar
+promoL|Code promo|Promo code|Código promocional|Código promocional
 ja_voidSale|Vente annulée|Sale cancelled|Venta anulada|Venda anulada
 voidOk|Vente annulée|Sale cancelled|Venta anulada|Venda anulada
 voidQ|Annuler toute la vente de {m} ? Le stock, le crédit et le cashback seront corrigés.|Cancel the whole {m} sale? Stock, credit and cashback will be corrected.|¿Anular toda la venta de {m}? Se corrigen stock, crédito y cashback.|Anular toda a venda de {m}? Stock, crédito e cashback serão corrigidos.
@@ -969,13 +980,14 @@ const PW=[['pos',1],['box',2],['inf',3],['cli',4],['team',5],['chat',6],['log',7
 const PWI={pos:'<path d="M3 4h2l2.5 11h10L20 7H6"/><circle cx="9" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/>',box:'<path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/>',inf:'<path d="M7 8c5 0 5 8 10 8a4 4 0 0 0 0-8c-5 0-5 8-10 8a4 4 0 0 1 0-8z"/>',cli:'<circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-4 3-6 7-6s7 2 7 6M17 8h5M19.5 5.5v5"/>',team:'<circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20c0-4 3-6 6-6s6 2 6 6M15 14c4 0 7 2 7 5"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/>',log:'<path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h3"/>',shop:'<path d="M4 10v10h16V10M3 10l2-6h14l2 6zM10 20v-5h4v5"/>',glob:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/>',bell:'<path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/>'};
 function renderPlanCmp(){const B=$('#planCmp');if(!B)return;const ck=v=>v?'<b class="y">✓</b>':'<b class="n">–</b>';
  B.innerHTML='<div class="pw-r pw-h"><span></span><span></span><span>'+esc(t('plPro'))+'</span><span>'+esc(t('plBasic'))+'</span><span>'+esc(t('plFree'))+'</span></div>'+PW.map(([ic,n])=>'<div class="pw-r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+PWI[ic]+'</svg><span>'+esc(t('pw'+n))+'</span>'+ck(1)+ck(n<=4)+ck(n<=2)+'</div>').join('')}
-function renderPremium(){renderPlanCmp();$('#plStat').textContent=planText();$('#pqNum').value=PLN.cfg.mpesa_number||'';const m=num($('#pqMonths').value)||1,pl=$('#pqPlan').value;$('#payHow').textContent=t('payHow',{a:fc(price(pl,m))});$('#pwGo').textContent=t('pwGo',{a:fc(price(pl,m))});
+let PROMO=null;
+function renderPremium(){renderPlanCmp();$('#plStat').textContent=planText();$('#pqNum').value=PLN.cfg.mpesa_number||'';const m=num($('#pqMonths').value)||1,pl=$('#pqPlan').value;$('#payHow').textContent=t('payHow',{a:fc(PROMO?Math.round(price(pl,m)*(100-PROMO.value)/100):price(pl,m))})+(PROMO?' ✓ '+t('promoOk',{p:PROMO.value}):'');$('#pwGo').textContent=t('pwGo',{a:fc(price(pl,m))});
  $('#pwPlan').innerHTML=[['basic','plBasic'],['premium','plPro']].map(([v,k])=>'<button data-act="pwPlan" data-arg="'+v+'" class="'+(v===pl?'on':'')+'">'+esc(t(k))+'</button>').join('');
  $('#pwPrices').innerHTML=[1,3,12].map(n=>{const off=Math.round((1-price(pl,n)/(price(pl,1)*n))*100);return'<button data-act="pwMonths" data-arg="'+n+'" class="'+(n===m?'on':'')+'"><small>'+esc(t('per'+n))+(off>0?' · −'+off+' %':'')+'</small><b>'+esc(fc(price(pl,n)))+'</b></button>'}).join('');
  const st={pending:'reqPending',approved:'reqOk',rejected:'reqNo'};const row=(x,adm)=>'<div class="wl" style="cursor:default;flex-wrap:wrap"><div class="nm" style="min-width:60%">'+esc(x.email||'')+' · '+esc(t(x.plan==='basic'?'plBasic':'plPro'))+' · '+x.months+' · '+esc(x.cur==='FC'?fc(x.amount):usd(num(x.amount)))+'<br><span class="mu" style="font-weight:400">'+esc(x.tx)+(x.phone?' · '+esc(x.phone):'')+' · '+esc(new Date(x.created_at).toLocaleDateString(LOC()))+'</span></div><span class="bd '+(x.status==='approved'?'ok':x.status==='rejected'?'retard':'cours')+'">'+esc(t(st[x.status]||'reqPending'))+'</span>'+(adm&&x.status==='pending'?'<button class="btn sm" data-act="payApprove" data-id="'+x.id+'">'+esc(t('approve'))+'</button><button class="btn sm g2" data-act="payReject" data-id="'+x.id+'">'+esc(t('reject'))+'</button>':'')+'</div>';
  const mine=PLN.reqs.filter(x=>PLN.admin?x.email===CL.email:true);$('#myReqs').innerHTML=mine.length?mine.map(x=>row(x,false)).join(''):'<div class="empty">'+esc(t('noReq'))+'</div>';
  $('#adminCard').style.display=PLN.admin?'':'none';if(PLN.admin){const all=PLN.reqs.filter(x=>x.status==='pending');$('#adminReqs').innerHTML=all.length?all.map(x=>row(x,true)).join(''):'<div class="empty">'+esc(t('noReq'))+'</div>'}}
-const prRes=r=>r==='ok'?'tOk':r==='tx_utilise'?'txUsed':r==='trop_de_demandes'?'payMany':r==='premium'?'premOnly':r==='pro_actif'?'proActive':'cErr';
+const prRes=r=>r==='ok'?'tOk':r==='tx_utilise'?'txUsed':r==='trop_de_demandes'?'payMany':r==='premium'?'premOnly':r==='pro_actif'?'proActive':/^code_/.test(r)?r:'cErr';
 /* ---- Caisse : scan, panier, encaissement, entrée en stock ---- */
 let POS={mode:'sale',pay:'cash',cart:[],stream:null,det:null,raf:0,zx:null,lastCode:'',lastT:0,busy:false};
 const allRows=()=>state.books.flatMap(b=>b.rows);
@@ -1359,8 +1371,8 @@ if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){const had=
 try{sessionStorage.removeItem('pq-upd')}catch(e){}
 cloudInit();addEventListener('online',()=>{sb?scheduleSync(500):cloudInit()});document.addEventListener('visibilitychange',()=>{if(!document.hidden)scheduleSync(300)});setInterval(()=>scheduleSync(0),60000);
 Object.assign(ACT,{
- async payRequest(){if(!sb||!cloudUser||!CL.shop||CL.role!=='owner'){toast(t('needShop'));return}const tx=$('#pqTx').value.trim();if(tx.length<4){toast(t('tNeedTx'));return}
-  const r=await sb.rpc('request_payment',{s:CL.shop,m:num($('#pqMonths').value)||1,t:tx,p:$('#pqPhone').value.trim(),pl:$('#pqPlan').value});if(r.error){authErr(r.error);return}
+ async payRequest(){if(!sb||!cloudUser||!CL.shop||CL.role!=='owner'){toast(t('needShop'));return}const tx=$('#pqTx').value.trim();if(tx.length<4){toast(t('tNeedTx'));return}if($('#pqPromo').value.trim().toUpperCase()!==(PROMO?PROMO.code:'')){toast(t('promoFirst'));return}
+  const r=await sb.rpc('request_payment',{s:CL.shop,m:num($('#pqMonths').value)||1,t:tx,p:$('#pqPhone').value.trim(),pl:$('#pqPlan').value,...(PROMO?{pr:PROMO.code}:{})});if(r.error){authErr(r.error);return}
   if(r.data==='ok'){$('#pqTx').value='';toast(t('reqSent'));$('#payOv').classList.remove('on');await loadPlan()}else toast(t(prRes(r.data),{e:r.data}))},
  async payApprove(a,el){const r=await sb.rpc('approve_payment',{rid:num(el.dataset.id)});if(r.error){authErr(r.error);return}toast(t('payDone'));await loadPlan()},
  async payReject(a,el){const r=await sb.rpc('reject_payment',{rid:num(el.dataset.id)});if(r.error){authErr(r.error);return}toast(t('payDone'));await loadPlan()}});
@@ -1368,7 +1380,12 @@ Object.assign(ACT,{
  voidSale(a,el){return voidSale(el.dataset.id)},
  pwPlan(a){$('#pqPlan').value=a;renderPremium()},
  pwMonths(a){$('#pqMonths').value=a;renderPremium()},
- payOpen(){if(!sb||!cloudUser||!CL.shop||CL.role!=='owner'){toast(t('needShop'));return}$('#payOv').classList.add('on')},
+ payOpen(){if(!sb||!cloudUser||!CL.shop||CL.role!=='owner'){toast(t('needShop'));return}PROMO=null;$('#pqPromo').value='';renderPremium();$('#payOv').classList.add('on')},
+ async promoApply(){const c=$('#pqPromo').value.trim();PROMO=null;renderPremium();if(!c||!sb||!CL.shop)return;
+  const r=await sb.rpc('promo_check',{s:CL.shop,c});if(r.error){authErr(r.error);return}const p=r.data||{};if(p.err!==''){toast(t(p.err==='interdit'?'tOwner':p.err||'code_invalide'));return}
+  if(p.kind==='percent'){PROMO=p;renderPremium();return}
+  if(!await ask(t('promoQ',{d:p.value})))return;const x=await sb.rpc('promo_redeem',{s:CL.shop,c});if(x.error){authErr(x.error);return}if(x.data!=='ok'){toast(t(x.data));return}
+  $('#payOv').classList.remove('on');toast(t('promoDone'));await loadPlan()},
  payClose(){$('#payOv').classList.remove('on')}});
 Object.assign(ACT,{
  posMode(a){POS.mode=a;renderPos()},

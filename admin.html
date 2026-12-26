@@ -9,7 +9,7 @@ main{max-width:720px;margin:0 auto;padding:16px 16px 60px}h1{font-size:1.35rem;m
 .c{background:var(--c);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:12px}
 .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin-bottom:12px}.g .c{margin:0}.g b{display:block;font-size:1.5rem}
 .mu{color:var(--mu);font-size:.82rem}.r{border-top:1px solid var(--ln);padding:10px 0;overflow-wrap:anywhere}
-input{width:100%;padding:11px;border-radius:10px;border:1px solid var(--ln);background:var(--bg);color:var(--tx);font:inherit;margin:4px 0 8px}
+input,select{width:100%;padding:11px;border-radius:10px;border:1px solid var(--ln);background:var(--bg);color:var(--tx);font:inherit;margin:4px 0 8px}
 button{border:0;border-radius:10px;padding:10px 14px;background:var(--a);color:#fff;font:600 .9rem system-ui;margin:6px 6px 0 0}
 button.s{background:transparent;color:var(--tx);border:1px solid var(--ln)}
 .ok{color:var(--ok)}.ko{color:var(--ko)}.p{display:grid;grid-template-columns:70px repeat(3,1fr);gap:6px;align-items:center}
@@ -23,6 +23,12 @@ button.s{background:transparent;color:var(--tx);border:1px solid var(--ln)}
  <div class="g" id="kpi"></div>
  <div class="c"><h2>Paiements</h2><div id="req"></div></div>
  <div class="c"><h2>Prix des abonnements (FC)</h2><div class="p" id="prices"></div><label class="mu" for="mpesa">Numéro M-Pesa</label><input id="mpesa" inputmode="tel"><button id="save">Enregistrer</button></div>
+ <div class="c"><h2>Codes promo</h2>
+  <input id="pc" placeholder="Code (ex. NOEL20)" maxlength="20" autocapitalize="characters">
+  <select id="pk"><option value="percent">Réduction en %</option><option value="days">Jours Pro offerts</option></select>
+  <input id="pv" inputmode="numeric" placeholder="Valeur (1 à 90)"><input id="pm" inputmode="numeric" placeholder="Nombre maximum d’utilisations">
+  <label class="mu" for="pe">Dernier jour de validité (facultatif)</label><input id="pe" type="date">
+  <button id="padd">Créer le code</button><div id="promos"></div></div>
  <div class="c"><h2>Boutiques</h2><div id="gifts" class="mu"></div><input id="q" type="search" placeholder="Chercher un nom ou un e-mail"><div id="shops"></div></div>
  <button class="s" id="reload">Actualiser</button><button class="s" id="out">Se déconnecter</button>
 </div></main>
@@ -42,7 +48,7 @@ async function load(){
  const r=await sb.rpc('admin_stats');
  if(r.error){const no=/interdit|permission/.test(r.error.message);
   show('login',no?'Accès refusé : ce compte n’est pas administrateur.':'Erreur : '+r.error.message+' (le script abonnements.sql est-il lancé ?)');return}
- D=r.data;show('app');render()}
+ D=r.data;show('app');render();promos()}
 function render(){
  const k=$('#kpi');k.textContent='';
  const rev=Object.entries(D.rev||{}).map(([c,v])=>money(v,c)).join(' + ')||'0 FC';
@@ -87,6 +93,20 @@ $('#save').onclick=async()=>{
  if(!confirm('Enregistrer :\n'+changes.map(([k,v])=>k+' = '+v).join('\n')))return;
  for(const [k,v] of changes){const r=await sb.rpc('admin_set_config',{k,v});if(r.error||r.data!=='ok'){alert('Refusé : '+k+' ('+(r.error?r.error.message:r.data)+')');break}}
  load()};
+async function promos(){
+ const box=$('#promos'),r=await sb.rpc('admin_promos');box.textContent='';
+ if(r.error){box.append(el('div','mu','Lance promo.sql pour activer les codes.'));return}
+ if(!r.data.length)box.append(el('div','mu','Aucun code.'));
+ r.data.forEach(p=>{const d=el('div','r');
+  d.append(el('div',null,p.code+' · '+(p.kind==='percent'?'−'+p.value+' %':p.value+' jours Pro')),el('div','mu',p.used+' / '+p.max_uses+' utilisation(s)'+(p.expires?' · jusqu’au '+day(p.expires):'')+(p.active?'':' · désactivé')));
+  const b=el('button','s',p.active?'Désactiver':'Réactiver');b.onclick=async()=>{b.disabled=true;await sb.rpc('admin_promo_toggle',{c:p.code,en:!p.active});promos()};d.append(b);box.append(d)})}
+$('#padd').onclick=async()=>{
+ const c=$('#pc').value.trim().toUpperCase(),k=$('#pk').value,v=Number($('#pv').value),mx=Number($('#pm').value),ex=$('#pe').value||null;
+ if(!/^[A-Z0-9]{3,20}$/.test(c)||!Number.isInteger(v)||v<1||v>90||!Number.isInteger(mx)||mx<1){alert('Code : 3 à 20 lettres ou chiffres. Valeur : 1 à 90. Utilisations : au moins 1.');return}
+ if(!confirm('Créer '+c+' : '+(k==='percent'?'−'+v+' %':v+' jours Pro')+', '+mx+' utilisation(s) ?'))return;
+ const r=await sb.rpc('admin_promo_add',{c,k,v,mx,ex});
+ if(r.error||r.data!=='ok'){alert('Échec : '+(r.error?r.error.message:r.data==='existe'?'ce code existe déjà':r.data));return}
+ $('#pc').value='';$('#pv').value='';$('#pm').value='';$('#pe').value='';promos()};
 $('#q').oninput=shops;$('#reload').onclick=load;
 $('#out').onclick=async()=>{await sb.auth.signOut();show('login')};
 $('#login').onsubmit=async e=>{e.preventDefault();const r=await sb.auth.signInWithPassword({email:$('#mail').value.trim(),password:$('#pass').value});$('#pass').value='';if(r.error){show('login','E-mail ou mot de passe incorrect.');return}load()};
