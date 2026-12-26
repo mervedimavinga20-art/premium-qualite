@@ -194,7 +194,7 @@ async function coms(){
  if(r.error){box.append(el('div','mu','Lance parrainage.sql pour l’activer.'));return}
  if(!r.data.length)box.append(el('div','mu','Aucune commission.'));
  r.data.forEach(x=>{const d=el('div','r');
-  d.append(el('div',null,x.email+' · '+money(x.amount,x.cur)),el('div','mu','M-Pesa : '+(x.phone||'numéro non renseigné')+' · invité : '+x.filleul+' · '+day(x.created_at)));
+  d.append(el('div',null,x.email+' · '+money(x.amount,x.cur)),el('div','mu','M-Pesa : '+(x.phone||'numéro non renseigné')+' · '+(x.palier?'Bonus '+x.palier*10+' abonnés':'invité : '+x.filleul)+' · '+day(x.created_at)));
   if(x.status==='paid')d.append(el('div','ok','Payé'));
   else{const b=el('button',null,'Marquer payé');b.onclick=async()=>{if(!confirm('As-tu bien envoyé '+money(x.amount,x.cur)+' à '+(x.phone||x.email)+' ?'))return;b.disabled=true;const y=await sb.rpc('admin_commission_paid',{cid:x.id});if(y.error||y.data!=='ok')alert('Échec');coms()};d.append(b)}
   box.append(d)})}
