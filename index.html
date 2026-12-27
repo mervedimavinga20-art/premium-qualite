@@ -260,9 +260,17 @@ body.role-seller #planLine,body.role-seller #team,body.role-seller #accIn [data-
   <button class="btn sm" data-act="posAdd" data-i="add"></button>
   <div id="posGrid"></div>
  </div>
- <div class="card" id="cartCard"><h2 data-i="cart"></h2><div class="fg"><div><label data-i="client"></label><div style="display:flex;gap:6px"><select id="posClient"></select><button class="btn sm g2" data-act="posNewClient" style="flex:none">+</button></div></div><div><label data-i="payBy"></label><div class="seg" id="posPayMode"><button data-act="posPayMode" data-arg="cash" class="on" data-i="payCash"></button><button data-act="posPayMode" data-arg="momo" data-i="payMomo"></button><button data-act="posPayMode" data-arg="credit" data-i="payCredit"></button></div></div></div>
+ <div class="card" id="cartCard"><div class="ct-head"><h2 data-i="cart"></h2><button type="button" class="ct-clear" data-act="posClear" data-i="clear"></button></div>
+  <div id="cart"></div>
+  <div id="ctPay">
+  <div class="ct-total"><div class="big" id="cartTotal"></div><div id="rxRate"></div></div>
+  <div class="ct-cl"><select id="posClient"></select><button type="button" class="btn sm g2" data-act="posNewClient">+</button></div>
+  <div class="seg" id="posPayMode"><button data-act="posPayMode" data-arg="cash" class="on" data-i="payCash"></button><button data-act="posPayMode" data-arg="momo" data-i="payMomo"></button><button data-act="posPayMode" data-arg="credit" data-i="payCredit"></button></div>
   <label id="cbRow" style="display:none;text-transform:none;letter-spacing:0;font-size:.85rem;color:var(--tx)"><input id="posCb" type="checkbox" style="width:auto;margin-right:8px"><span id="cbTxt"></span></label>
-  <div id="cart"></div><div class="big" id="cartTotal" style="font-size:1.5rem;margin:10px 0"></div><div id="rxBox" style="display:none;margin-bottom:10px"><div id="rxRate" class="mu" style="font-size:.8rem;margin-bottom:6px"></div><div style="display:flex;gap:8px"><div id="rxUsdW" style="flex:1;min-width:0"><label data-i="rxU"></label><input id="rxUsd" type="number" inputmode="decimal" min="0" step="any" style="width:100%"></div><div id="rxFcW" style="flex:1;min-width:0"><label data-i="rxF"></label><input id="rxFc" type="number" inputmode="numeric" min="0" step="any" style="width:100%"></div></div><div id="rxQuick"></div><div id="rxCurW" style="display:none;margin:6px 0"><label data-i="rxChg"></label><div class="seg" id="rxCur"><button type="button" data-act="rxCur" data-arg="fc">FC</button><button type="button" data-act="rxCur" data-arg="usd">$ + FC</button></div></div><b id="rxOut"></b></div><div class="btns" style="margin:0"><button class="btn" data-act="posPay" data-i="encaisser"></button><button class="btn g2" data-act="posClear" data-i="clear"></button></div></div>
+  <button type="button" id="rxTg" data-act="rxToggle" aria-expanded="false"><span data-i="ctMoney"></span><i>⌄</i></button>
+  <div id="rxBox" style="display:none"><div class="ct-in"><div id="rxUsdW"><label data-i="rxU"></label><input id="rxUsd" type="number" inputmode="decimal" min="0" step="any"></div><div id="rxFcW"><label data-i="rxF"></label><input id="rxFc" type="number" inputmode="numeric" min="0" step="any"></div></div><div id="rxQuick"></div><div id="rxCurW" style="display:none"><label data-i="rxChg"></label><div class="seg" id="rxCur"><button type="button" data-act="rxCur" data-arg="fc">FC</button><button type="button" data-act="rxCur" data-arg="usd">$ + FC</button></div></div><b id="rxOut"></b></div>
+  <button type="button" class="btn ct-go" data-act="posPay"><span data-i="encaisser"></span><span id="ctAmt"></span></button>
+  </div></div>
  <div class="card" id="rcCard" style="display:none"><h2 data-i="receipt"></h2><pre id="rcText" style="white-space:pre-wrap;font-family:inherit;font-size:.85rem;margin-bottom:10px"></pre><div class="btns" style="margin:0"><button class="btn sm" data-act="rcWA" data-i="rcWA"></button><button class="btn sm g2" data-act="rcCopy" data-i="rcCopy"></button></div></div>
  <p class="mu" id="posLast" style="font-size:.85rem"></p>
  <div class="card"><h2 data-i="dayTitle"></h2><div id="dayBox" style="font-size:.88rem"></div></div>
@@ -271,11 +279,12 @@ body.role-seller #planLine,body.role-seller #team,body.role-seller #accIn [data-
 <section class="view" id="v-premium">
  <div class="pw-top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 21l5-2.5 5 2.5-1.5-7"/><path d="m12 6 .9 1.9 2.1.3-1.5 1.500.4 2.100L12 10.800l-1.9 1 .4-2.100L9 8.200l2.100-.3z"/></svg>
   <h1 data-i="pwTitle"></h1><p data-i="pwSub"></p><div class="pw-stat" id="plStat"></div></div>
- <div id="planCmp"></div>
  <div class="pw-sel" id="pwPlan"></div>
+ <div id="pwPager"></div>
  <div class="pw-pr" id="pwPrices"></div>
  <button class="btn pw-go" id="pwGo" data-act="payOpen"></button>
  <p class="mu pw-note" data-i="pwNote"></p>
+ <details class="pw-more"><summary data-i="pwCmp"></summary><div id="planCmp"></div></details>
  <div class="card"><h2 data-i="myReq"></h2><div id="myReqs"></div></div>
  <div class="card" id="adminCard" style="display:none"><h2 data-i="adminTitle"></h2><a class="btn sm" href="admin.html" data-i="adminOpen" style="display:inline-block;text-decoration:none;margin-bottom:10px"></a><div id="adminReqs"></div></div>
 </section>
@@ -613,6 +622,11 @@ zOk|Caisse juste|Till balanced|Caja cuadrada|Caixa certa
 zLess|Il manque|Short|Falta|Falta
 zMore|Surplus|Over|Sobra|Sobra
 zOpen|Journée pas encore clôturée|Day not closed yet|Día aún sin cerrar|Dia ainda não fechado
+pwAll|Tout ce qui est dans Basique, et :|Everything in Basic, plus:|Todo lo de Básico, y:|Tudo do Básico, e:
+pwStart|Pour bien démarrer :|To get started:|Para empezar:|Para começar:
+pwReco|Recommandé|Recommended|Recomendado|Recomendado
+pwCmp|Comparer avec l’offre gratuite|Compare with the free plan|Comparar con el plan gratis|Comparar com o plano grátis
+ctMoney|Calculer la monnaie|Work out the change|Calcular el cambio|Calcular o troco
 rxL|Montant reçu|Amount received|Importe recibido|Valor recebido
 code_epuise|Ce code n’est plus disponible|This code is used up|Este código está agotado|Este código está esgotado
 code_deja|Tu as déjà utilisé ce code|You already used this code|Ya usaste este código|Já usou este código
@@ -641,7 +655,7 @@ pw3|Articles illimités|Unlimited items|Artículos ilimitados|Artigos ilimitados
 pw2|Stock 50 articles|Stock: 50 items|Stock: 50 artículos|Stock: 50 artigos
 pw1|Caisse et revendeurs|Till and resellers|Caja y revendedores|Caixa e revendedores
 pwNote|Paiement par M-Pesa, activé après vérification. Si l’abonnement expire, vos données restent.|Payment by M-Pesa, activated after checking. If it expires your data stays.|Pago por M-Pesa, activado tras verificar. Si vence, tus datos se conservan.|Pagamento por M-Pesa, ativado após verificação. Se expirar, os dados ficam.
-pwGo|S’abonner · {a}|Subscribe · {a}|Suscribirse · {a}|Subscrever · {a}
+pwGo|S’abonner à {p} · {a}|Get {p} · {a}|Suscribirse a {p} · {a}|Subscrever {p} · {a}
 pwSub|Débloquez toutes les fonctions|Unlock all features|Desbloquea todas las funciones|Desbloqueie todas as funções
 pwTitle|Passez au niveau Pro|Go Pro|Pasa a Pro|Passe a Pro
 pfBasicS|Tout le Gratuit, pour un commerçant seul.|Everything in Free, for a solo trader.|Todo lo Gratis, para un comerciante solo.|Tudo do Grátis, para um comerciante sozinho.
@@ -1020,9 +1034,21 @@ const PWI={pos:'<path d="M3 4h2l2.5 11h10L20 7H6"/><circle cx="9" cy="19" r="1.4
 function renderPlanCmp(){const B=$('#planCmp');if(!B)return;const ck=v=>v?'<b class="y">✓</b>':'<b class="n">–</b>';
  B.innerHTML='<div class="pw-r pw-h"><span></span><span></span><span>'+esc(t('plPro'))+'</span><span>'+esc(t('plBasic'))+'</span><span>'+esc(t('plFree'))+'</span></div>'+PW.map(([ic,n])=>'<div class="pw-r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+PWI[ic]+'</svg><span>'+esc(t('pw'+n))+'</span>'+ck(1)+ck(n<=4)+ck(n<=2)+'</div>').join('')}
 let PROMO=null;
-function renderPremium(){renderPlanCmp();$('#plStat').textContent=planText();$('#pqNum').value=PLN.cfg.mpesa_number||'';const m=num($('#pqMonths').value)||1,pl=$('#pqPlan').value;$('#payHow').textContent=t('payHow',{a:fc(PROMO?Math.round(price(pl,m)*(100-PROMO.value)/100):price(pl,m))})+(PROMO?' ✓ '+t('promoOk',{p:PROMO.value}):'');$('#pwGo').textContent=t('pwGo',{a:fc(price(pl,m))});
- $('#pwPlan').innerHTML=[['basic','plBasic'],['premium','plPro']].map(([v,k])=>'<button data-act="pwPlan" data-arg="'+v+'" class="'+(v===pl?'on':'')+'">'+esc(t(k))+'</button>').join('');
- $('#pwPrices').innerHTML=[1,3,12].map(n=>{const off=Math.round((1-price(pl,n)/(price(pl,1)*n))*100);return'<button data-act="pwMonths" data-arg="'+n+'" class="'+(n===m?'on':'')+'"><small>'+esc(t('per'+n))+(off>0?' · −'+off+' %':'')+'</small><b>'+esc(fc(price(pl,n)))+'</b></button>'}).join('');
+/* onglets à pastille glissante et avantages qu'on fait défiler au doigt */
+const PW_PLANS=[['basic','plBasic'],['premium','plPro']];
+function pwSync(){const P=$('#pwPager'),w=P.clientWidth;if(!w)return;const i=$('#pqPlan').value==='premium'?1:0,pg=P.children[i];if(!pg)return;P.style.height=pg.offsetHeight+'px';
+ const key=i+':'+w;if(P.dataset.at===key)return;const smooth=!!P.dataset.at&&P.dataset.at.endsWith(':'+w);P.dataset.at=key;P.scrollTo({left:i*w,behavior:smooth?'smooth':'auto'})}
+function pwTabs(pl){const S=$('#pwPlan'),P=$('#pwPager');if(!S.childElementCount){S.innerHTML=PW_PLANS.map(([v])=>'<button type="button" data-act="pwPlan" data-arg="'+v+'"></button>').join('');
+  let tm;P.addEventListener('scroll',()=>{clearTimeout(tm);tm=setTimeout(()=>{const w=P.clientWidth;if(!w)return;const i=Math.round(P.scrollLeft/w),v=PW_PLANS[i][0];if(v!==$('#pqPlan').value){P.dataset.at=i+':'+w;$('#pqPlan').value=v;renderPremium()}},90)},{passive:true});
+  if(window.ResizeObserver)new ResizeObserver(pwSync).observe(P)}
+ S.dataset.on=pl;[...S.children].forEach((b,i)=>{b.textContent=t(PW_PLANS[i][1]);b.classList.toggle('on',PW_PLANS[i][0]===pl)});
+ if(P.dataset.lang!==state.set.lang){P.dataset.lang=state.set.lang;const li=([ic,n])=>'<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+PWI[ic]+'</svg><span>'+esc(t('pw'+n))+'</span></li>';
+  P.innerHTML='<div class="pw-pg"><p>'+esc(t('pwStart'))+'</p><ul>'+PW.filter(x=>x[1]<=4&&x[1]!==2).map(li).join('')+'</ul></div><div class="pw-pg"><p>'+esc(t('pwAll'))+'<em>'+esc(t('pwReco'))+'</em></p><ul>'+PW.filter(x=>x[1]>4).map(li).join('')+'</ul></div>'}
+ pwSync()}
+function renderPremium(){renderPlanCmp();$('#plStat').textContent=planText();$('#pqNum').value=PLN.cfg.mpesa_number||'';const m=num($('#pqMonths').value)||1,pl=$('#pqPlan').value;$('#payHow').textContent=t('payHow',{a:fc(PROMO?Math.round(price(pl,m)*(100-PROMO.value)/100):price(pl,m))})+(PROMO?' ✓ '+t('promoOk',{p:PROMO.value}):'');$('#pwGo').textContent=t('pwGo',{a:fc(price(pl,m)),p:t(pl==='basic'?'plBasic':'plPro')});
+ const turned=$('#pwPlan').dataset.on&&$('#pwPlan').dataset.on!==pl;pwTabs(pl);
+ $('#pwPrices').innerHTML=[1,3,12].map(n=>{const off=Math.round((1-price(pl,n)/(price(pl,1)*n))*100);return'<button type="button" data-act="pwMonths" data-arg="'+n+'" class="'+(n===m?'on':'')+'"><b>'+esc(fc(price(pl,n)))+'</b><small>'+esc(t('per'+n))+'</small>'+(off>0?'<em>−'+off+' %</em>':'')+'</button>'}).join('');
+ if(turned)for(const el of [$('#pwPrices'),$('#pwGo')]){el.classList.remove('fade');void el.offsetWidth;el.classList.add('fade')}
  const st={pending:'reqPending',approved:'reqOk',rejected:'reqNo'};const row=(x,adm)=>'<div class="wl" style="cursor:default;flex-wrap:wrap"><div class="nm" style="min-width:60%">'+esc(x.email||'')+' · '+esc(t(x.plan==='basic'?'plBasic':'plPro'))+' · '+x.months+' · '+esc(x.cur==='FC'?fc(x.amount):usd(num(x.amount)))+'<br><span class="mu" style="font-weight:400">'+esc(x.tx)+(x.phone?' · '+esc(x.phone):'')+' · '+esc(new Date(x.created_at).toLocaleDateString(LOC()))+'</span></div><span class="bd '+(x.status==='approved'?'ok':x.status==='rejected'?'retard':'cours')+'">'+esc(t(st[x.status]||'reqPending'))+'</span>'+(adm&&x.status==='pending'?'<button class="btn sm" data-act="payApprove" data-id="'+x.id+'">'+esc(t('approve'))+'</button><button class="btn sm g2" data-act="payReject" data-id="'+x.id+'">'+esc(t('reject'))+'</button>':'')+'</div>';
  const mine=PLN.reqs.filter(x=>PLN.admin?x.email===CL.email:true),card=x=>'<div class="rq '+st[x.status]+'"><div><b>'+esc(t(x.plan==='basic'?'plBasic':'plPro')+' · '+t('per'+x.months))+'</b><small>'+esc(new Date(x.created_at).toLocaleDateString(LOC())+' · '+x.tx)+'</small></div><div><b>'+esc(x.cur==='FC'?fc(x.amount):usd(num(x.amount)))+'</b><span class="bdg '+(x.status==='approved'?'ok':x.status==='rejected'?'no':'')+'">'+esc(t(st[x.status]))+'</span></div></div>';
  $('#myReqs').innerHTML=mine.length?mine.slice(0,3).map(card).join('')+(mine.length>3?'<details><summary>'+esc(t('seeAll'))+' ('+mine.length+')</summary>'+mine.slice(3).map(card).join('')+'</details>':''):'<div class="empty">'+esc(t('noReq'))+'</div>';
@@ -1040,9 +1066,11 @@ function renderPosGrid(){const box=$('#posGrid');if(!box)return;const f=$('#posC
 document.addEventListener('input',e=>{if(e.target.id==='posCode')renderPosGrid()});
 function renderPos(){renderPosGrid();renderDay();renderZ();const sc=$('#posClient'),sv=sc.value;sc.innerHTML='<option value="">'+esc(t('walkIn'))+'</option>';state.clients.forEach(c=>sc.append(h('option',{value:c.id,text:c.name})));sc.value=state.clients.some(c=>c.id===sv)?sv:'';$$('#posPayMode button').forEach(b=>b.classList.toggle('on',b.dataset.arg===POS.pay));const cl=state.clients.find(c=>c.id===sc.value),cb=cl?cCb(cl.id):0;$('#cbRow').style.display=cb>0?'':'none';$('#cbTxt').textContent=t('useCb',{m:money(cb)});if(cb<=0)$('#posCb').checked=false;$$('#posMode button').forEach(b=>b.classList.toggle('on',b.dataset.arg===POS.mode));$('#cartCard').style.display=POS.mode==='sale'?'':'none';updItems();
  const c=$('#cart');c.innerHTML='';let tot=0;if(!POS.cart.length)c.innerHTML='<div class="empty">'+esc(t('cartEmpty'))+'</div>';
- POS.cart.forEach(l=>{const r=allRows().find(x=>x.id===l.id);if(!r)return;const lt=l.q*l.p;tot+=lt;const pi=h('input',{type:'number',value:l.p,style:'width:80px;min-width:0'});pi.setAttribute('inputmode','decimal');if(isSeller())pi.disabled=true;pi.addEventListener('input',()=>{l.p=num(pi.value);renderTot()});
-  c.append(h('div',{class:'wl',style:'cursor:default;flex-wrap:wrap'},[h('div',{class:'nm',text:r.desc+' · '+r.uom}),h('button',{class:'btn sm g2',text:'−',data:{act:'cartQ',id:l.id,arg:'-1'}}),h('b',{text:nf(l.q),style:'min-width:30px;text-align:center'}),h('button',{class:'btn sm g2',text:'+',data:{act:'cartQ',id:l.id,arg:'1'}}),pi,h('button',{class:'btn sm r',text:'×',data:{act:'cartQ',id:l.id,arg:'x'}})]))});
- function renderTot(){let x=0;POS.cart.forEach(l=>x+=l.q*l.p);$('#cartTotal').textContent=money(x);if(x&&rxR())$('#cartTotal').append(h('span',{class:'mu',text:'  =  '+otherM(x),style:'font-size:1rem;font-weight:700'}));renderChange()}renderTot()}
+ POS.cart.forEach(l=>{const r=allRows().find(x=>x.id===l.id);if(!r)return;const lt=l.q*l.p;tot+=lt;const pi=h('input',{type:'number',value:l.p});pi.setAttribute('inputmode','decimal');if(isSeller())pi.disabled=true;pi.addEventListener('input',()=>{l.p=num(pi.value);renderTot()});
+  const sb=(txt,arg,cls)=>h('button',{class:cls,text:txt,data:{act:'cartQ',id:l.id,arg}});pi.className='ct-pr';pi.setAttribute('aria-label',r.desc);
+  c.append(h('div',{class:'ct-it'},[h('div',{class:'ct-n'},[h('b',{text:r.desc}),h('div',{},[pi,h('small',{text:(state.set.monnaie==='$'?'$':'FC')+' / '+r.uom})])]),h('div',{class:'ct-st'},[sb('−','-1',''),h('b',{text:nf(l.q)}),sb('+','1','')]),sb('×','x','ct-x')]))});
+ $('#ctPay').style.display=$('.ct-clear').style.display=POS.cart.length?'':'none';
+ function renderTot(){let x=0;POS.cart.forEach(l=>x+=l.q*l.p);$('#rxRate').textContent=rxR()?t('rxRate',{r:fc(rxR())}):'';$('#cartTotal').textContent=money(x);if(x&&rxR())$('#cartTotal').append(h('span',{text:'  =  '+otherM(x)}));$('#ctAmt').textContent=POS.cart.length?' · '+money(cartNet()):'';renderChange()}renderTot()}
 /* monnaie à rendre (paiement en espèces) */
 function cartNet(){let x=0;POS.cart.forEach(l=>x+=l.q*l.p);const id=$('#posClient').value;if(id&&$('#posCb').checked)x-=Math.min(cCb(id),x);return Math.round(x*100)/100}
 const usdShop=()=>state.set.monnaie==='$';
@@ -1056,15 +1084,17 @@ function tender(){const R=rxR(),tot=cartNet(),u=R||usdShop()?num($('#rxUsd').val
  const d=Math.round(u*R+f-(usdShop()?tot*R:tot)),short=d<0?(usdShop()?Math.round(-d/R*100)/100:-d):0;let cu=0,cf=Math.max(0,d);
  if(POS.rxCur==='usd'){cu=Math.floor(cf/R);cf=Math.round(cf-cu*R)}return{R,u,f,given,short,cu,cf}}
 const cash=(u,f)=>[u?usdF(u):'',f?fc(f):''].filter(Boolean).join(' + ');
-function renderChange(){const tot=cartNet(),on=POS.pay==='cash'&&POS.cart.length>0&&tot>0,R=rxR();$('#rxBox').style.display=on?'':'none';
+function renderChange(){const tot=cartNet(),can=POS.pay==='cash'&&POS.cart.length>0&&tot>0,on=can&&!!POS.rxOpen,R=rxR();$('#rxTg').style.display=can?'':'none';$('#rxTg').setAttribute('aria-expanded',on);$('#rxBox').style.display=on?'':'none';
+ $('#ctAmt').textContent=POS.cart.length?' · '+money(tot):'';
  if(!on){$('#rxUsd').value=$('#rxFc').value='';$('#rxQuick').innerHTML='';$('#rxOut').textContent='';return}
- $('#rxUsdW').style.display=R||usdShop()?'':'none';$('#rxFcW').style.display=R||!usdShop()?'':'none';$('#rxRate').textContent=R?t('rxRate',{r:fc(R)}):'';
+ $('#rxUsdW').style.display=R||usdShop()?'':'none';$('#rxFcW').style.display=R||!usdShop()?'':'none';
  const totFc=usdShop()?tot*R:tot,totUsd=usdShop()?tot:R?tot/R:0,ups=(v,steps)=>[...new Set(steps.map(x=>Math.ceil(v/x)*x).filter(x=>x>v))].sort((a,b)=>a-b).slice(0,3);
- const btn=(cur,arg,label)=>'<button type="button" class="btn sm g2" data-act="rxSet" data-cur="'+cur+'" data-arg="'+arg+'">'+esc(label)+'</button>';
- const line=h=>'<div class="btns" style="margin:6px 0">'+h+'</div>';let q='';
- if(R||usdShop())q+=line(btn('usd','x',t('rxRest')+' $')+ups(totUsd,[1,5,10,20,50,100]).map(v=>btn('usd',v,usdF(v))).join(''));
- if(R||!usdShop())q+=line(btn('fc','x',t('rxRest')+' FC')+ups(R?totFc:tot,[500,1000,5000,10000,20000]).map(v=>btn('fc',v,fc(v))).join(''));
- $('#rxQuick').innerHTML=q;const x=tender();
+ const btn=(cur,arg,label)=>'<button type="button" data-act="rxSet" data-cur="'+cur+'" data-arg="'+arg+'">'+esc(label)+'</button>';
+ /* les montants rapides suivent le champ choisi ($ ou FC) */
+ const cur=R?(POS.rxFocus||(usdShop()?'usd':'fc')):usdShop()?'usd':'fc';
+ $('#rxQuick').innerHTML=btn(cur,'x',t('rxRest'))+(cur==='usd'?ups(totUsd,[1,5,10,20,50,100]).map(v=>btn('usd',v,usdF(v))):ups(R?totFc:tot,[500,1000,5000,10000,20000]).map(v=>btn('fc',v,fc(v)))).join('');
+ $('#rxUsdW').classList.toggle('act',cur==='usd');$('#rxFcW').classList.toggle('act',cur==='fc'); 
+const x=tender();
  $('#rxCurW').style.display=R&&x.given&&!x.short&&(x.cu||x.cf)?'':'none';$$('#rxCur button').forEach(b=>b.classList.toggle('on',b.dataset.arg===(POS.rxCur||'fc')));
  $('#rxOut').textContent=!x.given?'':x.short?t('rxMiss',{m:money(x.short)+(R?' = '+otherM(x.short):'')}):t('rxBack',{m:cash(x.cu,x.cf)||money(0)})}
 function rxFill(cur,arg){const R=rxR(),tot=cartNet(),el=$(cur==='usd'?'#rxUsd':'#rxFc');if(arg!=='x'){el.value=arg}else{
@@ -1483,10 +1513,12 @@ Object.assign(ACT,{
   if(r.data==='ok'){$('#pqTx').value='';toast(t('reqSent'));$('#payOv').classList.remove('on');await loadPlan()}else toast(t(prRes(r.data),{e:r.data}))},
  async payApprove(a,el){const r=await sb.rpc('approve_payment',{rid:num(el.dataset.id)});if(r.error){authErr(r.error);return}toast(t('payDone'));await loadPlan()},
  async payReject(a,el){const r=await sb.rpc('reject_payment',{rid:num(el.dataset.id)});if(r.error){authErr(r.error);return}toast(t('payDone'));await loadPlan()}});
+for(const [id,cur] of [['#rxUsd','usd'],['#rxFc','fc']])$(id).addEventListener('focus',()=>{if(POS.rxFocus!==cur){POS.rxFocus=cur;renderChange()}});
 $('#rxUsd').addEventListener('input',renderChange);$('#rxFc').addEventListener('input',renderChange);$('#posCb').addEventListener('change',renderChange);
 Object.assign(ACT,{
  rxSet(a,el){rxFill(el.dataset.cur,a)},
  rxCur(a){POS.rxCur=a;renderChange()},
+ rxToggle(){POS.rxOpen=!POS.rxOpen;renderChange()},
  biSet(a){BI=a;renderBilan()},
  voidSale(a,el){return voidSale(el.dataset.id)},
  pwPlan(a){$('#pqPlan').value=a;renderPremium()},
