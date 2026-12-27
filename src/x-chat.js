@@ -52,21 +52,49 @@ async function react(m,emoji){const c=C();try{const r=await c.sb.from('chat_reac
 async function remove(m){const c=C(),image=m.image,audio=m.audio;try{const r=await c.sb.rpc('chat_delete',{m:m.id});if(r.error||r.data!=='ok')throw 0;
 if(audio&&playing===audio){player.pause();playing=''}Object.assign(m,{deleted:true,body:T().gone,image:null,audio:null});if(String(pin)===String(m.id))pin=null;window.pqChat.render();
 try{if(image)await c.sb.storage.from('chat').remove([image]);if(audio)await c.sb.storage.from('voice').remove([audio])}catch(e){}}catch(e){say(T().err)}}
-/* messages vocaux : micro à la place du bouton Envoyer quand le champ est vide */
-const mic=mk('button','chMic'),rec=mk('div','chRec'),dot=mk('i'),clock=mk('b'),stop=mk('button',null,'btn sm g2'),ok=mk('button',null,'btn sm');mic.type=stop.type=ok.type='button';mic.innerHTML=SVG('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>');rec.append(dot,clock,stop,ok);rec.hidden=true;bar.append(mic);bar.after(rec);
+/* messages vocaux : maintenir le micro, glisser à gauche pour annuler, vers le haut pour verrouiller */
+const V={fr:{slide:'‹ Glisser pour annuler',hold:'Maintiens le micro pour enregistrer',pause:'Pause',resume:'Reprendre',del:'Supprimer le vocal'},en:{slide:'‹ Slide to cancel',hold:'Hold the mic to record',pause:'Pause',resume:'Resume',del:'Delete recording'},es:{slide:'‹ Desliza para cancelar',hold:'Mantén pulsado para grabar',pause:'Pausa',resume:'Seguir',del:'Borrar audio'},pt:{slide:'‹ Deslize para cancelar',hold:'Mantenha premido para gravar',pause:'Pausa',resume:'Retomar',del:'Apagar áudio'}};
+const L=()=>V[(window.pqLang&&window.pqLang())||'fr']||V.fr,buzz=n=>{try{navigator.vibrate&&navigator.vibrate(n)}catch(e){}};
+const mic=mk('button','chMic'),hold=mk('div','chHold'),hTime=mk('b',null,null,'0:00'),hSlide=mk('span'),lock=mk('div','chLock'),rec=mk('div','chRec'),top=mk('div',null,'rt'),clock=mk('b'),wave=mk('div',null,'rw'),row=mk('div',null,'rr'),trash=mk('button',null,'rd'),pause=mk('button',null,'rp'),send=mk('button',null,'rs');
+mic.type=trash.type=pause.type=send.type='button';
+mic.innerHTML=SVG('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>');
+lock.innerHTML=SVG('<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0"/>')+'<i>︿</i>';
+trash.innerHTML=SVG('<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/>');send.innerHTML=SVG('<path d="M3 20l18-8L3 4v6l11 2-11 2z"/>');
+hold.append(mk('i'),hTime,hSlide);top.append(clock,wave);row.append(trash,pause,send);rec.append(top,row);hold.hidden=lock.hidden=rec.hidden=true;bar.append(hold,mic,lock);bar.after(rec);
 const canRecord=!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder);
 const swap=()=>bar.classList.toggle('mic',on&&canRecord&&!input.value.trim());input.addEventListener('input',swap);
-let mr=null,parts=[],began=0,timer=null,sending=false,asking=false;
-function reset(){clearInterval(timer);if(mr){mr.onstop=null;try{mr.state!=='inactive'&&mr.stop()}catch(e){}mr.stream.getTracks().forEach(x=>x.stop())}mr=null;parts=[];rec.hidden=true;bar.hidden=false}
-const tick=()=>{const s=Math.floor((Date.now()-began)/1000);clock.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(s>=120&&mr&&mr.state==='recording'){mr.pause();clearInterval(timer)}};
-mic.addEventListener('click',async()=>{const c=C(),t=T();if(!c||!c.shop||mr||sending||asking)return;asking=true;
-try{const stream=await navigator.mediaDevices.getUserMedia({audio:true}),type=['audio/webm;codecs=opus','audio/mp4','audio/ogg;codecs=opus'].find(x=>MediaRecorder.isTypeSupported(x));
-mr=new MediaRecorder(stream,type?{mimeType:type,audioBitsPerSecond:24000}:undefined);parts=[];mr.ondataavailable=e=>e.data.size&&parts.push(e.data);mr.start();player.pause();began=Date.now();stop.textContent=t.cancel;ok.textContent=t.send;clock.textContent='0:00';bar.hidden=true;rec.hidden=false;timer=setInterval(tick,500)}catch(e){reset();say(t.nomic)}asking=false});
-stop.addEventListener('click',reset);
-ok.addEventListener('click',()=>{const c=C();if(!mr||!c)return;const base=(mr.mimeType||'audio/webm').split(';')[0],target=c.shop;
-mr.onstop=async()=>{const blob=new Blob(parts,{type:base});reset();if(!blob.size)return;sending=true;
+let mr=null,parts=[],spent=0,since=0,timer=null,actx=null,sending=false,asking=false,down=null,locked=false;
+const elapsed=()=>spent+(since?Date.now()-since:0),mmss=ms=>{const n=Math.floor(ms/1000);return Math.floor(n/60)+':'+String(n%60).padStart(2,'0')};
+function reset(){clearInterval(timer);if(mr){mr.onstop=null;try{mr.state!=='inactive'&&mr.stop()}catch(e){}mr.stream.getTracks().forEach(x=>x.stop())}if(actx){actx.close().catch(()=>{});actx=null}
+mr=null;parts=[];spent=since=0;locked=false;down=null;asking=false;rec.hidden=hold.hidden=lock.hidden=true;bar.hidden=false;bar.classList.remove('hold');mic.style.transform=hSlide.style.transform='';wave.textContent='';hTime.textContent=clock.textContent='0:00'}
+function meter(stream){try{actx=new(window.AudioContext||window.webkitAudioContext)();const an=actx.createAnalyser();an.fftSize=256;actx.createMediaStreamSource(stream).connect(an);return()=>{const d=new Uint8Array(an.fftSize);an.getByteTimeDomainData(d);return Math.min(1,Math.max(...d.map(x=>Math.abs(x-128)))/50)}}catch(e){return()=>0}}
+function paintPause(){const p=mr&&mr.state==='paused';pause.textContent=p?'● '+L().resume:'❚❚ '+L().pause;rec.classList.toggle('paused',!!p)}
+async function start(){const c=C();if(!c||!c.shop||mr||sending||asking)return false;asking=true;const req=down;
+try{const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+/* le doigt a été levé pendant la demande d'autorisation : on n'enregistre pas */
+if(down!==req||!view.classList.contains('on')){stream.getTracks().forEach(x=>x.stop());asking=false;say(L().hold);return false}
+const type=['audio/webm;codecs=opus','audio/mp4','audio/ogg;codecs=opus'].find(x=>MediaRecorder.isTypeSupported(x));
+mr=new MediaRecorder(stream,type?{mimeType:type,audioBitsPerSecond:24000}:undefined);parts=[];mr.ondataavailable=e=>e.data.size&&parts.push(e.data);mr.start();player.pause();spent=0;since=Date.now();buzz(30);
+const level=meter(stream);timer=setInterval(()=>{if(!mr||mr.state!=='recording')return;hTime.textContent=clock.textContent=mmss(elapsed());const b=mk('s');b.style.height=Math.max(3,Math.round(level()*26))+'px';wave.append(b);while(wave.children.length>48)wave.firstChild.remove();
+if(elapsed()>=120000){setLock();spent=elapsed();since=0;mr.pause();paintPause()}},120);asking=false;return true}catch(e){reset();say(T().nomic);return false}}
+function setLock(){if(locked)return;locked=true;down=null;buzz(30);bar.classList.remove('hold');hold.hidden=lock.hidden=true;mic.style.transform=hSlide.style.transform='';bar.hidden=true;rec.hidden=false;trash.setAttribute('aria-label',L().del);send.setAttribute('aria-label',T().send);paintPause()}
+function finish(){const c=C();if(!mr||!c)return;const base=(mr.mimeType||'audio/webm').split(';')[0],target=c.shop,m=mr;
+m.onstop=async()=>{const blob=new Blob(parts,{type:base});reset();if(!blob.size)return;sending=true;
 try{const path=target+'/'+crypto.randomUUID()+'.'+({'audio/mp4':'m4a','audio/ogg':'ogg'}[base]||'webm'),r=await c.sb.storage.from('voice').upload(path,blob,{contentType:base});if(r.error)throw r.error;if(C().shop===target)await window.pqChat.send(VOICE,{audio:path})}catch(e){say(T().err)}sending=false};
-clearInterval(timer);mr.stop()});
+clearInterval(timer);m.stop()}
+mic.addEventListener('contextmenu',e=>e.preventDefault());
+mic.addEventListener('pointerdown',async e=>{if(mr||sending||asking||e.button>0)return;e.preventDefault();down={x:e.clientX,y:e.clientY,id:e.pointerId};try{mic.setPointerCapture(e.pointerId)}catch(x){}
+emoHide();hSlide.textContent=L().slide;bar.classList.add('hold');hold.hidden=lock.hidden=false;if(!await start()){bar.classList.remove('hold');hold.hidden=lock.hidden=true;down=null}});
+mic.addEventListener('pointermove',e=>{if(!down||locked||!mr)return;const dx=Math.min(0,e.clientX-down.x),dy=Math.min(0,e.clientY-down.y);
+if(dy<-70&&dy<dx){setLock();return}if(dx<-100){buzz(60);reset();return}mic.style.transform='translate('+(dx<dy?dx:0)+'px,'+(dy<=dx?dy:0)+'px) scale(1.35)';hSlide.style.transform='translateX('+dx/2+'px)'});
+mic.addEventListener('pointerup',()=>{if(locked)return;if(!mr){down=null;return}if(elapsed()<800){reset();say(L().hold)}else finish()});
+/* appel ou notification pendant l'appui : on verrouille au lieu de perdre le vocal */
+mic.addEventListener('pointercancel',()=>{if(mr&&!locked)setLock();else down=null});
+/* clavier (accessibilité) : un « clic » sans pointeur démarre directement en mode verrouillé */
+mic.addEventListener('click',async e=>{if(e.detail!==0||mr)return;down=null;if(await start())setLock()});
+trash.addEventListener('click',()=>{buzz(40);reset()});send.addEventListener('click',finish);
+pause.addEventListener('click',()=>{if(!mr)return;if(mr.state==='recording'){spent=elapsed();since=0;mr.pause()}else if(elapsed()<120000){mr.resume();since=Date.now()}paintPause()});
+function emoHide(){const x=q('#chEmo');if(x)x.hidden=true}
 /* chargement et temps réel */
 async function load(){const c=C();if(!c||!c.shop)return;const s=c.shop;try{const p=await c.sb.from('chat_pins').select('message_id').eq('shop_id',s);if(p.error){on=false;return}
 const r=await c.sb.from('chat_reactions').select('message_id,user_id,emoji').eq('shop_id',s).order('message_id',{ascending:false}).limit(600);if(C().shop!==s)return;
@@ -81,6 +109,6 @@ new MutationObserver(r=>{if(r.some(x=>[...x.addedNodes].some(n=>n.classList&&n.c
 setInterval(()=>{const c=C();if(!c)return;const open=view.classList.contains('on')&&!c.locked&&!!c.shop;
 if(!open){hide();if(mr)reset();if(!player.paused)player.pause()}
 if(shop!==c.shop){try{chan&&c.sb.removeChannel(chan)}catch(e){}chan=null;shop=c.shop;on=false;rx=[];pin=null;pinOld=null;checked=0;reset();setReply(null);banner();swap()}
-if(!open)return;if(Date.now()-checked>(on?30000:60000)){checked=Date.now();load().then(()=>{if(on&&!chan)listen()})}mic.setAttribute('aria-label',T().mic);swap()},1000);
+if(!open)return;if(Date.now()-checked>(on?30000:60000)){checked=Date.now();load().then(()=>{if(on&&!chan)listen()})}mic.setAttribute('aria-label',L().hold);swap()},1000);
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&mr)reset();else checked=0});
 })();

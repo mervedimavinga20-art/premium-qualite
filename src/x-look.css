@@ -38,10 +38,31 @@ body.chatFull{overflow:hidden}
 #v-chat #chBar #chatIn{flex:1;min-width:0;height:46px;border:0;background:none;color:var(--ctx);padding:0 6px;outline:0;box-shadow:none}
 #v-chat #chField button{flex:none;width:38px;height:40px;border:0;border-radius:50%;background:none;color:var(--cmu);display:grid;place-items:center;padding:0;cursor:pointer}
 #chField svg{width:23px;height:23px}
-#v-chat #chRec{margin:0 8px calc(10px + env(safe-area-inset-bottom));background:var(--cin);border-radius:25px;padding:0 6px 0 16px}
 @media screen and (prefers-color-scheme:dark){
 #v-chat.on{--cbg:#0d0c1c;--cin:#1f1c40;--cme:#4b3fbf;--ctx:#efeefd;--cmu:#b3afd8;--chead:#1d1a3b}
 #v-chat.on #chatList{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27150%27%20height%3D%27150%27%20fill%3D%27none%27%20stroke%3D%27%232a2750%27%20stroke-width%3D%271.6%27%20stroke-linejoin%3D%27round%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M16%2024h22l3%2024H13zM21%2024v-4a6%206%200%200%201%2012%200v4%27/%3E%3Cpath%20d%3D%27M92%2014l13%206v14l-13%206-13-6V20zM79%2020l13%206%2013-6M92%2026v14%27/%3E%3Cpath%20d%3D%27M126%2070l16%202%201%2016-15%2013-16-16zM135%2079h.1%27/%3E%3Cpath%20d%3D%27M22%2092h4l4%2018h18l4-13H29%27/%3E%3Ccircle%20cx%3D%2733%27%20cy%3D%27117%27%20r%3D%272%27/%3E%3Ccircle%20cx%3D%2746%27%20cy%3D%27117%27%20r%3D%272%27/%3E%3Ccircle%20cx%3D%2788%27%20cy%3D%2782%27%20r%3D%2711%27/%3E%3Cpath%20d%3D%27M84%2082h8M88%2078v8%27/%3E%3Cpath%20d%3D%27M80%20122h28v18H80zM85%20128h18M85%20134h10%27/%3E%3C/svg%3E"),var(--cbg)}
 #chatList .cb>b{color:#ffc46b}#chatList .cQuote b{color:#b3a9ff}
 #chatList .cCard{background:rgba(255,255,255,.09)}
 #chatList .cVoice i{background:#b3a9ff}}
+/* vocal : appui maintenu puis verrouillage */
+#v-chat #chBar{position:relative}
+#v-chat #chMic{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:transform .12s}
+#chBar.hold #chField{display:none}#chBar.hold .btn[data-act=chatSend]{display:none}#chBar.hold #chMic{display:grid;transform:scale(1.35);position:relative;z-index:3}
+#chHold{flex:1;min-width:0;display:flex;align-items:center;gap:10px;height:48px;border-radius:25px;background:var(--cin);padding:0 34px 0 16px;overflow:hidden}
+#chHold[hidden],#chLock[hidden]{display:none!important}
+#chHold i{width:10px;height:10px;flex:none;border-radius:50%;background:#e5484d;animation:rec .8s infinite alternate}#chHold b{font-variant-numeric:tabular-nums}
+#chHold span{flex:1;text-align:center;font-size:.82rem;color:var(--cmu);white-space:nowrap}
+#chLock{position:absolute;right:11px;bottom:calc(100% + 34px);width:42px;height:74px;border-radius:24px;background:var(--cin);color:var(--ctx);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;box-shadow:0 4px 14px rgba(0,0,0,.25);animation:lockIn .25s ease-out}
+#chLock svg{width:20px;height:20px}#chLock i{font-style:normal;font-size:.8rem;animation:lockUp .7s infinite alternate}
+@keyframes lockIn{from{transform:translateY(40px);opacity:0}}@keyframes lockUp{to{transform:translateY(-6px)}}
+#v-chat #chRec{display:block;height:auto;margin:0;background:var(--cin);border-radius:22px 22px 0 0;padding:14px 14px calc(14px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px rgba(0,0,0,.14);flex:none;animation:recIn .22s ease-out}
+#v-chat #chRec[hidden]{display:none!important}
+@keyframes recIn{from{transform:translateY(100%)}}
+#chRec .rt{display:flex;align-items:center;gap:14px;height:32px}#chRec .rt b{flex:none;font-size:1.15rem;font-variant-numeric:tabular-nums}
+#chRec .rw{flex:1;min-width:0;display:flex;align-items:center;justify-content:flex-end;gap:2px;overflow:hidden}#chRec .rw s{flex:none;width:3px;border-radius:3px;background:#6a5cf0}
+#chRec .rr{display:flex;align-items:center;gap:12px;margin-top:12px}
+#chRec .rr button{height:48px;border:0;border-radius:25px;font:inherit;font-weight:700;display:grid;place-items:center;cursor:pointer}
+#chRec .rd{width:48px;flex:none;background:rgba(229,72,77,.14);color:#e5484d}#chRec .rp{flex:1;background:var(--cbg);color:var(--ctx)}#chRec .rs{width:52px;flex:none;background:#4a3fe0;color:#fff}
+#chRec svg{width:23px;height:23px}#chRec.paused .rw{opacity:.45}
+#chBar.hold #chMic{margin-right:6px;transform:scale(1.35)}
+@media (prefers-color-scheme:dark){#chatList .cVoice span{background:rgba(255,255,255,.45)}#chatList .cVoice i{background:#fff}#chatList .cVoice button,#chatList .cmsg:not(.me) .cVoice button{background:#fff;color:#4a3fe0}}
