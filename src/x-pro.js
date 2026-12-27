@@ -55,7 +55,7 @@ quick.addEventListener('click',e=>{const b=e.target.closest('button');if(b){ci.v
 const cl=q('#chatList'),C=()=>window.pqChat&&window.pqChat.ctx(),urls={};let reads=[],rShop='',rChan=null,sent=0,busy=false;
 const file=mk('input','cFile');file.type='file';file.accept='image/*';file.hidden=true;
 const clip=mk('button','cClip','📎');clip.type='button';if(ci){ci.before(clip);document.body.append(file)}
-clip.addEventListener('click',()=>{const c=C();if(!c||!c.shop)return;if(c.locked){ci.parentNode.querySelector('[data-act=chatSend]').click();return}file.click()});
+clip.addEventListener('click',()=>{const c=C();if(!c||!c.shop)return;if(c.locked){document.querySelector('#v-chat [data-act=chatSend]').click();return}file.click()});
 const shrink=f=>new Promise((ok,ko)=>{const u=URL.createObjectURL(f),i=new Image();i.onload=()=>{const k=Math.min(1,1280/Math.max(i.width,i.height)),cv=document.createElement('canvas');cv.width=Math.round(i.width*k);cv.height=Math.round(i.height*k);cv.getContext('2d').drawImage(i,0,0,cv.width,cv.height);URL.revokeObjectURL(u);cv.toBlob(b=>b?ok(b):ko(),'image/jpeg',.72)};i.onerror=()=>{URL.revokeObjectURL(u);ko()};i.src=u});
 file.addEventListener('change',async()=>{const f=file.files[0],c=C();file.value='';if(!f||!c||!c.shop||busy)return;busy=true;clip.disabled=true;window.pqChat.toast(T().sending);
 try{const blob=await shrink(f),path=c.shop+'/'+crypto.randomUUID()+'.jpg',r=await c.sb.storage.from('chat').upload(path,blob,{contentType:'image/jpeg'});if(r.error)throw r.error;
