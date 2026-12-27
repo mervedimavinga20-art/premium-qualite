@@ -33,3 +33,8 @@ body.gated{overflow:hidden}body.gated #gate{display:flex}
 @keyframes gUp{from{opacity:0;transform:translateY(46px)}}
 @media(prefers-reduced-motion:reduce){#gate *,#splash,#splash *{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}}
 @media print{#gate{display:none!important}}
+
+/* accord a l'inscription */
+#gate .gok{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:.82rem;line-height:1.45;text-transform:none;letter-spacing:0}
+#gate .gok input{width:22px;height:22px;flex:none;margin:0;padding:0;accent-color:#4b45e0}
+#gate .glg{display:inline-block;margin:6px 0 0 32px;font-size:.8rem;color:#6a5cf0}
