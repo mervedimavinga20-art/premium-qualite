@@ -262,7 +262,7 @@ body.role-seller #planLine,body.role-seller #team,body.role-seller #accIn [data-
  </div>
  <div class="card" id="cartCard"><h2 data-i="cart"></h2><div class="fg"><div><label data-i="client"></label><div style="display:flex;gap:6px"><select id="posClient"></select><button class="btn sm g2" data-act="posNewClient" style="flex:none">+</button></div></div><div><label data-i="payBy"></label><div class="seg" id="posPayMode"><button data-act="posPayMode" data-arg="cash" class="on" data-i="payCash"></button><button data-act="posPayMode" data-arg="momo" data-i="payMomo"></button><button data-act="posPayMode" data-arg="credit" data-i="payCredit"></button></div></div></div>
   <label id="cbRow" style="display:none;text-transform:none;letter-spacing:0;font-size:.85rem;color:var(--tx)"><input id="posCb" type="checkbox" style="width:auto;margin-right:8px"><span id="cbTxt"></span></label>
-  <div id="cart"></div><div class="big" id="cartTotal" style="font-size:1.5rem;margin:10px 0"></div><div id="rxBox" style="display:none;margin-bottom:10px"><label data-i="rxL"></label><input id="rxIn" type="number" inputmode="decimal" min="0"><div id="rxQuick" class="btns" style="margin:6px 0"></div><b id="rxOut"></b></div><div class="btns" style="margin:0"><button class="btn" data-act="posPay" data-i="encaisser"></button><button class="btn g2" data-act="posClear" data-i="clear"></button></div></div>
+  <div id="cart"></div><div class="big" id="cartTotal" style="font-size:1.5rem;margin:10px 0"></div><div id="rxBox" style="display:none;margin-bottom:10px"><div id="rxRate" class="mu" style="font-size:.8rem;margin-bottom:6px"></div><div style="display:flex;gap:8px"><div id="rxUsdW" style="flex:1;min-width:0"><label data-i="rxU"></label><input id="rxUsd" type="number" inputmode="decimal" min="0" step="any" style="width:100%"></div><div id="rxFcW" style="flex:1;min-width:0"><label data-i="rxF"></label><input id="rxFc" type="number" inputmode="numeric" min="0" step="any" style="width:100%"></div></div><div id="rxQuick"></div><div id="rxCurW" style="display:none;margin:6px 0"><label data-i="rxChg"></label><div class="seg" id="rxCur"><button type="button" data-act="rxCur" data-arg="fc">FC</button><button type="button" data-act="rxCur" data-arg="usd">$ + FC</button></div></div><b id="rxOut"></b></div><div class="btns" style="margin:0"><button class="btn" data-act="posPay" data-i="encaisser"></button><button class="btn g2" data-act="posClear" data-i="clear"></button></div></div>
  <div class="card" id="rcCard" style="display:none"><h2 data-i="receipt"></h2><pre id="rcText" style="white-space:pre-wrap;font-family:inherit;font-size:.85rem;margin-bottom:10px"></pre><div class="btns" style="margin:0"><button class="btn sm" data-act="rcWA" data-i="rcWA"></button><button class="btn sm g2" data-act="rcCopy" data-i="rcCopy"></button></div></div>
  <p class="mu" id="posLast" style="font-size:.85rem"></p>
  <div class="card"><h2 data-i="dayTitle"></h2><div id="dayBox" style="font-size:.88rem"></div></div>
@@ -600,6 +600,19 @@ qaName|Article inconnu « {c} ». Nom de l’article ?|Unknown item “{c}”. I
 rxMiss|Il manque {m}|{m} missing|Faltan {m}|Faltam {m}
 rxBack|Monnaie à rendre : {m}|Change due: {m}|Cambio: {m}|Troco: {m}
 rxExact|Exact|Exact|Exacto|Exato
+rxU|Reçu en $|Received in $|Recibido en $|Recebido em $
+rxF|Reçu en FC|Received in FC|Recibido en FC|Recebido em FC
+rxChg|Rendre la monnaie en|Give change in|Dar el cambio en|Dar o troco em
+rxRate|Taux : 1 $ = {r}|Rate: $1 = {r}|Cambio: 1 $ = {r}|Câmbio: 1 $ = {r}
+rxRest|Le reste|The rest|El resto|O resto
+rcGot|Reçu|Received|Recibido|Recebido
+rcRet|Rendu|Change|Cambio|Troco
+zNb|Ventes|Sales|Ventas|Vendas
+zIt|Articles vendus|Items sold|Artículos vendidos|Artigos vendidos
+zOk|Caisse juste|Till balanced|Caja cuadrada|Caixa certa
+zLess|Il manque|Short|Falta|Falta
+zMore|Surplus|Over|Sobra|Sobra
+zOpen|Journée pas encore clôturée|Day not closed yet|Día aún sin cerrar|Dia ainda não fechado
 rxL|Montant reçu|Amount received|Importe recibido|Valor recebido
 code_epuise|Ce code n’est plus disponible|This code is used up|Este código está agotado|Este código está esgotado
 code_deja|Tu as déjà utilisé ce code|You already used this code|Ya usaste este código|Já usou este código
@@ -1029,13 +1042,35 @@ function renderPos(){renderPosGrid();renderDay();renderZ();const sc=$('#posClien
  const c=$('#cart');c.innerHTML='';let tot=0;if(!POS.cart.length)c.innerHTML='<div class="empty">'+esc(t('cartEmpty'))+'</div>';
  POS.cart.forEach(l=>{const r=allRows().find(x=>x.id===l.id);if(!r)return;const lt=l.q*l.p;tot+=lt;const pi=h('input',{type:'number',value:l.p,style:'width:80px;min-width:0'});pi.setAttribute('inputmode','decimal');if(isSeller())pi.disabled=true;pi.addEventListener('input',()=>{l.p=num(pi.value);renderTot()});
   c.append(h('div',{class:'wl',style:'cursor:default;flex-wrap:wrap'},[h('div',{class:'nm',text:r.desc+' · '+r.uom}),h('button',{class:'btn sm g2',text:'−',data:{act:'cartQ',id:l.id,arg:'-1'}}),h('b',{text:nf(l.q),style:'min-width:30px;text-align:center'}),h('button',{class:'btn sm g2',text:'+',data:{act:'cartQ',id:l.id,arg:'1'}}),pi,h('button',{class:'btn sm r',text:'×',data:{act:'cartQ',id:l.id,arg:'x'}})]))});
- function renderTot(){let x=0;POS.cart.forEach(l=>x+=l.q*l.p);$('#cartTotal').textContent=money(x);renderChange()}renderTot()}
+ function renderTot(){let x=0;POS.cart.forEach(l=>x+=l.q*l.p);$('#cartTotal').textContent=money(x);if(x&&rxR())$('#cartTotal').append(h('span',{class:'mu',text:'  =  '+otherM(x),style:'font-size:1rem;font-weight:700'}));renderChange()}renderTot()}
 /* monnaie à rendre (paiement en espèces) */
 function cartNet(){let x=0;POS.cart.forEach(l=>x+=l.q*l.p);const id=$('#posClient').value;if(id&&$('#posCb').checked)x-=Math.min(cCb(id),x);return Math.round(x*100)/100}
-function renderChange(){const tot=cartNet(),on=POS.pay==='cash'&&POS.cart.length>0&&tot>0;$('#rxBox').style.display=on?'':'none';if(!on){$('#rxIn').value='';$('#rxQuick').innerHTML='';$('#rxOut').textContent='';return}
- const q=[...new Set([1,5,10,20,50,100,500,1000,5000,10000,20000].map(s=>Math.ceil(tot/s)*s).filter(v=>v>tot))].sort((a,b)=>a-b).slice(0,3);
- $('#rxQuick').innerHTML=[tot,...q].map((v,i)=>'<button type="button" class="btn sm g2" data-act="rxSet" data-arg="'+v+'">'+esc(i?money(v):t('rxExact'))+'</button>').join('');
- const raw=$('#rxIn').value,d=Math.round((num(raw)-tot)*100)/100;$('#rxOut').textContent=raw===''?'':d<0?t('rxMiss',{m:money(-d)}):t('rxBack',{m:money(d)})}
+const usdShop=()=>state.set.monnaie==='$';
+const rxR=()=>num(state.set.taux)>1?num(state.set.taux):0;
+const usdF=n=>'$'+(Math.round(n*100)/100).toLocaleString(LOC(),{maximumFractionDigits:2});
+/* montant converti dans l'autre devise (vide si aucun taux n'est réglé) */
+const otherM=n=>rxR()?(usdShop()?fc(n*rxR()):usdF(n/rxR())):'';
+/* reçu, manque et monnaie : tout est calculé en francs puis réparti */
+function tender(){const R=rxR(),tot=cartNet(),u=R||usdShop()?num($('#rxUsd').value):0,f=R||!usdShop()?num($('#rxFc').value):0,given=!!(u||f);
+ if(!R){const d=Math.round(((usdShop()?u:f)-tot)*100)/100;return{R,u,f,given,short:d<0?-d:0,cu:usdShop()&&d>0?d:0,cf:!usdShop()&&d>0?d:0}}
+ const d=Math.round(u*R+f-(usdShop()?tot*R:tot)),short=d<0?(usdShop()?Math.round(-d/R*100)/100:-d):0;let cu=0,cf=Math.max(0,d);
+ if(POS.rxCur==='usd'){cu=Math.floor(cf/R);cf=Math.round(cf-cu*R)}return{R,u,f,given,short,cu,cf}}
+const cash=(u,f)=>[u?usdF(u):'',f?fc(f):''].filter(Boolean).join(' + ');
+function renderChange(){const tot=cartNet(),on=POS.pay==='cash'&&POS.cart.length>0&&tot>0,R=rxR();$('#rxBox').style.display=on?'':'none';
+ if(!on){$('#rxUsd').value=$('#rxFc').value='';$('#rxQuick').innerHTML='';$('#rxOut').textContent='';return}
+ $('#rxUsdW').style.display=R||usdShop()?'':'none';$('#rxFcW').style.display=R||!usdShop()?'':'none';$('#rxRate').textContent=R?t('rxRate',{r:fc(R)}):'';
+ const totFc=usdShop()?tot*R:tot,totUsd=usdShop()?tot:R?tot/R:0,ups=(v,steps)=>[...new Set(steps.map(x=>Math.ceil(v/x)*x).filter(x=>x>v))].sort((a,b)=>a-b).slice(0,3);
+ const btn=(cur,arg,label)=>'<button type="button" class="btn sm g2" data-act="rxSet" data-cur="'+cur+'" data-arg="'+arg+'">'+esc(label)+'</button>';
+ const line=h=>'<div class="btns" style="margin:6px 0">'+h+'</div>';let q='';
+ if(R||usdShop())q+=line(btn('usd','x',t('rxRest')+' $')+ups(totUsd,[1,5,10,20,50,100]).map(v=>btn('usd',v,usdF(v))).join(''));
+ if(R||!usdShop())q+=line(btn('fc','x',t('rxRest')+' FC')+ups(R?totFc:tot,[500,1000,5000,10000,20000]).map(v=>btn('fc',v,fc(v))).join(''));
+ $('#rxQuick').innerHTML=q;const x=tender();
+ $('#rxCurW').style.display=R&&x.given&&!x.short&&(x.cu||x.cf)?'':'none';$$('#rxCur button').forEach(b=>b.classList.toggle('on',b.dataset.arg===(POS.rxCur||'fc')));
+ $('#rxOut').textContent=!x.given?'':x.short?t('rxMiss',{m:money(x.short)+(R?' = '+otherM(x.short):'')}):t('rxBack',{m:cash(x.cu,x.cf)||money(0)})}
+function rxFill(cur,arg){const R=rxR(),tot=cartNet(),el=$(cur==='usd'?'#rxUsd':'#rxFc');if(arg!=='x'){el.value=arg}else{
+ /* « le reste » : complète ce qui est déjà reçu dans l'autre devise */
+ const u=num($('#rxUsd').value),f=num($('#rxFc').value);let v;
+ if(!R)v=tot;else{const totFc=usdShop()?tot*R:tot;v=cur==='usd'?Math.ceil((totFc-f)/R-1e-6):Math.ceil(totFc-u*R-1e-6)}el.value=v>0?v:''}renderChange()}
 function cartAdd(r,q){q=q||1;const have=rowStock(r),inCart=cartQty(r);if(inCart+q>have){toast(t('posStockLow',{n:r.desc,q:nf(have-inCart)}));return false}const l=POS.cart.find(x=>x.id===r.id);if(l)l.q+=q;else POS.cart.push({id:r.id,q,p:r.price});renderPos();return true}
 async function quickItem(code,fromScan,q){const isCode=fromScan||/^\d{4,}$/.test(code);
  const nm=((await ask(t('qaName',{c:code}),{input:1,def:isCode?'':code}))||'').trim();if(!nm)return null;
@@ -1065,7 +1100,7 @@ window.pqLang=()=>state.set.lang;const cCb=id=>Math.round(state.cbl.reduce((s,x)
 function renderClients(){renderDebts();const L=$('#clientList');L.innerHTML='';if(!state.clients.length){L.innerHTML='<div class="empty">'+esc(t('noClients'))+'</div>';return}
  state.clients.slice().sort((a,b)=>cDue(b.id)-cDue(a.id)).forEach(c=>{const d=cDue(c.id),cb=cCb(c.id),ag=cAge(c.id),el=h('div',{class:'rc'});el.dataset.cid=c.id;el.innerHTML='<div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><div class="rn">'+esc(c.name)+'</div><span class="bd '+(d>0?'retard':'ok')+'">'+esc(d>0?t('owes')+' '+money(d):t('stOk'))+'</span></div><div class="mu" style="font-size:.8rem">'+esc(c.phone||'')+(d>0&&ag>=0?' · '+esc(t('debtAge',{n:ag})):'')+'</div><div class="rg" style="grid-template-columns:repeat(2,1fr)"><div class="mu">'+esc(t('cashback'))+'<b class="up">'+esc(money(cb))+'</b></div><div class="mu">'+esc(t('limitL'))+'<b>'+esc(num(c.limit)>0?money(num(c.limit)):'—')+'</b></div></div>'+(c.rem?'<div class="mu" style="font-size:.75rem">'+esc(t('lastRem',{d:fdate(c.rem)}))+'</div>':'');
   const bt=(k,l,cls)=>h('button',{class:'btn sm '+(cls||'g2'),text:l,data:{act:k,id:c.id}});const lb=bt('clientLimit',t('limitL'));lb.setAttribute('data-own','');el.append(h('div',{class:'btns',style:'margin:0'},[bt('clientPay',t('encash'),d>0?'':'g2'),bt('clientWA',t('remind')),lb,bt('delClient','×','r')]));L.append(el)})}
-function receiptText(o){const b=state.brand,L=[b.name+(b.phone?' · '+b.phone:''),fdate(todayS()),''];o.lines.forEach(l=>L.push(l.d+' x'+nf(l.q)+' = '+money(l.q*l.p)));if(o.disc>0)L.push(t('rcCb')+' : -'+money(o.disc));L.push('',t('dTotal')+' : '+money(o.net),o.credit?t('rcCredit')+' : '+money(o.due):t(o.pm==='momo'?'rcMomo':'rcPaid'));if(o.cl)L.push(t('rcCbBal')+' : '+money(cCb(o.cl.id)));L.push('',t('rcThanks'));if(b.signature)L.push(b.signature);return L.join('\n')}
+function receiptText(o){const b=state.brand,L=[b.name+(b.phone?' · '+b.phone:''),fdate(todayS()),''];o.lines.forEach(l=>L.push(l.d+' x'+nf(l.q)+' = '+money(l.q*l.p)));if(o.disc>0)L.push(t('rcCb')+' : -'+money(o.disc));L.push('',t('dTotal')+' : '+money(o.net)+(rxR()?' ('+otherM(o.net)+')':''),o.credit?t('rcCredit')+' : '+money(o.due):t(o.pm==='momo'?'rcMomo':'rcPaid'));if(o.pay){L.push(t('rcGot')+' : '+cash(o.pay.u,o.pay.f));if(o.pay.cu||o.pay.cf)L.push(t('rcRet')+' : '+cash(o.pay.cu,o.pay.cf));if(o.pay.R)L.push(t('rxRate',{r:fc(o.pay.R)}))}if(o.cl)L.push(t('rcCbBal')+' : '+money(cCb(o.cl.id)));L.push('',t('rcThanks'));if(b.signature)L.push(b.signature);return L.join('\n')}
 
 async function newClientQ(){if(lockedPrem()){toast(t('premOnly'));showView('premium');return}const n=await ask(t('newClientQ'),{input:1});if(!n||!n.trim())return;const p=await ask(t('newClientPh'),{input:1});const c={id:uid(),name:n.trim(),phone:(p||'').trim()};state.clients.push(c);save();log('addClient',c.name);renderPos();$('#posClient').value=c.id;renderPos()}
 const saleOf=id=>{const s=String(id),i=s.indexOf('.');return i>0&&s[0]==='v'?s.slice(0,i):''};
@@ -1087,9 +1122,18 @@ function zCalc(date,sc){const o={cash:0,momo:0,credit:0,debt:0};
  state.moves.forEach(m=>{if(m.rid!=='shop'||m.date!==date)return;if(sc!=='*'&&(m.by||'')!==sc)return;o[pmOf(m)]+=m.sold*m.price});
  if(sc==='*')state.pays.forEach(p=>{if(String(p.rid).startsWith('c:')&&p.date===date)o.debt+=num(p.amount)});
  o.total=o.cash+o.momo+o.credit;o.exp=o.cash+o.debt;return o}
-function zText(date,o,c){const b=state.brand,L=[t('zTitle')+' — '+b.name,fdate(date),'',t('zCash')+' : '+money(o.cash),t('zMomo')+' : '+money(o.momo),t('zCred')+' : '+money(o.credit),t('zSales')+' : '+money(o.total)];
- if(o.debt)L.push(t('zDebt')+' : '+money(o.debt));L.push(t('zExp')+' : '+money(o.exp));if(c){L.push(t('zCount')+' : '+money(c.counted),t('zGap')+' : '+gm(c.gap),t('zDone',{n:c.by||'—'}))}
- if(b.signature)L.push('',b.signature);return L.join('\n')}
+/* nombre de ventes et d'articles du jour, pour le ticket */
+function zCount(date,sc){const ids=new Set();let it=0;state.moves.forEach(m=>{if(m.rid!=='shop'||m.date!==date||!m.aid)return;if(sc!=='*'&&(m.by||'')!==sc)return;ids.add(saleOf(m.id)||m.id);it+=m.sold});return{n:ids.size,it}}
+const zBoth=n=>money(n)+(rxR()&&n?'  ('+otherM(n)+')':'');
+const zState=c=>!c?'⏳ '+t('zOpen'):c.gap===0?'✅ '+t('zOk'):c.gap<0?'⚠️ '+t('zLess')+' : '+money(-c.gap):'➕ '+t('zMore')+' : '+money(c.gap);
+const zTime=c=>c&&c.at?new Date(c.at).toLocaleTimeString(LOC(),{hour:'2-digit',minute:'2-digit'}):'';
+function zText(date,o,c){const b=state.brand,sc=zScope(),k=zCount(date,sc),hr='━━━━━━━━━━━━━━',L=['*'+b.name+'*','🧾 '+t('zTitle'),'📅 '+fdate(date)+(zTime(c)?' · '+zTime(c):''),'👤 '+(sc==='*'?t('zAll'):sc),hr,
+ t('zNb')+' : '+k.n,t('zIt')+' : '+nf(k.it),'*'+t('zSales')+' : '+zBoth(o.total)+'*',hr,'💵 '+t('zCash')+' : '+money(o.cash),'📱 '+t('zMomo')+' : '+money(o.momo),'📝 '+t('zCred')+' : '+money(o.credit)];
+ if(o.debt)L.push('↩️ '+t('zDebt')+' : '+money(o.debt));L.push(hr,'*'+t('zExp')+' : '+zBoth(o.exp)+'*');if(c)L.push(t('zCount')+' : '+money(c.counted));L.push(zState(c));
+ if(c)L.push(t('zDone',{n:c.by||'—'}));if(rxR())L.push('',t('rxRate',{r:fc(rxR())}));if(b.signature)L.push('',b.signature);return L.join('\n')}
+function zDoc(date){const sc=zScope(),o=zCalc(date,sc),k=zCount(date,sc),c=state.closures.find(x=>x.date===date&&x.scope===sc);
+ const r=[[t('zNb'),String(k.n)],[t('zIt'),nf(k.it)],[t('zSales'),zBoth(o.total)],[t('zCash'),money(o.cash)],[t('zMomo'),money(o.momo)],[t('zCred'),money(o.credit)]];if(o.debt)r.push([t('zDebt'),money(o.debt)]);r.push([t('zExp'),zBoth(o.exp)]);if(c)r.push([t('zCount'),money(c.counted)],[t('zGap'),gm(c.gap)]);
+ return'<p style="margin:0 0 10px;text-align:center">'+esc(sc==='*'?t('zAll'):sc)+(zTime(c)?' · '+esc(zTime(c)):'')+'</p>'+dk(r)+'<p style="margin-top:14px;text-align:center;font-weight:800;font-size:1.1rem">'+esc(zState(c))+'</p>'+(c?'<p style="text-align:center">'+esc(t('zDone',{n:c.by||'—'}))+'</p>':'')+(rxR()?'<p style="text-align:center;font-size:.8rem">'+esc(t('rxRate',{r:fc(rxR())}))+'</p>':'')}
 function zGapShow(){const e=$('#zGapV');if(!e)return;const v=$('#zCount').value;if(v===''){e.textContent='';return}const g=num(v)-Z.exp;e.textContent=t('zGap')+' : '+gm(g);e.className=g===0?'up':'dn'}
 let Z={exp:0};
 function renderZ(){const B=$('#zBody');if(!B)return;if(document.activeElement&&document.activeElement.id==='zCount')return;const D=$('#zDate');if(!D.value)D.value=todayS();const date=D.value,sc=zScope(),o=zCalc(date,sc),c=state.closures.find(x=>x.date===date&&x.scope===sc);Z={exp:o.exp};
@@ -1439,9 +1483,10 @@ Object.assign(ACT,{
   if(r.data==='ok'){$('#pqTx').value='';toast(t('reqSent'));$('#payOv').classList.remove('on');await loadPlan()}else toast(t(prRes(r.data),{e:r.data}))},
  async payApprove(a,el){const r=await sb.rpc('approve_payment',{rid:num(el.dataset.id)});if(r.error){authErr(r.error);return}toast(t('payDone'));await loadPlan()},
  async payReject(a,el){const r=await sb.rpc('reject_payment',{rid:num(el.dataset.id)});if(r.error){authErr(r.error);return}toast(t('payDone'));await loadPlan()}});
-$('#rxIn').addEventListener('input',renderChange);$('#posCb').addEventListener('change',renderChange);
+$('#rxUsd').addEventListener('input',renderChange);$('#rxFc').addEventListener('input',renderChange);$('#posCb').addEventListener('change',renderChange);
 Object.assign(ACT,{
- rxSet(a){$('#rxIn').value=a;renderChange()},
+ rxSet(a,el){rxFill(el.dataset.cur,a)},
+ rxCur(a){POS.rxCur=a;renderChange()},
  biSet(a){BI=a;renderBilan()},
  voidSale(a,el){return voidSale(el.dataset.id)},
  pwPlan(a){$('#pqPlan').value=a;renderPremium()},
@@ -1464,7 +1509,7 @@ Object.assign(ACT,{
  zClose(){const date=$('#zDate').value||todayS(),sc=zScope();if(state.closures.some(x=>x.date===date&&x.scope===sc))return;const v=$('#zCount').value;if(v===''){toast(t('zNeed'));return}const o=zCalc(date,sc),counted=num(v);state.closures.push({id:uid(),date,scope:sc,by:CL.shop?CL.email:'',cash:o.cash,momo:o.momo,credit:o.credit,debt:o.debt,exp:o.exp,counted,gap:Math.round((counted-o.exp)*100)/100,at:Date.now()});save();log('zClose',date+' · '+money(o.total)+' · '+t('zGap')+' '+gm(counted-o.exp));renderZ();buzz([30,30,30])},
  async zReopen(){const date=$('#zDate').value||todayS(),sc=zScope();if(!await ask(t('zReopen')+' ?',{danger:1}))return;state.closures=state.closures.filter(x=>!(x.date===date&&x.scope===sc));save();log('zReopen',date);renderZ()},
  zShare(){const date=$('#zDate').value||todayS(),sc=zScope();window.open('https://wa.me/?text='+encodeURIComponent(zText(date,zCalc(date,sc),state.closures.find(x=>x.date===date&&x.scope===sc))),'_blank')},
- zPrint(){const date=$('#zDate').value||todayS(),sc=zScope(),o=zCalc(date,sc),c=state.closures.find(x=>x.date===date&&x.scope===sc),r=[[t('zCash'),money(o.cash)],[t('zMomo'),money(o.momo)],[t('zCred'),money(o.credit)],[t('zSales'),money(o.total)]];if(o.debt)r.push([t('zDebt'),money(o.debt)]);r.push([t('zExp'),money(o.exp)]);if(c)r.push([t('zCount'),money(c.counted)],[t('zGap'),gm(c.gap)],['',t('zDone',{n:c.by||'—'})]);showDoc(t('zTitle')+' — '+fdate(date),dk(r))},
+ zPrint(){const date=$('#zDate').value||todayS();showDoc(t('zTitle')+' — '+fdate(date),zDoc(date))},
  fcOrder(){if(gated()){showView('premium');return}const r=fcOrderRows();if(!r.length){toast(t('fcNone'));return}showDoc(t('fcDoc')+' — '+fdate(todayS()),dt([t('cDesc'),t('cLeft2'),t('fcRate'),t('fcQty')],r)+'<div class="btns"><button class="btn sm" data-act="fcShare">'+esc(t('zShare'))+'</button></div>')},
  fcShare(){const r=fcOrderRows();window.open('https://wa.me/?text='+encodeURIComponent(t('fcDoc')+' — '+state.brand.name+'\n'+fdate(todayS())+'\n\n'+r.map(x=>'• '+x[0]+' : '+x[3]).join('\n')),'_blank')},
  debtTone(a){DEBT.tone=num(a)||1;renderDebts()},
@@ -1491,11 +1536,15 @@ Object.assign(ACT,{
   const sid='v'+uid()+uid();let ln=0;const lines=[],ex={cid:cl?cl.id:'',credit:credit,pm:credit?'credit':(POS.pay==='momo'?'momo':'cash'),by:CL.shop?CL.email:''};let gross=0;
   POS.cart.forEach(l=>{const r=allRows().find(x=>x.id===l.id);if(!r)return;state.moves.unshift(Object.assign({id:sid+'.'+(++ln),date:todayS(),rid:'shop',aid:r.id,item:r.desc,given:l.q,ret:0,sold:l.q,price:l.p},ex));gross+=l.q*l.p;lines.push({d:r.desc,q:l.q,p:l.p})});
   let disc=0;if(cl&&$('#posCb').checked){disc=Math.min(cCb(cl.id),gross);if(disc>0){state.moves.unshift(Object.assign({id:sid+'.d',date:todayS(),rid:'shop',aid:'',item:t('cbLine'),given:0,ret:0,sold:1,price:-disc},ex));state.cbl.push({id:sid+'.x',cid:cl.id,amount:-disc,date:todayS()})}}
-  const net=gross-disc;let earned=0;if(cl){earned=Math.round(net*num(state.set.loyaltyPct)/100*100)/100;if(earned>0)state.cbl.push({id:sid+'.g',cid:cl.id,amount:earned,date:todayS()})}
-  const txt=receiptText({lines,disc,net,credit,pm:POS.pay,due:cl?Math.max(0,cDue(cl.id)):0,cl});POS.rc={text:txt,phone:cl?cl.phone:''};
+  const net=gross-disc;
+  /* taux et espèces reçues, gardés sur la première ligne de la vente */
+  let pay=null;if(POS.pay==='cash'&&!credit){const x=tender();if(x.given&&!x.short)pay=x}
+  if(rxR()){const first=state.moves.find(m=>m.id===sid+'.1');if(first){first.tx=rxR();if(pay){first.ru=pay.u;first.rf=pay.f;first.cu=pay.cu;first.cf=pay.cf}}}
+  let earned=0;if(cl){earned=Math.round(net*num(state.set.loyaltyPct)/100*100)/100;if(earned>0)state.cbl.push({id:sid+'.g',cid:cl.id,amount:earned,date:todayS()})}
+  const txt=receiptText({lines,disc,net,credit,pm:POS.pay,due:cl?Math.max(0,cDue(cl.id)):0,cl,pay});POS.rc={text:txt,phone:cl?cl.phone:''};
   save();log('sale',lines.map(x=>x.d+' x'+x.q).join(', ')+' = '+money(net)+(cl?' · '+cl.name:'')+(credit?' (crédit)':''));
   $('#rcText').textContent=txt;$('#rcCard').style.display='';$('#posLast').textContent='';toast(t('posSold',{t:money(net)}));buzz([40,40,40]);
-  POS.cart=[];POS.pay='cash';$('#rxIn').value='';renderPos();renderHome();renderDay();renderZ()},
+  POS.cart=[];POS.pay='cash';POS.rxCur='fc';$('#rxUsd').value=$('#rxFc').value='';renderPos();renderHome();renderDay();renderZ()},
  rcWA(){if(!POS.rc)return;window.open('https://wa.me/'+(POS.rc.phone?waNum(POS.rc.phone):'')+'?text='+encodeURIComponent(POS.rc.text),'_blank')},
  async rcCopy(){if(!POS.rc)return;try{await navigator.clipboard.writeText(POS.rc.text);toast(t('copied'))}catch(e){const r=document.createRange();r.selectNodeContents($('#rcText'));const s=getSelection();s.removeAllRanges();s.addRange(r)}},
  addClient(){if(lockedPrem()){toast(t('premOnly'));showView('premium');return}const n=$('#cName').value.trim();if(!n){toast(t('tNeed'));return}state.clients.push({id:uid(),name:n,phone:$('#cPhone').value.trim()});$('#cName').value='';$('#cPhone').value='';save();log('addClient',n);renderClients()},
