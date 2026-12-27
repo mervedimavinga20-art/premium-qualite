@@ -48,6 +48,9 @@ nav button.on{color:var(--a);background:var(--soft)}nav i{position:absolute;top:
  </section>
  <section data-s="mkt" hidden>
   <div class="c"><h2>Annonce aux commerçants</h2><div class="mu">Affichée dans leur appli jusqu’à ce qu’ils la ferment.</div><input id="ann" maxlength="280" placeholder="Votre message (280 caractères max)"><button id="annGo">Publier</button><button class="s" id="annOff">Retirer l’annonce</button><div class="mu" id="annSt"></div></div>
+  <div class="c"><h2>Annonce plein écran</h2><div class="mu">Grande fenêtre de promo, une fois par jour, pour les propriétaires sans abonnement.</div>
+   <input id="poT" maxlength="40" placeholder="Titre (ex. Promo de fin d’année)"><input id="poB" maxlength="14" placeholder="Gros texte (ex. -45 %)"><input id="poD" maxlength="90" placeholder="Détail (ex. Sur l’abonnement Pro)"><input id="poC" maxlength="20" autocapitalize="characters" placeholder="Code promo (facultatif)">
+   <label class="mu" for="poS">Du</label><input id="poS" type="date"><label class="mu" for="poU">Au</label><input id="poU" type="date"><button id="poGo">Publier l’annonce plein écran</button><div id="poList"></div></div>
   <div class="c"><h2>Publicité</h2><div class="mu">Bannière sur l’accueil des comptes Gratuit.</div>
    <input id="adT" maxlength="60" placeholder="Titre (ex. Chez Grace, parfums)"><input id="adB" maxlength="140" placeholder="Texte court"><input id="adL" type="url" maxlength="300" placeholder="Lien https:// (ex. https://wa.me/243…)">
    <label class="mu" for="adU">Affichée jusqu’au</label><input id="adU" type="date"><button id="adGo">Publier la publicité</button><div id="adList"></div></div>
@@ -83,7 +86,7 @@ async function load(){
  const r=await sb.rpc('admin_stats_v2');
  if(r.error){const no=/interdit|permission/.test(r.error.message);
   show('login',no?'Accès refusé : ce compte n’est pas administrateur.':'Erreur : '+r.error.message+' (le script compteurs.sql est-il lancé ?)');return}
- D=r.data;const sh=await sb.rpc('admin_shops');LOT2=!sh.error;if(LOT2)D.list=sh.data;show('app');render();promos();coms();charts();users();annonce();pubs()}
+ D=r.data;const sh=await sb.rpc('admin_shops');LOT2=!sh.error;if(LOT2)D.list=sh.data;show('app');render();promos();coms();charts();users();annonce();pubs();popups()}
 let FP='all',FS='all',DUE=0,LOT2=false;
 function tab(name){
  document.querySelectorAll('[data-s]').forEach(s=>s.hidden=s.dataset.s!==name);
@@ -156,6 +159,18 @@ async function addAd(){
  const r=await sb.rpc('admin_ad_add',args);
  if(r.error||r.data!=='ok'){alert(r.data==='date'?'Choisis une date à venir.':r.data==='invalide'?'Vérifie le titre et le lien (il doit commencer par https://).':'Échec : '+(r.error?r.error.message:r.data));return}
  ['#adT','#adB','#adL','#adU'].forEach(x=>$(x).value='');pubs()}
+async function popups(){
+ const box=$('#poList'),r=await sb.rpc('admin_popups');box.textContent='';
+ if(r.error){box.append(el('div','mu','Lance chat-annonce.sql pour activer cette annonce.'));return}
+ r.data.forEach(a=>{const d=el('div','r'),b=el('button','s',a.active?'Arrêter':'Relancer'),x=el('button','s','Supprimer');b.type=x.type='button';
+  b.onclick=async()=>{b.disabled=true;await sb.rpc('admin_popup_toggle',{a:a.id});popups()};
+  x.onclick=async()=>{if(!confirm('Supprimer cette annonce ?'))return;x.disabled=true;await sb.rpc('admin_popup_delete',{a:a.id});popups()};
+  d.append(el('div',null,a.title+(a.big?' · '+a.big:'')+(a.code?' · '+a.code:'')),el('div','mu','du '+day(a.starts)+' au '+day(a.until)+' · '+(a.active?'active':'arrêtée')),b,x);box.append(d)})}
+async function addPopup(){
+ const v=x=>$(x).value.trim(),args={t:v('#poT'),b:v('#poB'),d:v('#poD'),c:v('#poC').toUpperCase(),st:v('#poS')||null,u:v('#poU')||null};
+ const r=await sb.rpc('admin_popup_add',args);
+ if(r.error||r.data!=='ok'){alert(r.data==='date'?'Vérifie les dates : « Du » puis « Au », à venir.':r.data==='code'?'Ce code n’existe pas, est désactivé ou expiré.':r.data==='invalide'?'Écris un titre d’au moins 2 lettres.':'Échec : '+(r.error?r.error.message:r.data));return}
+ ['#poT','#poB','#poD','#poC','#poS','#poU'].forEach(x=>$(x).value='');popups()}
 async function publish(t){
  if(!confirm(t?'Publier cette annonce à tous les commerçants ?\n\n'+t:'Retirer l’annonce ?'))return;
  const r=await sb.rpc('admin_announce',{t});
@@ -193,7 +208,9 @@ async function promos(){
  if(!r.data.length)box.append(el('div','mu','Aucun code.'));
  r.data.forEach(p=>{const d=el('div','r');
   d.append(el('div',null,p.code+' · '+(p.kind==='percent'?'−'+p.value+' %':p.value+' jours Pro')),el('div','mu',p.used+' / '+p.max_uses+' utilisation(s)'+(p.expires?' · jusqu’au '+day(p.expires):'')+(p.active?'':' · désactivé')));
-  const b=el('button','s',p.active?'Désactiver':'Réactiver');b.onclick=async()=>{b.disabled=true;await sb.rpc('admin_promo_toggle',{c:p.code,en:!p.active});promos()};d.append(b);box.append(d)})}
+  const b=el('button','s',p.active?'Désactiver':'Réactiver');b.onclick=async()=>{b.disabled=true;await sb.rpc('admin_promo_toggle',{c:p.code,en:!p.active});promos()};
+  const x=el('button','s','Supprimer');x.type='button';x.onclick=async()=>{if(!confirm('Supprimer définitivement le code '+p.code+' ?'))return;x.disabled=true;const r=await sb.rpc('admin_promo_delete',{c:p.code});
+   if(r.error||r.data!=='ok')alert(r.error?'Lance chat-annonce.sql pour activer la suppression.':r.data==='utilise'?'Ce code a déjà été utilisé : désactive-le pour garder l’historique.':'Échec : '+r.data);promos()};d.append(b,x);box.append(d)})}
 $('#padd').onclick=async()=>{
  const c=$('#pc').value.trim().toUpperCase(),k=$('#pk').value,v=Number($('#pv').value),mx=Number($('#pm').value),ex=$('#pe').value||null;
  if(!/^[A-Z0-9]{3,20}$/.test(c)||!Number.isInteger(v)||v<1||v>90||!Number.isInteger(mx)||mx<1){alert('Code : 3 à 20 lettres ou chiffres. Valeur : 1 à 90. Utilisations : au moins 1.');return}
@@ -227,7 +244,7 @@ $('#alerts').onclick=async()=>{const btn=$('#alerts');btn.disabled=true;
   if(t.error||!t.data||!t.data.sent)throw new Error('mets à jour la fonction notify-sale');
   alert('Alertes activées.')
  }catch(e){alert('Échec : '+e.message)}finally{btn.disabled=false}};
-$('#q').oninput=shops;$('#reload').onclick=load;$('#qp').oninput=pays;$('#annGo').onclick=()=>{const t=$('#ann').value.trim();if(t.length<3){alert('Écris ton message.');return}publish(t)};$('#annOff').onclick=()=>publish('');$('#adGo').onclick=addAd;
+$('#q').oninput=shops;$('#reload').onclick=load;$('#qp').oninput=pays;$('#annGo').onclick=()=>{const t=$('#ann').value.trim();if(t.length<3){alert('Écris ton message.');return}publish(t)};$('#annOff').onclick=()=>publish('');$('#adGo').onclick=addAd;$('#poGo').onclick=addPopup;
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>tab(b.dataset.t));
 $('#out').onclick=async()=>{await sb.auth.signOut();show('login')};
 $('#login').onsubmit=async e=>{e.preventDefault();const r=await sb.auth.signInWithPassword({email:$('#mail').value.trim(),password:$('#pass').value});$('#pass').value='';if(r.error){show('login','E-mail ou mot de passe incorrect.');return}load()};

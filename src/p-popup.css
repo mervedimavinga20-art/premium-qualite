@@ -1,0 +1,14 @@
+/* Annonce plein écran */
+#popOv{position:fixed;inset:0;z-index:170;display:none;place-items:center;padding:20px;background:rgba(10,8,30,.78);overflow:auto}
+#popOv.on{display:grid}
+.popCard{position:relative;width:100%;max-width:330px;margin:40px 0;text-align:center;animation:popIn .45s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes popIn{from{transform:scale(.6);opacity:0}}
+.popBody{background:linear-gradient(165deg,#f0364c,#b30f2c);border:5px solid #ffcf4a;border-radius:30px;color:#fff;padding:44px 18px 40px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.popBody h2{margin:0;font-size:1.7rem;line-height:1.15;color:#fff3c4}
+.popBody strong{display:block;margin:12px 0 4px;padding:8px;border-radius:18px;background:#fff3d6;color:#c3112f;font-size:2.8rem;line-height:1.1;overflow-wrap:anywhere}
+.popBody p{margin:10px 0 4px;font-weight:700;overflow-wrap:anywhere}.popBody small{display:block;opacity:.85}
+.popCode{display:block;width:100%;margin-top:12px;border:2px dashed #ffcf4a;border-radius:14px;background:rgba(255,255,255,.12);color:#fff;padding:8px;font:inherit;cursor:pointer}.popCode b{display:block;font-size:1.3rem;letter-spacing:.08em}.popCode span{font-size:.75rem}
+.popGo{display:block;width:100%;margin-top:14px;border:0;border-radius:30px;background:linear-gradient(180deg,#ffe58a,#ffbf2e);color:#7a0a1d;font:inherit;font-weight:800;font-size:1.1rem;padding:14px;cursor:pointer}
+.popGift{position:absolute;left:50%;transform:translateX(-50%);width:96px;z-index:2;pointer-events:none}.popGift svg{display:block;width:100%}
+.popGift.top{top:-52px}.popGift.bottom{bottom:-30px;width:60px;left:14%}
+.popX{position:absolute;top:-34px;right:0;width:42px;height:42px;border:2px solid #fff;border-radius:50%;background:rgba(0,0,0,.35);color:#fff;font-size:1.1rem;z-index:3;cursor:pointer}
