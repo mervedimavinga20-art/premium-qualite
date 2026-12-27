@@ -101,3 +101,8 @@ main,body{padding-top:env(safe-area-inset-top)}
 #myReqs summary{margin-top:10px;color:var(--g);font-weight:700;cursor:pointer}
 /* publicité */
 #pubCard{display:flex;flex-direction:column;gap:3px;text-decoration:none;color:var(--tx);border:1px solid var(--g)}#pubCard[hidden]{display:none}#pubCard small{color:var(--mu);font-size:.66rem;text-transform:uppercase;letter-spacing:.1em}
+/* Caisse : les modes de paiement tiennent dans l'ecran ; aucune page ne glisse de cote */
+#cartCard .fg{grid-template-columns:minmax(0,1fr)}
+#posPayMode{display:flex;width:100%}
+#posPayMode button{flex:1;min-width:0;padding:10px 4px}
+html,body{overflow-x:clip}
