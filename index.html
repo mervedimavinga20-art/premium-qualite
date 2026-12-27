@@ -1213,7 +1213,10 @@ function chatSub(){try{if(CH.chan)sb.removeChannel(CH.chan)}catch(e){}CH.chan=nu
 function chatIn(m){if(!m||CH.msgs.some(x=>x.id===m.id))return;CH.msgs.push(m);if(state.view==='chat'){renderChat();chatSeen()}else if(m.email!==CL.email){CH.unread++;chatBadge();toast(t('chatNew',{n:String(m.email||'').split('@')[0],m:String(m.body).slice(0,40)}));buzz([20,40,20])}}
 async function chatSend(){const i=$('#chatIn'),b=i.value.trim();if(!b||!sb||!CL.shop)return;if(gated()){toast(t('chatLock'));return}i.value='';
  try{const r=await sb.from('messages').insert([{shop_id:CL.shop,email:CL.email,role:CL.role,body:b.slice(0,1000)}]).select('*');if(r.error)throw r.error;if(r.data&&r.data[0])chatIn(r.data[0])}catch(e){toast(t('chatErr'));i.value=b}}
-window.pqChat={ctx:()=>({sb,shop:CL.shop,email:CL.email,uid:cloudUser&&cloudUser.id,locked:gated(),free:lockedPrem(),msgs:CH.msgs}),toast,
+window.pqChat={name:()=>state.brand.name,
+ items:()=>allRows().filter(r=>r.desc).map(r=>({name:r.desc,price:money(r.price),stock:nf(rowStock(r)),uom:r.uom||'',img:r.img||''})),
+ send:async body=>{const r=await sb.from('messages').insert([{shop_id:CL.shop,email:CL.email,role:CL.role,body:String(body).slice(0,1000)}]).select('*');if(r.error)throw r.error;if(r.data&&r.data[0])chatIn(r.data[0])},
+ ctx:()=>({sb,shop:CL.shop,email:CL.email,uid:cloudUser&&cloudUser.id,locked:gated(),free:lockedPrem(),msgs:CH.msgs}),toast,
  photo:async(path,caption)=>{const r=await sb.from('messages').insert([{shop_id:CL.shop,email:CL.email,role:CL.role,body:(caption||'📷 Photo').slice(0,1000),image:path}]).select('*');if(r.error)throw r.error;if(r.data&&r.data[0])chatIn(r.data[0])}};
 function renderChat(){const L=$('#chatList');if(!L)return;if(!CH.msgs.length){L.innerHTML='<div class="empty">'+esc(t('chatEmpty'))+'</div>';return}
  let day='',who='';L.innerHTML=CH.msgs.map(m=>{const me=m.email===CL.email,x=new Date(m.at),d=x.toLocaleDateString(LOC(),{weekday:'long',day:'numeric',month:'long'}),first=d!==day||who!==m.email,sep=d!==day?'<div class="cday"><span>'+esc(d)+'</span></div>':'';day=d;who=m.email;const n=String(m.email||'').split('@')[0];

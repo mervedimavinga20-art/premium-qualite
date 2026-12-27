@@ -100,3 +100,64 @@ const r=q('#tabs [data-arg=resellers]');if(v==='v-clients'&&r)r.classList.remove
 if(v==='v-home')draw();if(v==='v-clients')cards()}
 new MutationObserver(tick).observe(q('#v-home').parentNode,{subtree:true,attributes:true,attributeFilter:['class']});setInterval(tick,800);tick();
 })();
+
+/* chat : en-tête, présence, « écrit », recherche et partage d'article (aucune table ajoutée) */
+(()=>{const q=s=>document.querySelector(s),view=q('#v-chat'),list=q('#chatList'),input=q('#chatIn');if(!view||!list||!input)return;
+const mk=(tag,id,cls)=>{const e=document.createElement(tag);if(id)e.id=id;if(cls)e.className=cls;return e};
+const C=()=>window.pqChat&&window.pqChat.ctx();
+const W={fr:{team:'Équipe',here:'Ici maintenant : {n}',alone:'Toi seul pour le moment',typing:'{n} écrit…',find:'Chercher un message',none:'Aucun message trouvé',share:'Partager un article',art:'Chercher un article',empty:'Aucun article',stock:'Stock : {n}',close:'Fermer',err:'Envoi impossible',send:'Envoyer'},
+en:{team:'Team',here:'Here now: {n}',alone:'Only you for now',typing:'{n} is typing…',find:'Search messages',none:'No message found',share:'Share an item',art:'Search an item',empty:'No item',stock:'Stock: {n}',close:'Close',err:'Could not send',send:'Send'},
+es:{team:'Equipo',here:'Aquí ahora: {n}',alone:'Solo tú por ahora',typing:'{n} está escribiendo…',find:'Buscar un mensaje',none:'No se encontró nada',share:'Compartir un artículo',art:'Buscar un artículo',empty:'Ningún artículo',stock:'Stock: {n}',close:'Cerrar',err:'No se pudo enviar',send:'Enviar'},
+pt:{team:'Equipa',here:'Aqui agora: {n}',alone:'Só tu por agora',typing:'{n} está a escrever…',find:'Procurar mensagem',none:'Nada encontrado',share:'Partilhar um artigo',art:'Procurar um artigo',empty:'Nenhum artigo',stock:'Stock: {n}',close:'Fechar',err:'Não foi possível enviar',send:'Enviar'}};
+const T=()=>W[(window.pqLang&&window.pqLang())||'fr']||W.fr;
+const SVG=d=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>';
+const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+/* en-tête */
+const head=mk('div','chHead'),av=mk('i','chAv'),box=mk('div','chWho'),title=mk('b'),sub=mk('small'),faces=mk('div','chFaces'),loupe=mk('button','chLoupe');
+loupe.type='button';loupe.innerHTML=SVG('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>');box.append(title,sub);head.append(av,box,faces,loupe);list.before(head);
+const find=mk('input','chFind'),nothing=mk('p','chNone');find.type='search';find.hidden=true;nothing.hidden=true;list.before(find,nothing);
+loupe.addEventListener('click',()=>{find.hidden=!find.hidden;if(find.hidden){find.value='';filter();list.scrollTop=list.scrollHeight}else find.focus()});
+function filter(){const v=norm(find.value.trim());list.classList.toggle('searching',!!v);let n=0;
+list.querySelectorAll('.cmsg').forEach(m=>{const p=m.querySelector('.cCard')||m.querySelector('p'),hit=!v||norm(p&&p.textContent).includes(v);m.hidden=!hit;if(hit)n++});nothing.hidden=!v||n>0;nothing.textContent=T().none}
+find.addEventListener('input',filter);
+/* présence : on ne diffuse que l'identifiant, les noms viennent de la base (réservée à l'équipe) */
+let room=null,roomShop='',here=[],ready=false,names={},namesAt=0,lastType=0;const typing={};
+async function loadNames(){const c=C();if(!c||!c.shop)return;namesAt=Date.now();try{const r=await c.sb.from('chat_reads').select('user_id,email').eq('shop_id',c.shop);(r.data||[]).forEach(x=>names[x.user_id]=String(x.email||'').split('@')[0]);paint()}catch(e){}}
+function nameOf(id){const c=C();if(names[id])return names[id];const m=c&&c.msgs.find(x=>x.user_id===id);return m?String(m.email||'').split('@')[0]:''}
+function paint(){const c=C(),t=T();if(!c)return;const shop=window.pqChat.name()||t.team;title.textContent=shop;av.textContent=shop.trim().charAt(0).toUpperCase();
+find.placeholder=t.find;loupe.setAttribute('aria-label',t.find);
+const others=here.filter(i=>i!==c.uid),known=others.map(nameOf).filter(Boolean);
+if(others.length>known.length&&Date.now()-namesAt>15000)loadNames();
+const w=Object.keys(typing).filter(i=>typing[i]>Date.now()).map(nameOf).filter(Boolean);
+sub.textContent=w.length?t.typing.replace('{n}',w.join(', ')):known.length?t.here.replace('{n}',known.join(', ')):t.alone;sub.classList.toggle('live',w.length>0);
+const key=known.join('|');if(faces.dataset.k!==key){faces.dataset.k=key;faces.textContent='';known.slice(0,3).forEach(n=>{const f=mk('i');f.textContent=n.charAt(0).toUpperCase();faces.append(f)})}}
+function leave(){if(room){const c=C();try{c.sb.removeChannel(room)}catch(e){}}room=null;roomShop='';here=[];ready=false}
+function join(){const c=C();if(!c||!c.sb||!c.shop||!c.uid||c.locked||document.hidden||!view.classList.contains('on')){leave();return}
+if(room&&roomShop===c.shop)return;leave();roomShop=c.shop;names={};loadNames();
+try{const ch=c.sb.channel('room-'+c.shop,{config:{presence:{key:c.uid}}});room=ch;
+ch.on('presence',{event:'sync'},()=>{here=Object.keys(ch.presenceState());paint()})
+.on('broadcast',{event:'typing'},m=>{const id=m&&m.payload&&m.payload.u;if(id&&id!==c.uid){typing[id]=Date.now()+3500;paint()}})
+.subscribe(s=>{if(s==='SUBSCRIBED'){ready=true;ch.track({})}})}catch(e){room=null}}
+input.addEventListener('input',()=>{const c=C();if(!room||!ready||!c||!input.value||Date.now()-lastType<2000)return;lastType=Date.now();try{room.send({type:'broadcast',event:'typing',payload:{u:c.uid}})}catch(e){}});
+/* partage d'un article : message texte « 📦 nom », affiché en carte */
+const share=mk('button','chShare');share.type='button';share.innerHTML=SVG('<path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/>');
+const clip=q('#cClip');if(clip){clip.innerHTML=SVG('<path d="M4 7h4l2-2h4l2 2h4v12H4z"/><circle cx="12" cy="13" r="3.5"/>');clip.before(share)}else input.before(share);
+input.parentNode.id='chBar';
+const sheet=mk('div','chPick'),panel=mk('div'),h=mk('b'),search=mk('input'),rows=mk('div',null,'chRows'),close=mk('button',null,'btn sm g2');
+search.type='search';close.type='button';panel.append(h,search,rows,close);sheet.append(panel);document.body.append(sheet);
+const hide=()=>sheet.classList.remove('on');close.addEventListener('click',hide);sheet.addEventListener('click',e=>{if(e.target===sheet)hide()});
+function fill(){const v=norm(search.value.trim()),t=T();rows.textContent='';const items=window.pqChat.items().filter(i=>!v||norm(i.name).includes(v)).slice(0,40);
+if(!items.length){const p=mk('p',null,'mu');p.textContent=t.empty;rows.append(p);return}
+items.forEach(it=>{const b=mk('button',null,'chItem');b.type='button';b.append(thumb(it,it.name));const d=mk('span'),n=mk('b'),s=mk('small');n.textContent=it.name;s.textContent=it.price+' · '+t.stock.replace('{n}',it.stock+' '+it.uom);d.append(n,s);b.append(d);
+b.addEventListener('click',async()=>{hide();try{await window.pqChat.send('📦 '+it.name+'\n'+it.price+' · '+t.stock.replace('{n}',(it.stock+' '+it.uom).trim()))}catch(e){window.pqChat.toast(t.err)}});rows.append(b)})}
+function thumb(it,name){if(it&&it.img){const i=mk('img');i.alt='';i.loading='lazy';i.src=it.img;return i}const e=mk('em');e.textContent=String(name).charAt(0).toUpperCase();return e}
+search.addEventListener('input',fill);
+share.addEventListener('click',()=>{const c=C();if(!c||!c.shop)return;if(c.locked){const s=view.querySelector('[data-act=chatSend]');s&&s.click();return}const t=T();h.textContent=t.share;search.placeholder=t.art;close.textContent=t.close;search.value='';fill();sheet.classList.add('on')});
+function cards(){const items=window.pqChat?window.pqChat.items():[];list.querySelectorAll('.cmsg p').forEach(p=>{const x=p.textContent;if(!x.startsWith('📦 ')||x.indexOf('\n')<0)return;
+const [first,...rest]=x.split('\n'),name=first.slice(3).trim(),card=mk('div',null,'cCard'),d=mk('span'),n=mk('b'),s=mk('small');
+card.append(thumb(items.find(i=>i.name===name),name));n.textContent=name;s.textContent=rest.join(' ');d.append(n,s);card.append(d);p.replaceWith(card)})}
+new MutationObserver(m=>{if(!m.some(r=>[...r.addedNodes].some(n=>n.classList&&n.classList.contains('cmsg'))))return;cards();filter()}).observe(list,{childList:true});
+let shopSeen='';setInterval(()=>{const c=C();if(!c)return;if(shopSeen!==c.shop){shopSeen=c.shop;find.value='';find.hidden=true;hide();filter()}if(!view.classList.contains('on'))hide();
+const send=view.querySelector('[data-act=chatSend]');if(send)send.setAttribute('aria-label',T().send);join();if(view.classList.contains('on'))paint()},1000);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)leave();else join()});
+})();

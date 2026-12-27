@@ -7,7 +7,8 @@ input,select,textarea,td input:focus,.tabs,#lock,#okScr,#more div,#dash .box,#da
 #dash .bars i{background:var(--gd)}#dash .bars span:last-child i{background:var(--grad)}
 #dash .av i{border-color:var(--bg)}
 #chatList{background:#131129}
-#cClip{background:var(--p2)}
+#chBar #cClip,#chBar #chShare{background:var(--p2);color:var(--tx)}
+#v-chat #chatList{background:radial-gradient(rgba(141,132,255,.16) 1px,transparent 1.5px) 0 0/18px 18px,#131129}
 .sk{background:linear-gradient(90deg,var(--p2) 25%,var(--ln) 50%,var(--p2) 75%);background-size:200% 100%}
 .btn:not(.g2):not(.r),#dash .main{color:#fff}
 #gate input{background:none;border-bottom-color:var(--ln)}
