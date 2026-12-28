@@ -13,7 +13,7 @@ const go=mk('button','popGo',t.cta);go.type='button';go.addEventListener('click'
 card.append(x,gift('popGift top'),body,gift('popGift bottom'));ov.textContent='';ov.append(card);ov.classList.add('on')}
 async function tick(){const c=window.pqChat&&window.pqChat.ctx(),home=document.querySelector('#v-home.on');
 if(!c||!c.sb||!c.uid||!c.free||c.role!=='owner'){homeSince=0;hide();return}
-if(!home){homeSince=0;return}if(!homeSince)homeSince=Date.now();
+if(!home||document.querySelector('#adSplash')){homeSince=0;return}if(!homeSince)homeSince=Date.now();
 /* on laisse la formule se charger, et on ne recouvre pas une autre fenêtre */
 if(done===c.uid||asked||Date.now()-homeSince<5000||document.querySelector('.ov.on,#langOv.on,#gate.on'))return;
 asked=true;try{const r=await c.sb.from('popups').select('id,title,big,detail,code,starts,until').order('id',{ascending:false}).limit(1);if(r.error)return;
