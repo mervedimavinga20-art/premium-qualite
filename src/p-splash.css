@@ -13,3 +13,4 @@
 #adSplash .spCta{flex:none;display:block;margin-top:22px;border:0;border-radius:40px;padding:16px;background:#fff;color:#2a1f66;font:800 1rem var(--f);text-decoration:none;cursor:pointer}
 #adSplash .spFoot{flex:none;margin-top:12px;border:0;background:none;color:#fff;font:700 .8rem var(--f);opacity:.88;padding:4px}#adSplash .spFoot u{color:#ffd35c}
 #adSplash:focus{outline:none}
+#adSplash .spPro{flex:none;margin-top:14px;border:2px solid #ffc233;border-radius:18px;background:#0004;color:#fff;font:800 .95rem var(--f);padding:12px;cursor:pointer}#adSplash .spPro span{display:block;margin-top:4px;color:#ffd35c;font-size:.82rem}
