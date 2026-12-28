@@ -110,7 +110,6 @@ main,body{padding-top:env(safe-area-inset-top)}
 .rq .bdg{font-size:.68rem;font-weight:800;text-transform:uppercase;border-radius:8px;padding:2px 8px;background:#fff1d6;color:#a86a00}.rq .bdg.ok{background:#dcf8e8;color:#08834b}.rq .bdg.no{background:#ffe1e5;color:#c02a40}
 #myReqs summary{margin-top:10px;color:var(--g);font-weight:700;cursor:pointer}
 /* publicité */
-#pubCard{display:flex;flex-direction:column;gap:3px;text-decoration:none;color:var(--tx);border:1px solid var(--g)}#pubCard[hidden]{display:none}#pubCard small{color:var(--mu);font-size:.66rem;text-transform:uppercase;letter-spacing:.1em}
 /* Caisse : les modes de paiement tiennent dans l'ecran ; aucune page ne glisse de cote */
 #cartCard .fg{grid-template-columns:minmax(0,1fr)}
 #posPayMode{display:flex;width:100%}

@@ -1,5 +1,5 @@
 /* Publicité plein écran : comptes Gratuit, toutes les 45 minutes d'utilisation, 5 secondes, « Passer » à tout moment. */
-(()=>{const SECONDS=5,EVERY=45*60,KEY='pq-adtime';
+(()=>{const SECONDS=5,EVERY=60,KEY='pq-adtime';
 const W={fr:{ad:'Publicité',skip:'Passer',wa:'Voir sur WhatsApp',see:'Voir l’offre',no:'Passez à l’abonnement Pro : sans publicité.',h:'Passez à l’abonnement Pro',p:'Sans publicité, avec équipe, chat et catalogue en ligne. Dès {a} par mois.',cta:'Voir l’offre Pro',you:'Tu utilises l’offre gratuite'},
 en:{ad:'Advertisement',skip:'Skip',wa:'Open WhatsApp',see:'See the offer',no:'Upgrade to Pro: no ads.',h:'Upgrade to Pro',p:'No ads, plus team, chat and online catalogue. From {a} a month.',cta:'See the Pro plan',you:'You are on the free plan'},
 es:{ad:'Publicidad',skip:'Saltar',wa:'Ver en WhatsApp',see:'Ver la oferta',no:'Pásate a Pro: sin publicidad.',h:'Pásate a Pro',p:'Sin publicidad, con equipo, chat y catálogo en línea. Desde {a} al mes.',cta:'Ver el plan Pro',you:'Usas el plan gratis'},
