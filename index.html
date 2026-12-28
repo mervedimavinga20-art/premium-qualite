@@ -141,7 +141,7 @@ body.role-seller #planLine,body.role-seller #team,body.role-seller #accIn [data-
 <link rel="stylesheet" href="src/w-settings.css">
 <link rel="stylesheet" href="src/x-pro.css">
 <link rel="stylesheet" href="src/x-chat.css">
-<link rel="stylesheet" href="src/p-popup.css">
+<link rel="stylesheet" href="src/p-popup.css"><link rel="stylesheet" href="src/p-splash.css">
 <link rel="stylesheet" href="src/z-dark.css">
 <link rel="stylesheet" href="src/x-look.css">
 </head>
@@ -1026,7 +1026,7 @@ const isPaid=()=>(PLN.plan==='premium'||PLN.plan==='basic')&&PLN.until&&new Date
 const PRICES={basic:{1:10000,3:27000,12:100000},premium:{1:20000,3:54000,12:200000}};
 const price=(pl,m)=>num(PLN.cfg['price_'+(pl==='basic'?'basic':'pro')+'_'+m])||PRICES[pl][m];
 const fc=n=>Math.round(num(n)).toLocaleString(LOC())+' FC';
-async function loadPlan(){if(!sb||!cloudUser||!CL.shop)return;try{const pi=await sb.rpc('plan_info',{s:CL.shop});if(pi.data&&pi.data.plan){PLN.plan=pi.data.plan;PLN.until=pi.data.until}else{const r=await sb.from('shops').select('plan,plan_until').eq('id',CL.shop).single();if(r.data){PLN.plan=r.data.plan;PLN.until=r.data.plan_until}}const c=await sb.from('app_config').select('key,value');(c.data||[]).forEach(x=>PLN.cfg[x.key]=x.value);const a=await sb.rpc('is_admin');PLN.admin=a.data===true;const q=await sb.from('payment_requests').select('*').order('created_at',{ascending:false}).limit(60);PLN.reqs=q.data||[]}catch(e){}updCloudUI();renderCatalog();renderForecast(); chatFab();if(!CH.chan||!CH.msgs.length)chatLoad();if(state.view==='premium')renderPremium()}
+async function loadPlan(){if(!sb||!cloudUser||!CL.shop)return;try{const pi=await sb.rpc('plan_info',{s:CL.shop});if(pi.data&&pi.data.plan){PLN.plan=pi.data.plan;PLN.until=pi.data.until;PLN.ok=CL.shop}else{const r=await sb.from('shops').select('plan,plan_until').eq('id',CL.shop).single();if(r.data){PLN.plan=r.data.plan;PLN.until=r.data.plan_until;PLN.ok=CL.shop}}const c=await sb.from('app_config').select('key,value');(c.data||[]).forEach(x=>PLN.cfg[x.key]=x.value);const a=await sb.rpc('is_admin');PLN.admin=a.data===true;const q=await sb.from('payment_requests').select('*').order('created_at',{ascending:false}).limit(60);PLN.reqs=q.data||[]}catch(e){}updCloudUI();renderCatalog();renderForecast(); chatFab();if(!CH.chan||!CH.msgs.length)chatLoad();if(state.view==='premium')renderPremium()}
 function planText(){if(!CL.shop)return t('planFree');if(isPrem()&&new Date(PLN.until).getFullYear()>=2099)return t('planLife');if(isPaid())return t(isPrem()?'planPrem':'planBasic',{d:new Date(PLN.until).toLocaleDateString(LOC())});return PLN.plan!=='free'?t('planExp'):t('planFree')}
 const usd=n=>'$'+(Math.round(n*100)/100).toLocaleString(LOC(),{maximumFractionDigits:2});
 const PW=[['pos',1],['box',2],['inf',3],['cli',4],['team',5],['chat',6],['log',7],['shop',8],['glob',9],['bell',10],['box',11]];
@@ -1294,7 +1294,7 @@ async function chatSend(){const i=$('#chatIn'),b=i.value.trim();if(!b||!sb||!CL.
 window.pqChat={name:()=>state.brand.name,reply:id=>{CH.reply=id},render:()=>renderChat(),
  items:()=>allRows().filter(r=>r.desc).map(r=>({name:r.desc,price:money(r.price),stock:nf(rowStock(r)),uom:r.uom||'',img:r.img||''})),
  send:async(body,extra)=>{const r=await sb.from('messages').insert([{shop_id:CL.shop,email:CL.email,role:CL.role,body:String(body).slice(0,1000),...chRep(),...extra}]).select('*');if(r.error)throw r.error;chDone();if(r.data&&r.data[0])chatIn(r.data[0])},
- ctx:()=>({sb,shop:CL.shop,email:CL.email,uid:cloudUser&&cloudUser.id,role:CL.role,locked:gated(),free:lockedPrem(),msgs:CH.msgs}),toast,
+ ctx:()=>({sb,shop:CL.shop,email:CL.email,uid:cloudUser&&cloudUser.id,role:CL.role,locked:gated(),free:lockedPrem(),planOk:!!CL.shop&&PLN.ok===CL.shop,msgs:CH.msgs}),toast,
  photo:async(path,caption)=>{const r=await sb.from('messages').insert([{shop_id:CL.shop,email:CL.email,role:CL.role,body:(caption||'📷 Photo').slice(0,1000),image:path,...chRep()}]).select('*');if(r.error)throw r.error;chDone();if(r.data&&r.data[0])chatIn(r.data[0])}};
 function renderChat(){const L=$('#chatList');if(!L)return;if(!CH.msgs.length){L.innerHTML='<div class="empty">'+esc(t('chatEmpty'))+'</div>';return}
  let day='',who='';L.innerHTML=CH.msgs.map(m=>{const me=m.email===CL.email,x=new Date(m.at),d=x.toLocaleDateString(LOC(),{weekday:'long',day:'numeric',month:'long'}),first=d!==day||who!==m.email,sep=d!==day?'<div class="cday"><span>'+esc(d)+'</span></div>':'';day=d;who=m.email;const n=String(m.email||'').split('@')[0];
@@ -1589,4 +1589,4 @@ $('#posClient').addEventListener('change',renderPos);document.addEventListener('
 document.addEventListener('click',e=>{if(e.target.closest('.btn,#tabs button,.seg button'))buzz(8)});
 })();
 </script><script src="src/s-motion.js"></script><script src="src/u-anim.js"></script><script src="src/v-gate.js"></script><script src="src/w-settings.js"></script><script src="src/x-pro.js"></script><script src="src/x-chat.js"></script><script src="src/p-popup.js"></script><script src="src/x-look.js"></script>
-<script src="src/y-notif.js"></script><script src="src/p-parrain.js"></script><script src="src/p-annonce.js"></script><script src="src/p-pub.js"></script></body></html>
+<script src="src/y-notif.js"></script><script src="src/p-parrain.js"></script><script src="src/p-annonce.js"></script><script src="src/p-pub.js"></script><script src="src/p-splash.js"></script></body></html>
