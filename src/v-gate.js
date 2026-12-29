@@ -7,7 +7,7 @@ const g=document.createElement('div');g.id='gate';
 g.innerHTML='<div class="gh"><svg class="gw" viewBox="0 0 400 260" preserveAspectRatio="none"><defs><linearGradient id="gwg"><stop offset="0" stop-color="#6fb0ff"/><stop offset="1" stop-color="#d678ee"/></linearGradient></defs>'+[0,-24,-48,-74].map((d,i)=>layer(d,i)).join('')+'</svg>'+
 '<div class="gbrand"><img src="icon-192.png" alt="">Kin Brute</div><button type="button" id="gBack" hidden></button><button id="gLang" type="button"></button><h1></h1><p></p></div>'+
 '<form id="gF"><label for="gMail"></label><input id="gMail" type="email" autocomplete="username" inputmode="email" required><label for="gPass"></label><input id="gPass" type="password" autocomplete="current-password" minlength="6" required>'+
-'<div id="gConf" hidden><label for="gPass2"></label><input id="gPass2" type="password" autocomplete="new-password" minlength="6"><label class="gok"><input type="checkbox" id="gOk"><span></span></label><a class="glg" href="legal.html#conditions" target="_blank" rel="noopener"></a></div><button class="link" id="gForgot" type="button"></button><button class="btn" id="gIn" type="submit"></button><div class="gsw"><span></span><button class="link" id="gUp" type="button"></button></div><a class="gmk" href="marche.html">🛍️ Je suis client : voir les boutiques</a></form>'+
+'<div id="gConf" hidden><label for="gPass2"></label><input id="gPass2" type="password" autocomplete="new-password" minlength="6"><label class="gok"><input type="checkbox" id="gOk"><span></span></label><a class="glg" href="legal.html#conditions" target="_blank" rel="noopener"></a></div><button class="link" id="gForgot" type="button"></button><button class="btn" id="gIn" type="submit"></button><div class="gsw"><span></span><button class="link" id="gUp" type="button"></button></div><a class="gmk" href="marche.html" id="gClient">🛍️ Je suis client</a></form>'+
 '<form id="gShopF" hidden><label for="gShop"></label><input id="gShop" maxlength="60" required><button class="btn" id="gMake" type="submit"></button><p class="mu" id="gHint"></p><button class="link" id="gSkip" type="button"></button></form>';
 document.body.append(g);
 /* textes repris de l'application : suivent la langue choisie */
@@ -43,4 +43,11 @@ new MutationObserver(labels).observe(q('#bLang').parentNode,{subtree:true,childL
 new MutationObserver(labels).observe(out,{subtree:true,childList:true,characterData:true});
 labels();check();setInterval(check,1000);
 g.querySelector('.gh').classList.add('go');
+/* premier lancement : commerçant ou client ? */
+const role=v=>{try{v===undefined||localStorage.setItem('kb-role',v);return localStorage.getItem('kb-role')}catch(e){return v||'shop'}};
+q('#gClient').addEventListener('click',()=>role('client'));
+if(!role()&&!known()){const r=document.createElement('div');r.id='roleOv';r.innerHTML='<img src="icon-192.png" alt=""><h1>Bienvenue sur Kin Brute</h1><p>Qui êtes-vous ?</p>'+
+'<button type="button" data-r="client"><em>🛍️</em><span><b>Je suis client</b><small>Voir les boutiques, discuter et commander. Sans compte.</small></span></button>'+
+'<button type="button" data-r="shop"><em>🏪</em><span><b>Je suis commerçant</b><small>Gérer ma boutique, mes ventes et mes clients.</small></span></button>';
+document.body.append(r);r.addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;role(b.dataset.r);if(b.dataset.r==='client')location.href='marche.html';else r.remove()})}
 })();

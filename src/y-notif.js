@@ -12,7 +12,7 @@ let on=false,busy=false,synced='';
 const sub=async()=>{const r=await navigator.serviceWorker.ready;return r.pushManager.getSubscription()};
 const bytes=s=>Uint8Array.from(atob((s+'='.repeat((4-s.length%4)%4)).replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
 const save=async(c,s)=>{const j=s.toJSON(),r=await c.sb.rpc('save_push',{s:c.shop,e:j.endpoint,k:j.keys.p256dh,a:j.keys.auth});if(r.error)throw r.error;return r.data};
-async function toggle(){const c=C();if(!c||busy)return;if(!supported){say(T().no);return}if(c.locked){say(T().pre);return}busy=true;
+async function toggle(){const c=C();if(!c||busy)return;if(!supported){say(T().no);return}busy=true;
 try{let s=await sub();
 if(on&&s){await c.sb.rpc('drop_push',{e:s.endpoint});await s.unsubscribe();on=false;say(T().stop)}
 else{if(await Notification.requestPermission()!=='granted'){say(T().deny);busy=false;return}

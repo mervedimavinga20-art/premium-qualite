@@ -8,3 +8,10 @@
 #ordOv .oc .mu{font-size:.85rem}#ordOv .tg{font-size:.72rem;font-weight:800;border-radius:999px;padding:3px 10px;background:var(--p2);float:right}
 #ordOv .tg.new{background:#ffedc2;color:#7a5200}
 #mkBox label{display:flex;align-items:center;gap:8px;margin:8px 0;font-weight:700}#mkBox input[type=checkbox]{width:auto}
+#ordOv .row1{display:block;width:100%;text-align:left;border:0;font:inherit;color:inherit}
+#ordOv .cms{display:flex;flex-direction:column;gap:8px;max-width:700px;margin:0 auto;padding-bottom:80px}
+#ordOv .cb{max-width:80%;align-self:flex-start;background:var(--p);border-radius:18px;padding:10px 13px;white-space:pre-wrap;word-break:break-word}
+#ordOv .cb.me{align-self:flex-end;background:linear-gradient(135deg,#4a3fe0,#7a48e6);color:#fff}#ordOv .cb img{display:block;width:100%;max-width:220px;border-radius:12px}#ordOv .cb small{display:block;text-align:right;opacity:.6;font-size:.65rem}
+#ordOv .cf{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;padding:10px;background:var(--bg);align-items:center}
+#ordOv .cf input[type=text]{flex:1;min-width:0;margin:0;border-radius:99px;padding:13px}
+#ordOv .cf label,#ordOv .cf button{width:46px;height:46px;flex:none;margin:0;border:0;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--p2);font-size:1.2rem}#ordOv .cf button{background:var(--g);color:#fff}
