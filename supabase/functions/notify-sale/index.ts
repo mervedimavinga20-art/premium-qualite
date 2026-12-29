@@ -77,6 +77,13 @@ Deno.serve(async (req) => {
     const { data: subs } = await db.from("push_subs").select("*").eq("shop_id", b.shop)
       .in("user_id", (owners ?? []).map((o) => o.user_id));
     const money = (v: number) => (b.currency === "$" ? `$${v}` : `${v} FC`);
+    // commande passée par un client sur le Marché
+    if (b.action === "order") {
+      return out({ sent: await send(c, subs ?? [], {
+        title: `📦 Nouvelle commande : ${money(b.total)}`,
+        body: `${String(b.name ?? "").slice(0, 40)} · ${b.n} article(s). Ouvrir pour répondre.`,
+      }) });
+    }
     const title = b.n > 1 ? `🛒 ${b.n} ventes : ${money(b.total)}` : `🛒 Nouvelle vente : ${money(b.total)}`;
     const body = (b.n > 1 ? "Ouvrir pour voir le détail" : `${b.qty} × ${b.item ?? "article"}`) + (b.by ? `, par ${b.by}` : "");
     return out({ sent: await send(c, subs ?? [], { title, body }) });

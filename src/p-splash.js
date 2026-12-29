@@ -11,7 +11,7 @@ house:'<svg viewBox="0 0 320 260" aria-hidden="true"><ellipse cx="160" cy="240" 
 /* heure de la dernière publicité : 0 au lancement, donc la première s'affiche tout de suite */
 let shownAt=0,wait=0,busy=false;
 /* on ne coupe jamais une vente, une saisie, le chat ou une fenêtre ouverte */
-const occupied=()=>{const f=document.activeElement;return!!(document.querySelector('#adSplash,.ov.on,#langOv.on,#gate.on,#popOv.on,#splash,#cart .ct-it,#v-chat.on')||(f&&/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName)))};
+const occupied=()=>{const f=document.activeElement;return!!(document.querySelector('#adSplash,.ov.on,#langOv.on,#gate.on,#popOv.on,#splash,#cart .ct-it,#v-chat.on,#ordOv.on')||(f&&/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName)))};
 function show(ad,c,price){const t=T(),ov=mk('div',ad?'':'house'),top=mk('div','spTop'),skip=mk('button','spSkip'),ring=mk('span','spRing'),n=mk('i',null,SECONDS),art=mk('div','spArt');let left=SECONDS,timer=0;
 ov.id='adSplash';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label',ad?t.ad:'Kin Brute');
 const close=()=>{clearInterval(timer);document.removeEventListener('keydown',esc);ov.remove()},esc=e=>{if(e.key==='Escape')close()};

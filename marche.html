@@ -1,0 +1,98 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://cjrgqnbqeslrcdluasll.supabase.co; connect-src 'self' https://cjrgqnbqeslrcdluasll.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kin Brute Marché</title><meta name="theme-color" content="#140f63">
+<style>@font-face{font-family:'Jakarta';src:url(fonts/jakarta.woff2) format('woff2');font-weight:200 800;font-display:swap}
+:root{--bg:#f5f6fc;--p:#fff;--ln:#e7e8f5;--g:#4a3fe0;--soft:#eeedfc;--tx:#1b1748;--mu:#6b7091}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1020;--p:#181b31;--ln:#2a2e4a;--g:#8d83ff;--soft:#242746;--tx:#eef0ff;--mu:#9a9fc4}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px 'Jakarta',system-ui,sans-serif;padding:0 14px 40px}
+header{margin:14px 0 4px;padding:26px 20px;border-radius:22px;color:#fff;background:linear-gradient(135deg,#140f63,#4a3fe0 60%,#9a55e8)}h1{margin:0;font-size:1.7rem;font-weight:800;overflow-wrap:anywhere}header .mu{color:#dcd9ff}.mu{color:var(--mu);font-size:.82rem}
+input{width:100%;padding:14px 16px;border-radius:16px;border:1px solid var(--ln);background:var(--p);color:var(--tx);font:inherit;margin:12px 0 8px}input:focus{outline:2px solid var(--g)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px}.chip{flex:none;padding:8px 16px;border-radius:999px;border:0;background:var(--soft);color:var(--tx);font:700 .85rem 'Jakarta',system-ui,sans-serif}.chip.on{background:var(--g);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:12px}.it{background:var(--p);border-radius:20px;padding:10px;display:flex;flex-direction:column;gap:6px;box-shadow:0 8px 22px rgba(40,30,120,.08)}
+.ph{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:14px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:2rem;font-weight:800;color:var(--g);cursor:zoom-in}.nm{font-weight:700;overflow-wrap:anywhere}
+#zoom{display:none;position:fixed;inset:0;background:rgba(10,8,40,.93);z-index:9;align-items:center;justify-content:center;padding:16px}#zoom img{max-width:100%;max-height:100%;border-radius:16px}
+.pr{color:var(--g);font-weight:800;font-size:1.15rem}.bd{font-size:.7rem;font-weight:800;padding:3px 10px;border-radius:999px;align-self:flex-start}.ok{background:#dcf8e8;color:#08834b}.no{background:#ffe1e5;color:#c02a40}
+a.b{margin-top:auto;text-align:center;text-decoration:none;color:#fff;background:linear-gradient(135deg,#4a3fe0,#8a4ee8);font-weight:800;padding:12px;border-radius:14px;font-size:.9rem}a.b.off{pointer-events:none;background:var(--soft);color:var(--mu)}
+.msg{text-align:center;padding:60px 0;color:var(--mu)}footer{text-align:center;margin-top:28px;color:var(--mu);font-size:.72rem;letter-spacing:.12em}
+.top{display:flex;align-items:center;gap:10px}.back{border:0;background:rgba(255,255,255,.18);color:#fff;border-radius:12px;width:38px;height:38px;font-size:1.3rem;flex:none}
+header h1{flex:1}header .b2{border:0;background:#fff;color:#2a1f9e;font:800 .8rem 'Jakarta',system-ui,sans-serif;padding:9px 12px;border-radius:999px;flex:none}
+.sh{display:block;width:100%;text-align:left;border:0;background:var(--p);color:var(--tx);font:inherit;border-radius:20px;padding:14px;margin-bottom:12px;box-shadow:0 8px 22px rgba(40,30,120,.08)}
+.sh .r{display:flex;align-items:center;gap:12px}.av{width:48px;height:48px;border-radius:16px;background:linear-gradient(135deg,#4a3fe0,#8a4ee8);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.3rem;flex:none}
+.sh .ims{display:flex;gap:8px;margin-top:10px}.sh .ims img{width:31%;aspect-ratio:1/1;object-fit:cover;border-radius:12px}
+.add{margin-top:auto;border:0;color:#fff;background:linear-gradient(135deg,#4a3fe0,#8a4ee8);font:800 .9rem 'Jakarta',system-ui,sans-serif;padding:12px;border-radius:14px}.add:disabled{background:var(--soft);color:var(--mu)}
+.qt{display:flex;align-items:center;justify-content:space-between;margin-top:auto}.qt button,.ln button{width:40px;height:40px;border:0;border-radius:13px;background:var(--soft);color:var(--tx);font-size:1.3rem;font-weight:800}
+.bar{position:fixed;left:14px;right:14px;bottom:14px;max-width:560px;margin:auto;border:0;border-radius:18px;padding:16px;color:#fff;background:linear-gradient(135deg,#140f63,#4a3fe0);font:800 1rem 'Jakarta',system-ui,sans-serif;box-shadow:0 10px 30px rgba(30,20,110,.35);z-index:5}
+.box{background:var(--p);border-radius:20px;padding:14px;margin-top:12px}.ln{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--ln)}.ln .nm{flex:1}
+label{display:block;font-size:.8rem;font-weight:700;color:var(--mu);margin-top:10px}.box input,.box textarea{width:100%;margin:5px 0 0;background:var(--bg);padding:13px;border-radius:14px;border:1px solid var(--ln);color:var(--tx);font:inherit}
+.seg{display:flex;gap:8px;margin-top:8px}.seg button{flex:1;border:0;border-radius:14px;padding:12px;background:var(--soft);color:var(--tx);font:800 .9rem 'Jakarta',system-ui,sans-serif}.seg button.on{background:var(--g);color:#fff}
+.go{width:100%;margin-top:14px;padding:15px}.err{color:#c02a40;font-weight:700;margin-top:10px;text-align:center}
+.st{display:flex;gap:4px;margin:10px 0 4px}.st i{flex:1;height:6px;border-radius:9px;background:var(--soft)}.st i.on{background:var(--g)}
+.wa{display:inline-block;margin-top:10px;text-decoration:none;font-weight:800;color:var(--g)}.link{border:0;background:none;color:#c02a40;font:700 .85rem 'Jakarta',system-ui,sans-serif;float:right;margin-top:10px}
+main{max-width:900px;margin:auto;padding-bottom:70px}
+</style></head><body><main id="app"></main>
+
+<script src="supabase.min.js" onerror="var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js';document.head.appendChild(s)"></script>
+<script>
+/* Kin Brute Marché : espace des clients (sans compte). Les prix sont revérifiés par le serveur. */
+var app=document.getElementById('app'),sb=null,shop=null,list=null,q='',cat='',err='',mode='pickup',busy=false,orders=null,seq=0;
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function get(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
+function put(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var tokens=get('kbm-orders',[]),cart=get('kbm-cart',{}),me=get('kbm-me',{n:'',p:'',a:''});
+function money(n,cu){var s=(Math.round(n*100)/100).toLocaleString('fr');return cu==='$'?'$'+s:s+' '+(cu||'FC')}
+function wa(p){p=String(p||'').replace(/\D/g,'');if(p.charAt(0)==='0')p='243'+p.slice(1);return p}
+function head(t,sub,back){return '<header><div class="top">'+(back!==undefined?'<button class="back" data-go="'+back+'" aria-label="Retour">‹</button>':'')+'<h1>'+esc(t)+'</h1>'+(tokens.length&&location.hash!=='#cmd'?'<button class="b2" data-go="cmd">Mes commandes</button>':'')+'</div><div class="mu">'+esc(sub)+'</div></header>'}
+function msg(t){return '<div class="msg">'+esc(t)+'</div>'}
+var OFF='Connexion impossible. Vérifiez internet puis réessayez.';
+async function rpc(n,a){var r=await sb.rpc(n,a);if(r.error)throw r.error;return r.data}
+/* panier de la boutique ouverte */
+function lines(){if(!shop)return[];var c=cart[shop.sl]||{};return shop.it.filter(function(x){return c[x.n]&&x.s}).map(function(x){return{n:x.n,p:x.p,q:c[x.n]}})}
+function total(){return lines().reduce(function(s,l){return s+l.p*l.q},0)}
+function setQ(n,d){var c=cart[shop.sl]||(cart[shop.sl]={});c[n]=Math.max(0,Math.min(999,(c[n]||0)+d));if(!c[n])delete c[n];put('kbm-cart',cart)}
+/* vues */
+function vList(){var h=head('Kin Brute Marché','Les boutiques de Kinshasa, commandez depuis votre téléphone')+'<input id="q" type="search" placeholder="Boutique, article ou commune" value="'+esc(q)+'" autocomplete="off"><div id="res">'+results()+'</div>';app.innerHTML=h}
+function results(){if(list===null)return msg(err||'Chargement…');if(!list.length)return msg(q?'Aucun résultat.':'Aucune boutique pour le moment.');
+ return list.map(function(s){return '<button class="sh" data-go="s='+esc(s.sl)+'"><div class="r"><div class="av">'+esc((s.n||'?').charAt(0).toUpperCase())+'</div><div><div class="nm">'+esc(s.n)+'</div><div class="mu">'+esc((s.a?s.a+' · ':'')+s.k+' article(s)'+(s.d?' · Livraison possible':' · Retrait'))+'</div></div></div>'+((s.im||[]).length?'<div class="ims">'+s.im.map(function(i){return'<img loading="lazy" alt="" src="'+esc(i)+'">'}).join('')+'</div>':'')+'</button>'}).join('')}
+async function loadList(){var n=++seq;err='';try{var d=await rpc('market_list',{q:q});if(n!==seq)return;list=d||[]}catch(e){if(n!==seq)return;list=null;err=OFF}var r=document.getElementById('res');if(r)r.innerHTML=results()}
+function card(x){var c=(cart[shop.sl]||{})[x.n]||0;return '<div class="it">'+(x.i?'<img class="ph" style="cursor:default" loading="lazy" src="'+esc(x.i)+'" alt="'+esc(x.n)+'">':'<div class="ph" style="cursor:default">'+esc((x.n||'?').charAt(0).toUpperCase())+'</div>')+'<div class="nm">'+esc(x.n)+'</div><div class="pr">'+esc(money(x.p,shop.cu))+(x.u?' <span class="mu">/ '+esc(x.u)+'</span>':'')+'</div>'+
+ (!x.s?'<button class="add" disabled>Rupture</button>':c?'<div class="qt"><button data-q="-1" data-n="'+esc(x.n)+'">−</button><b>'+c+'</b><button data-q="1" data-n="'+esc(x.n)+'">+</button></div>':'<button class="add" data-q="1" data-n="'+esc(x.n)+'">Ajouter</button>')+'</div>'}
+function vShop(){var cs={};shop.it.forEach(function(x){if(x.c)cs[x.c]=1});var l=shop.it.filter(function(x){return!cat||x.c===cat}),n=lines().reduce(function(s,x){return s+x.q},0);
+ app.innerHTML=head(shop.n,(shop.a?shop.a+' · ':'')+(shop.d?'Livraison ou retrait':'Retrait en boutique'),'')+(shop.ph?'<a class="wa" target="_blank" rel="noopener" href="https://wa.me/'+wa(shop.ph)+'">Écrire à la boutique sur WhatsApp</a>':'')+
+ (Object.keys(cs).length?'<div class="chips" style="padding-top:12px">'+[''].concat(Object.keys(cs)).map(function(c){return'<button class="chip'+(c===cat?' on':'')+'" data-c="'+esc(c)+'">'+esc(c||'Tout')+'</button>'}).join('')+'</div>':'<div style="height:12px"></div>')+
+ '<div class="grid">'+l.map(card).join('')+'</div>'+(n?'<button class="bar" data-go="panier">Voir le panier ('+n+') · '+esc(money(total(),shop.cu))+'</button>':'')}
+function vCart(){var l=lines();if(!l.length){location.hash='s='+shop.sl;return}if(!shop.d)mode='pickup';
+ app.innerHTML=head('Votre commande',shop.n,'s='+esc(shop.sl))+'<div class="box">'+l.map(function(x){return'<div class="ln"><div class="nm">'+esc(x.n)+'<div class="mu">'+esc(money(x.p,shop.cu))+'</div></div><button data-q="-1" data-n="'+esc(x.n)+'">−</button><b>'+x.q+'</b><button data-q="1" data-n="'+esc(x.n)+'">+</button></div>'}).join('')+'<div class="ln" style="border:0"><div class="nm">Total</div><div class="pr">'+esc(money(total(),shop.cu))+'</div></div></div>'+
+ '<form class="box" id="f">'+(shop.d?'<div class="seg"><button type="button" data-m="pickup" class="'+(mode==='pickup'?'on':'')+'">Je passe chercher</button><button type="button" data-m="delivery" class="'+(mode==='delivery'?'on':'')+'">Livraison</button></div>':'')+
+ '<label for="fn">Votre nom</label><input id="fn" required minlength="2" maxlength="60" autocomplete="name" value="'+esc(me.n)+'"><label for="fp">Téléphone</label><input id="fp" required type="tel" maxlength="20" autocomplete="tel" placeholder="0990000000" value="'+esc(me.p)+'">'+
+ (mode==='delivery'?'<label for="fa">Adresse de livraison (commune, avenue, repère)</label><input id="fa" required minlength="4" maxlength="200" value="'+esc(me.a)+'">':'')+
+ '<label for="fc">Remarque (facultatif)</label><textarea id="fc" rows="2" maxlength="200"></textarea><button class="add go" id="send">Envoyer la commande</button><div class="err" id="er" role="alert">'+esc(err)+'</div><div class="mu" style="margin-top:8px">Vous payez à la remise. Votre nom et votre numéro sont transmis uniquement à cette boutique.</div></form>'}
+var ST={new:['Envoyée, en attente de la boutique',1],accepted:['Acceptée, en préparation',2],ready:['Prête',3],done:['Terminée',4],refused:['Refusée par la boutique',0],cancelled:['Annulée',0]};
+function vOrders(){var h=head('Mes commandes','Suivi en direct','');
+ if(!tokens.length)h+=msg('Aucune commande.');else if(orders===null)h+=msg(err||'Chargement…');else h+=orders.map(function(o){var s=ST[o.s]||['',0];return'<div class="box"><div class="nm">'+esc(o.shop)+'</div><div class="mu">'+esc(new Date(o.at).toLocaleString('fr'))+' · '+(o.m==='delivery'?'Livraison':'Retrait')+'</div><div class="st">'+[1,2,3,4].map(function(i){return'<i class="'+(i<=s[1]?'on':'')+'"></i>'}).join('')+'</div><b>'+esc(s[0])+'</b><div class="mu" style="margin-top:6px">'+o.it.map(function(x){return esc(x.q+' × '+x.n)}).join(', ')+'</div><div class="pr">'+esc(money(o.tot,o.cu))+'</div>'+(o.s==='new'?'<button class="link" data-x="'+esc(o.t)+'">Annuler</button>':'')+(o.ph?'<a class="wa" target="_blank" rel="noopener" href="https://wa.me/'+wa(o.ph)+'">Contacter la boutique</a>':'')+' <a class="wa" style="margin-left:12px" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent('Suivi de ma commande : '+location.origin+location.pathname+'?t='+o.t)+'">Garder le lien</a></div>'}).join('');
+ app.innerHTML=h}
+async function loadOrders(){if(!tokens.length)return;err='';try{orders=await rpc('track_orders',{tk:tokens})}catch(e){err=OFF}if(location.hash==='#cmd')vOrders()}
+async function route(){if(!sb){app.innerHTML=head('Kin Brute Marché','')+msg(err||'Chargement…');return}var h=location.hash.slice(1);
+ if(h==='cmd'){vOrders();loadOrders();return}
+ if(h==='panier'&&shop){vCart();return}
+ if(h.indexOf('s=')===0){var sl=h.slice(2);if(!shop||shop.sl!==sl){shop=null;cat='';app.innerHTML=head('…','')+msg('Chargement…');try{shop=await rpc('market_shop',{sl:sl})}catch(e){app.innerHTML=head('Kin Brute Marché','')+msg(OFF);return}if(location.hash.slice(1)!==h)return;if(!shop){app.innerHTML=head('Kin Brute Marché','')+msg('Boutique indisponible.')+'<div class="msg"><button class="chip on" data-go="">Voir les boutiques</button></div>';return}}vShop();window.scrollTo(0,0);return}
+ if(h==='panier'){location.hash='';return}
+ vList();loadList()}
+app.addEventListener('click',async function(e){var t=e.target.closest('button');if(!t)return;var d=t.dataset;
+ if(d.go!==undefined){err='';location.hash=d.go;if(!d.go)route()}
+ else if(d.c!==undefined){cat=d.c;vShop()}
+ else if(d.q){var y=window.scrollY;setQ(d.n,+d.q);location.hash==='#panier'?vCart():vShop();window.scrollTo(0,y)}
+ else if(d.m){keep();mode=d.m;vCart()}
+ else if(d.x&&confirm('Annuler cette commande ?')){try{await rpc('cancel_order',{tk:d.x})}catch(x){alert(OFF)}loadOrders()}});
+function keep(){var f=function(i){var x=document.getElementById(i);return x?x.value:null};if(f('fn')!==null){me.n=f('fn');me.p=f('fp');if(f('fa')!==null)me.a=f('fa');put('kbm-me',me)}}
+var E={boutique:'Cette boutique ne prend plus de commandes.',invalide:'Vérifiez le nom, le numéro et l’adresse.',limite:'Trop de commandes en peu de temps. Réessayez plus tard.',rupture:'Article en rupture : '};
+app.addEventListener('submit',async function(e){e.preventDefault();if(busy)return;keep();var b=document.getElementById('send'),er=document.getElementById('er');busy=true;b.disabled=true;er.textContent='';
+ try{var r=await rpc('place_order',{sl:shop.sl,nm:me.n,ph:me.p,ad:mode==='delivery'?me.a:'',md:mode,nt:document.getElementById('fc').value,lines:lines().map(function(x){return{n:x.n,q:x.q}})});
+  if(r.e){er.textContent=(E[r.e]||OFF)+(r.n||'');if(r.e==='rupture'){delete cart[shop.sl][r.n];shop=null}b.disabled=false}
+  else{tokens.unshift(r.t);tokens=tokens.slice(0,30);put('kbm-orders',tokens);delete cart[shop.sl];put('kbm-cart',cart);orders=null;err='';location.hash='cmd'}}
+ catch(x){er.textContent=OFF;b.disabled=false}busy=false});
+app.addEventListener('input',function(e){if(e.target.id==='q'){q=e.target.value.trim();clearTimeout(window.qt);window.qt=setTimeout(loadList,350)}});
+addEventListener('hashchange',function(){err='';route()});
+setInterval(function(){if(location.hash==='#cmd'&&!document.hidden&&sb)loadOrders()},20000);
+(async function(){route();try{for(var w=0;!window.supabase&&w<100;w++)await new Promise(function(r){setTimeout(r,100)});sb=window.supabase.createClient('https://cjrgqnbqeslrcdluasll.supabase.co','sb_publishable_yGbdvEskKhhbaqr2Iz1nKA_VgIZcGMz',{auth:{persistSession:false,storageKey:'kbm'}})}catch(e){err=OFF;route();return}
+ var t=new URLSearchParams(location.search).get('t');if(t&&/^[0-9a-f-]{36}$/i.test(t)){if(tokens.indexOf(t)<0){tokens.unshift(t);put('kbm-orders',tokens)}history.replaceState(null,'',location.pathname+'#cmd')}
+ route()})();
+</script></body></html>

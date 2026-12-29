@@ -27,7 +27,7 @@ async function refresh(){busy=true;box.classList.add('go','grab','ease');main.cl
  window.pqChat&&window.pqChat.toast(window.pqLang&&window.pqLang()==='en'?en:m)}
 /* pas d'actualisation dans le chat, les fenêtres ouvertes, les champs, ou une liste déjà défilée */
 function allowed(t){if(busy||window.scrollY>0||document.body.classList.contains('booting'))return false;
- if(document.querySelector('.ov.on,#langOv.on,#gate.on,#popOv.on,#adSplash,#splash,#v-chat.on'))return false;
+ if(document.querySelector('.ov.on,#langOv.on,#gate.on,#popOv.on,#adSplash,#splash,#ordOv.on,#v-chat.on'))return false;
  for(let e=t;e&&e!==document.body;e=e.parentElement){if((e===document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(e.tagName))||/^(HEADER|NAV)$/.test(e.tagName)||e.scrollTop>0||e.id==='dlg'||e.id==='lock'||e.id==='pwPager')return false}
  return true}
 addEventListener('touchstart',e=>{pulling=false;track=e.touches.length===1&&allowed(e.target);if(track){x0=e.touches[0].clientX;y0=e.touches[0].clientY}},{passive:true});

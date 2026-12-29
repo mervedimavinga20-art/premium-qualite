@@ -1,0 +1,10 @@
+/* Kin Brute Marché : commandes côté commerçant */
+#ordCard{display:none;width:100%;text-align:left;border:0;border-radius:20px;padding:14px 16px;margin:0 0 12px;font:inherit;color:#fff;background:linear-gradient(135deg,#140f63,#4a3fe0);align-items:center;gap:12px;box-shadow:0 10px 24px rgba(60,45,200,.25)}
+#ordCard.on{display:flex}#ordCard b{display:block}#ordCard small{opacity:.8}#ordCard em{margin-left:auto;font-style:normal;background:#fff;color:#2a1f9e;font-weight:800;border-radius:999px;padding:4px 12px}
+#ordOv{position:fixed;inset:0;z-index:60;background:var(--bg);color:var(--tx);overflow:auto;padding:14px;display:none}
+#ordOv.on{display:block}
+#ordOv .oh{display:flex;align-items:center;justify-content:space-between;max-width:700px;margin:0 auto 10px}
+#ordOv .oc{max-width:700px;margin:0 auto 12px;background:var(--p);border-radius:20px;padding:14px;box-shadow:0 8px 22px rgba(40,30,120,.08)}
+#ordOv .oc .mu{font-size:.85rem}#ordOv .tg{font-size:.72rem;font-weight:800;border-radius:999px;padding:3px 10px;background:var(--p2);float:right}
+#ordOv .tg.new{background:#ffedc2;color:#7a5200}
+#mkBox label{display:flex;align-items:center;gap:8px;margin:8px 0;font-weight:700}#mkBox input[type=checkbox]{width:auto}

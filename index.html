@@ -141,7 +141,7 @@ body.role-seller #planLine,body.role-seller #team,body.role-seller #accIn [data-
 <link rel="stylesheet" href="src/w-settings.css">
 <link rel="stylesheet" href="src/x-pro.css">
 <link rel="stylesheet" href="src/x-chat.css">
-<link rel="stylesheet" href="src/p-popup.css"><link rel="stylesheet" href="src/p-splash.css"><link rel="stylesheet" href="src/p-pull.css">
+<link rel="stylesheet" href="src/p-popup.css"><link rel="stylesheet" href="src/p-splash.css"><link rel="stylesheet" href="src/p-pull.css"><link rel="stylesheet" href="src/p-orders.css">
 <link rel="stylesheet" href="src/z-dark.css">
 <link rel="stylesheet" href="src/x-look.css">
 </head>
@@ -972,7 +972,7 @@ const typing=()=>{const a=document.activeElement;return a&&/^(INPUT|SELECT|TEXTA
 const hasLocalData=()=>state.books.some(b=>b.rows.length)||state.resellers.length||state.moves.length||state.pays.length;
 function scheduleSync(ms){if(!sb||!CL.shop||!cloudUser)return;clearTimeout(syncT);syncT=setTimeout(sync,ms||0)}
 /* geste « tirer pour actualiser » (src/p-pull.js) */
-window.pqRefresh=async()=>{if(!navigator.onLine)return'off';if(!sb||!CL.shop||!cloudUser){renderAll();return'local'}while(syncing)await new Promise(r=>setTimeout(r,200));await sync();if(cstat!=='ok')return cstat==='err'?'err':'slow';await loadPlan();renderAll();return'ok'};
+window.pqRefresh=async()=>{if(!navigator.onLine)return'off';if(!sb||!CL.shop||!cloudUser){renderAll();return'local'}while(syncing)await new Promise(r=>setTimeout(r,200));await sync();if(cstat!=='ok')return cstat==='err'?'err':'slow';await loadPlan();window.pqOrders&&window.pqOrders();renderAll();return'ok'};
 /* Vendeur : envoie seulement ses nouveautés, puis recharge la copie sans prix d'achat */
 const readShop=async(id,role)=>{if(role!=='seller')return sb.from('shops').select('data,rev').eq('id',id).single();const r=await sb.rpc('seller_get',{s:id});return{data:r.data,error:r.error}};
 async function sellerSync(){const id=CL.shop,loc=pack(),base=CL.base||{},p={};
@@ -1591,4 +1591,4 @@ $('#posClient').addEventListener('change',renderPos);document.addEventListener('
 document.addEventListener('click',e=>{if(e.target.closest('.btn,#tabs button,.seg button'))buzz(8)});
 })();
 </script><script src="src/s-motion.js"></script><script src="src/u-anim.js"></script><script src="src/v-gate.js"></script><script src="src/w-settings.js"></script><script src="src/x-pro.js"></script><script src="src/x-chat.js"></script><script src="src/p-popup.js"></script><script src="src/x-look.js"></script>
-<script src="src/y-notif.js"></script><script src="src/p-parrain.js"></script><script src="src/p-annonce.js"></script><script src="src/p-splash.js"></script><script src="src/p-pull.js"></script></body></html>
+<script src="src/y-notif.js"></script><script src="src/p-parrain.js"></script><script src="src/p-annonce.js"></script><script src="src/p-splash.js"></script><script src="src/p-pull.js"></script><script src="src/p-orders.js"></script></body></html>
