@@ -38,12 +38,21 @@ nav#tabs button{flex:1;border:0;background:none;color:var(--mu);font:800 .72rem 
 .comp input[type=text]{flex:1;min-width:0;margin:0;padding:13px;border-radius:99px;border:1px solid var(--ln);background:var(--p);color:var(--tx);font:inherit}
 .comp label,.comp button{width:46px;height:46px;border-radius:50%;border:0;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex:none;margin:0}.comp button{background:var(--g);color:#fff}
 .ft{text-align:center;margin:18px 0;font-size:.75rem}.ft a{color:var(--mu)}
+header{padding:16px 16px 14px}header h1{font-size:1.35rem}#res .msg{padding:24px 0}.chips{gap:6px}.chips .chip{padding:9px 13px;font-size:.82rem}
+.sc{font-size:1rem;margin:16px 2px 10px}.sc small{color:var(--mu);font-weight:700;margin-left:4px}
+.tls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:620px){.tls{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.tl,.rw{border:0;background:var(--p);color:var(--tx);font:inherit;text-align:left;box-shadow:0 8px 20px rgba(40,30,120,.08)}
+.tl{border-radius:18px;padding:8px 8px 11px;min-width:0}.cv{position:relative;aspect-ratio:1/1;border-radius:13px;overflow:hidden;background:linear-gradient(135deg,#4a3fe0,#8a4ee8);display:flex;align-items:center;justify-content:center;color:#fff;font-size:2.8rem;font-weight:800}
+.cv img{position:absolute;width:100%;height:100%;object-fit:cover}.cv em{position:absolute;left:6px;top:6px;font:800 .66rem 'Jakarta',system-ui,sans-serif;font-style:normal;background:#ffedc2;color:#7a5200;border-radius:99px;padding:2px 8px}
+.tn{font-weight:800;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.tl .tn{margin:8px 3px 0}.tl .mu{margin:0 3px;font-size:.76rem;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.rws{display:flex;flex-direction:column;gap:8px}.rw{display:flex;align-items:center;gap:11px;border-radius:16px;padding:10px 12px}.rw .av{width:40px;height:40px;border-radius:13px;font-size:1.05rem}.rw .tx{flex:1;min-width:0}.rw .mu{font-size:.76rem}.rw i{font-style:normal;color:#d99a00}.ch{width:38px;height:38px;border-radius:12px;background:var(--soft);display:flex;align-items:center;justify-content:center}
 </style></head><body><main id="app"></main><nav id="tabs"></nav>
 
 <script src="supabase.min.js" onerror="var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js';document.head.appendChild(s)"></script>
 <script>
 /* Kin Brute : espace des clients, sans compte (boutiques, discussion, commandes). */
-var app=document.getElementById('app'),tabs=document.getElementById('tabs'),sb=null,shop=null,list=null,q='',cat='',err='',mode='pickup',busy=false,orders=null,chats=null,msgs=[],open=null,seq=0;
+var flt='',app=document.getElementById('app'),tabs=document.getElementById('tabs'),sb=null,shop=null,list=null,q='',cat='',err='',mode='pickup',busy=false,orders=null,chats=null,msgs=[],open=null,seq=0;
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function get(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
 function put(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
@@ -64,9 +73,13 @@ function lines(){if(!shop)return[];var c=cart[shop.id]||{};return shop.it.filter
 function total(){return lines().reduce(function(s,l){return s+l.p*l.q},0)}
 function setQ(n,d){var c=cart[shop.id]||(cart[shop.id]={});c[n]=Math.max(0,Math.min(999,(c[n]||0)+d));if(!c[n])delete c[n];put('kbm-cart',cart)}
 /* boutiques */
-function vList(){app.innerHTML=head('Les boutiques','Choisissez, discutez et commandez',undefined,'<button class="b2" data-role="shop">Je suis commerçant</button>')+'<input id="q" type="search" placeholder="Boutique, article ou commune" value="'+esc(q)+'" autocomplete="off"><div id="res">'+results()+'</div><div class="ft"><a href="legal.html#confidentialite">Confidentialité et conditions</a></div>'}
-function results(){if(list===null)return msg(err||'Chargement…');if(!list.length)return msg(q?'Aucun résultat.':'Aucune boutique pour le moment.');
- return list.map(function(s){return '<button class="sh" data-go="s='+esc(s.id)+'"><div class="r"><div class="av">'+esc((s.n||'?').charAt(0).toUpperCase())+'</div><div><div class="nm">'+esc(s.n)+(s.pro?'<span class="pro">★ Pro</span>':'')+'</div><div class="mu">'+esc((s.a?s.a+' · ':'')+(s.k?s.k+' article(s)':'Discutez pour commander'))+'</div></div></div>'+((s.im||[]).length?'<div class="ims">'+s.im.map(function(i){return'<img loading="lazy" alt="" src="'+esc(i)+'">'}).join('')+'</div>':'')+'</button>'}).join('')}
+function vList(){app.innerHTML=head('Les boutiques','Choisissez, discutez et commandez',undefined,'<button class="b2" data-role="shop">Je suis commerçant</button>')+'<input id="q" type="search" placeholder="Boutique, article ou commune" value="'+esc(q)+'" autocomplete="off"><div class="chips" style="padding-top:12px">'+[['','Toutes'],['art','Avec articles'],['pro','★ Pro'],['liv','Livraison']].map(function(c){return'<button class="chip'+(c[0]===flt?' on':'')+'" data-f="'+c[0]+'">'+c[1]+'</button>'}).join('')+'</div><div id="res">'+results()+'</div><div class="ft"><a href="legal.html#confidentialite">Confidentialité et conditions</a></div>'}
+function ini(s){return esc((s.n||'?').charAt(0).toUpperCase())}
+function tile(s){var i=(s.im||[])[0];return '<button class="tl" data-go="s='+esc(s.id)+'"><div class="cv">'+(i?'<img loading="lazy" alt="" src="'+esc(i)+'">':'<span>'+ini(s)+'</span>')+(s.pro?'<em>★ Pro</em>':'')+'</div><div class="tn">'+esc(s.n)+'</div><div class="mu">'+esc(s.k+' article'+(s.k>1?'s':''))+(s.a?' · '+esc(s.a):'')+'</div></button>'}
+function row(s){return '<button class="rw" data-go="s='+esc(s.id)+'"><div class="av">'+ini(s)+'</div><div class="tx"><div class="tn">'+esc(s.n)+(s.pro?' <i>★</i>':'')+'</div><div class="mu">'+esc(s.a?s.a:'Écrivez-lui pour commander')+'</div></div><span class="ch">💬</span></button>'}
+function results(){if(list===null)return msg(err||'Chargement…');var l=list.filter(function(s){return flt==='art'?s.k>0:flt==='pro'?s.pro:flt==='liv'?s.d:true});if(!l.length)return msg(q||flt?'Aucun résultat.':'Aucune boutique pour le moment.');
+ var a=l.filter(function(s){return s.k>0}).sort(function(x,y){return (y.pro-x.pro)||(y.k-x.k)}),b=l.filter(function(s){return !s.k});
+ return (a.length?'<h2 class="sc">Boutiques avec articles <small>'+a.length+'</small></h2><div class="tls">'+a.map(tile).join('')+'</div>':'')+(b.length?'<h2 class="sc">Autres boutiques <small>'+b.length+'</small></h2><div class="rws">'+b.map(row).join('')+'</div>':'')}
 async function loadList(){var n=++seq;err='';try{var d=await rpc('market_list',{q:q});if(n!==seq)return;list=d||[]}catch(e){if(n!==seq)return;list=null;err=OFF}var r=document.getElementById('res');if(r)r.innerHTML=results()}
 function card(x){var c=(cart[shop.id]||{})[x.n]||0;return '<div class="it">'+(x.i?'<img class="ph" style="cursor:default" loading="lazy" src="'+esc(x.i)+'" alt="'+esc(x.n)+'">':'<div class="ph" style="cursor:default">'+esc((x.n||'?').charAt(0).toUpperCase())+'</div>')+'<div class="nm">'+esc(x.n)+'</div><div class="pr">'+esc(money(x.p,shop.cu))+(x.u?' <span class="mu">/ '+esc(x.u)+'</span>':'')+'</div>'+
  (!x.s?'<button class="add" disabled>Rupture</button>':c?'<div class="qt"><button data-q="-1" data-n="'+esc(x.n)+'">−</button><b>'+c+'</b><button data-q="1" data-n="'+esc(x.n)+'">+</button></div>':'<button class="add" data-q="1" data-n="'+esc(x.n)+'">Ajouter</button>')+'</div>'}
@@ -115,6 +128,7 @@ async function route(){var h=here();drawTabs();if(!sb){app.innerHTML=head('Kin B
 document.body.addEventListener('click',async function(e){var t=e.target.closest('button');if(!t)return;var d=t.dataset;
  if(d.go!==undefined){err='';if(here()===d.go)route();else location.hash=d.go}
  else if(d.role){try{localStorage.setItem('kb-role','shop')}catch(x){}location.href='index.html'}
+ else if(d.f!==undefined){flt=d.f;vList()}
  else if(d.c!==undefined){cat=d.c;vShop()}
  else if(d.q){var y=window.scrollY;setQ(d.n,+d.q);here()==='panier'?vCart():vShop();window.scrollTo(0,y)}
  else if(d.m){keep();mode=d.m;vCart()}
