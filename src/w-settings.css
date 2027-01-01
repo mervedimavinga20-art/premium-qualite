@@ -11,8 +11,10 @@
 #v-settings[data-sec]>.card:not(.s-on){display:none!important}
 #v-settings[data-sec]>.card.s-on{animation:slide .35s cubic-bezier(.2,.9,.2,1) both}
 @keyframes slide{from{opacity:0;transform:translateX(60px)}}
-#v-settings[data-sec=acc] #catCard,#v-settings[data-sec=acc] #ownTeam,#v-settings[data-sec=acc] #team{display:none!important}
+#v-settings[data-sec=acc] #catCard,#v-settings[data-sec=acc] #ownTeam,#v-settings[data-sec=acc] #team,#v-settings[data-sec=acc] #mkCard{display:none!important}
 #v-settings[data-sec=team] #accCard>*:not(#accIn),#v-settings[data-sec=team] #accIn>*:not(#ownTeam):not(#team){display:none!important}
+#v-settings[data-sec=mk] #accCard>*:not(#accIn),#v-settings[data-sec=mk] #accIn>*:not(#mkCard){display:none!important}
+#v-settings[data-sec=mk] #accCard{padding:0;border:0;box-shadow:none;background:none}
 #v-settings[data-sec=cat] #accCard>*:not(#accIn),#v-settings[data-sec=cat] #accIn>*:not(#catCard){display:none!important}
 #v-settings[data-sec=cat] #accCard,#v-settings[data-sec=cat] #catCard{padding:0;border:0;box-shadow:none;background:none}
 #v-settings[data-sec=cat] #catCard{padding:16px;background:var(--p);box-shadow:0 6px 22px rgba(40,30,120,.07);border-radius:16px}

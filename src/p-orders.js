@@ -7,7 +7,8 @@ const toast=m=>window.pqChat&&window.pqChat.toast(m);
 const ctx=()=>window.pqChat&&window.pqChat.ctx&&window.pqChat.ctx();
 const card=document.createElement('button');card.type='button';card.id='ordCard';
 const ov=document.createElement('div');ov.id='ordOv';document.body.append(ov);
-const mk=document.createElement('div');mk.id='mkBox';cat&&cat.append(mk);
+// rubrique « Espace client » des réglages, à part du catalogue
+const mkCard=document.createElement('div');mkCard.className='card';mkCard.id='mkCard';mkCard.setAttribute('data-own','');const mk=document.createElement('div');mk.id='mkBox';mkCard.append(mk);cat&&cat.after(mkCard);
 const place=()=>{if(home.firstElementChild!==card)home.prepend(card)}; // en haut de l'accueil
 let list=[],conf=null,shop='',seen=0,busy=false,chats=[],tab='chats',cur=null,msgs=[],seenMsg=null,sending=false;
 const ST={new:'Nouvelle',accepted:'En préparation',ready:'Prête',done:'Terminée',refused:'Refusée',cancelled:'Annulée'};
@@ -33,7 +34,7 @@ function drawList(){ov.innerHTML=bar()+(list.length?list.map(o=>{const ph=String
 function drawConf(){if(!cat)return;const c=ctx();if(!conf||!c||c.role==='seller'){mk.innerHTML='';return}
  if(mk.contains(document.activeElement))return;
  const url=new URL('marche.html',location.href).href;
- mk.innerHTML='<hr style="border:0;border-top:1px solid var(--ln);margin:16px 0"><h2>Espace client</h2><div class="mu" style="font-size:.85rem">Les clients voient votre boutique et peuvent vous écrire.'+(conf.pub?'':' Publiez vos articles ci-dessus pour qu’ils les voient.')+'</div>'+
+ mk.innerHTML='<h2>Espace client</h2><div class="mu" style="font-size:.85rem">Les clients voient votre boutique et peuvent vous écrire.'+(conf.pub?'':' Publiez vos articles dans « Catalogue en ligne » pour qu’ils les voient.')+'</div>'+
  '<label><input type="checkbox" id="mkOn"'+(conf.on?' checked':'')+'> Ma boutique est visible par les clients</label><label for="mkArea">Commune / quartier</label><input id="mkArea" maxlength="60" placeholder="Ex. Mont-Ngafula" value="'+esc(conf.area)+'"><label><input type="checkbox" id="mkDl"'+(conf.d?' checked':'')+'> Je propose la livraison</label>'+(conf.fee===undefined?'':offers())+'<div class="btns" style="margin:8px 0 0"><button type="button" class="btn sm" id="mkSave">Enregistrer</button><a class="btn sm g2" style="text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent('Écrivez-nous et commandez en ligne : '+url)+'">Partager</a></div>'}
 /* frais, livraison offerte, délai et cadeau (lot2-client.sql) */
 function offers(){const num=(id,l,v)=>'<label for="'+id+'" style="margin-top:10px">'+l+' ('+esc(conf.cu)+')</label><input id="'+id+'" type="number" min="0" step="any" inputmode="decimal" value="'+(+v||'')+'">';
